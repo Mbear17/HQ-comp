@@ -27,6 +27,7 @@ export default defineConfig({
       { text: '指南', link: '/guide/' },
       { text: '资源',
         items: [
+          { text: '系统主题', link: '/comp/theme' },
           { text: '图标集合', link: '/comp/icon' }
         ]
       },
@@ -36,7 +37,8 @@ export default defineConfig({
           { text: '积木组件', link: '/comp/block/ins-def-1001' },
           { text: '通用组件', link: '/comp/block/cpt-upload' },
         ]
-      }
+      },
+      { text: '重要改动记录', link: '/changes/' }
     ],
 
     sidebar: {
@@ -44,7 +46,8 @@ export default defineConfig({
         {
           text: '指南',
           items: [
-            { text: '如何运行项目？', link: '/guide/' }
+            { text: '如何运行项目？', link: '/guide/' },
+            { text: '新组件开发规范', link: '/guide/component-conventions' }
           ]
         }
       ],
@@ -52,6 +55,7 @@ export default defineConfig({
         {
           text: '资源',
           items: [
+            { text: '系统主题', link: '/comp/theme' },
             { text: '图标集合', link: '/comp/icon' }
           ]
         },
@@ -91,7 +95,18 @@ export default defineConfig({
           items: [
             { text: 'expense-apply-fund 选经费卡', link: '/comp/block/expense-apply-fund' },
             { text: 'cpt-upload 附件上传', link: '/comp/block/cpt-upload' },
-            { text: 'datacheck-alert 数据检测提示', link: '/comp/block/datacheck-alert' }
+            { text: 'datacheck-alert 数据检测提示', link: '/comp/block/datacheck-alert' },
+            { text: 'labor-tax-calculator 劳酬税金计算器', link: '/comp/block/labor-tax-calculator' }
+          ]
+        }
+      ],
+      '/changes/': [
+        {
+          text: '重要改动记录',
+          items: [
+            { text: '2026-11-24 全系统四主题颜色重构', link: '/changes/四主题颜色系统重构' },
+            { text: '2026-11-06 apply_blocked 接入 pdf.js 全屏预览', link: '/changes/pdfjs改动说明' },
+            { text: '2026-06-23 数据检测流程（datacheck v2）', link: '/changes/datacheck数据检测流程' }
           ]
         }
       ]

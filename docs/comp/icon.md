@@ -668,18 +668,45 @@ import '/css/icon.css'
 <script setup>
 import { onMounted } from 'vue'
 
+function copyToClipboard(text) {
+  if (navigator.clipboard && window.isSecureContext) {
+    return navigator.clipboard.writeText(text)
+  }
+  return new Promise((resolve, reject) => {
+    const textarea = document.createElement('textarea')
+    textarea.value = text
+    textarea.style.position = 'fixed'
+    textarea.style.opacity = '0'
+    document.body.appendChild(textarea)
+    textarea.select()
+    try {
+      document.execCommand('copy')
+      resolve()
+    } catch (err) {
+      reject(err)
+    }
+    document.body.removeChild(textarea)
+  })
+}
+
 onMounted(() => {
-  document.querySelectorAll('.icon-item').forEach(item => {
-    item.addEventListener('click', () => {
-      const name = item.querySelector('.icon-name')?.textContent
-      if (!name) return
-      navigator.clipboard.writeText(name).then(() => {
-        const tip = document.createElement('div')
-        tip.className = 'copy-tip show'
-        tip.textContent = '已复制'
-        item.appendChild(tip)
-        setTimeout(() => tip.remove(), 1000)
-      })
+  document.body.addEventListener('click', (e) => {
+    const item = e.target.closest('.icon-item')
+    if (!item) return
+    const name = item.querySelector('.icon-name')?.textContent
+    if (!name) return
+    copyToClipboard(name).then(() => {
+      const tip = document.createElement('div')
+      tip.className = 'copy-tip show'
+      tip.textContent = '已复制'
+      item.appendChild(tip)
+      setTimeout(() => tip.remove(), 1000)
+    }).catch(() => {
+      const tip = document.createElement('div')
+      tip.className = 'copy-tip show'
+      tip.textContent = '复制失败'
+      item.appendChild(tip)
+      setTimeout(() => tip.remove(), 1000)
     })
   })
 })
