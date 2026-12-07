@@ -144,9 +144,10 @@ WebRoot/img/saap/theme_{cup,cqjtu,heuet,ustb}/
 ## 二、体系是怎么工作的
 
 ```
-theme-config.js  ──设置──►  window.HQ_THEME = 'USTB'
+theme-config.js  ──设置──►  window.HQ_THEME（四色之一）
+                            window.HQ_UNIT（单位代码 → favicon）
                               │
-theme.js  ──读取并写入──►  <html data-theme="USTB">
+theme.js  ──读取并写入──►  <html data-theme="...">  +  按 HQ_UNIT 探测 favicon
                               │
 tokens.css  ──按 data-theme 提供色值──►  --hq-primary: #005B94 …
                               │
@@ -156,23 +157,28 @@ tokens.css  ──按 data-theme 提供色值──►  --hq-primary: #005B94 �
 | 文件 | 路径（HQWeb） | 职责 |
 |---|---|---|
 | 色板 | `WebRoot/css/theme/tokens.css` | **唯一写色值的地方**：`:root` 默认 CUP，`[data-theme=…]` 覆盖 USTB / HEUET / CQJTU |
-| 部署开关 | `WebRoot/javascript/theme-config.js` | 一所学校一份：`window.HQ_THEME = '…'` |
-| 加载器 | `WebRoot/javascript/theme.js` | 把主题写到 `<html data-theme>`，并切换 favicon |
+| 部署开关 | `WebRoot/javascript/theme-config.js` | 一所学校一份：`HQ_THEME`（颜色四选一）+ `HQ_UNIT`（单位代码，决定 favicon） |
+| 加载器 | `WebRoot/javascript/theme.js` | 颜色 → `<html data-theme>`；favicon → 按 `HQ_UNIT` 找 `/images/{UNIT}/logo*.png`（与主题解耦） |
 | 结构样式 | `inv_apply_new.css`、`element/hq_elui_lib.css`、`common_themed.css` 等 | 只含布局/组件规则，颜色一律 `var(--hq-*)` |
+
+> **颜色与图标两轴独立**：主题只有四套；单位（favicon）可以很多个。`HQ_THEME` 留空时按 `HQ_UNIT` 自动推导（CUP/USTB/CQJTU/HEUET 家族，其余小客户 → HEUET）。
 
 所有 `refFiles*.js` / `commonBeta.js` 入口都会依次加载：`theme-config.js` → `theme.js` → `tokens.css`。
 
 ## 三、怎么改（调色 / 换校）
 
-### 3.1 整校换主题（最常见）
+### 3.1 整校部署（颜色 + favicon）
 
-打开 **`WebRoot/javascript/theme-config.js`**，改一行：
+打开 **`WebRoot/javascript/theme-config.js`**，改两行：
 
 ```js
-window.HQ_THEME = 'USTB';   // CUP | USTB | HEUET | CQJTU
+window.HQ_THEME = 'HEUET';   // 颜色四选一：CUP | USTB | HEUET | CQJTU（可留空按单位推导）
+window.HQ_UNIT  = 'JLUFE';   // 单位代码 → favicon，与 SystemConfig 的 UnitCode 一致
 ```
 
-保存后刷新页面即可。**生产环境每校部署时改成该校主题**（与 `SystemConfig.properties` 的 `UnitCode` 保持同一语义）。
+- **颜色**只认四套；**favicon 按 `HQ_UNIT`** 找 `/images/{UNIT}/logo*.png`（可多于四个单位）。
+- 个别文件名不规范的单位（如 CUP 用 `logo1.png`、JLASTU 用 `sys1.png`）在 `theme.js` 的 `FAVICON_OVERRIDE` 表登记。
+- 保存后强刷（Ctrl+F5）。favicon 允许比首屏略晚（异步探测），颜色主题同步生效。
 
 ### 3.2 微调某个主题的色值
 
