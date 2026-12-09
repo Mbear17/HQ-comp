@@ -42,7 +42,7 @@
 - 88 个存量 `axios({...})` 调用文件：一行不动；
 - Java / JSP / `web.xml`：不涉及。
 
-> 当前状态：**hqRequest.js 尚未被任何页面引入**。哪个模块开始写新接口，就在哪个模块的 `refFiles.js` 加一行引入（见下文四.1）。
+> 当前状态：**hqRequest.js 尚未被任何页面引入**。哪个模块开始写新接口，就在哪个模块的 `refFiles.js` 加一行引入（见下文五.1）。
 
 ## 三、与旧体系的隔离机制
 
@@ -52,13 +52,27 @@
 | 拦截器 | 三份 `axiosHeader.js`（含 bug） | hqRequest.js 内自带（已修正） |
 | 错误进 `.catch` | ❌ 永远不进（`return err`） | ✅ 正常 reject |
 | 请求超时 | 永不超时 | 默认 30s，可覆盖 |
-| 会话超时跳转 | `/overtime.jsp` 或 `/WechatLogin` | 同（地址可配置，见四.5） |
+| 会话超时跳转 | `/overtime.jsp` 或 `/WechatLogin` | 同（地址可配置，见五.5） |
 | 业务失败提示 | 各文件手写 `Valert` | 统一弹 `message` |
 | `config.loading` | 支持（有并发覆盖 bug） | 不支持（沿用业务自己的 `tableLoading`） |
 
 两者共享的只有 `Valert`、`Qs` 等工具全局——本就该共享，不构成冲突。
 
-## 四、用法
+## 四、新写法的优点（本次优化点）
+
+| # | 优化点 | 旧写法痛点 | 新写法收益 |
+|---|---|---|---|
+| 1 | 错误真正进 `.catch` | 拦截器 `return err` 把 reject 变成 resolve，存量 `.catch` 全部失效 | 网络错误 / 500 正常 reject，调用方可按需兜底 |
+| 2 | 错误提示统一且有信息量 | 88 个文件各自手写 `success` 判断与 `Valert`，风格不一、易漏写；网络错误只弹空提示或静默 | 收敛到封装一处：业务失败弹 `message`、超时弹「请求超时，请重试」、网络异常弹专属文案并 `console.error` 原始错误 |
+| 3 | 请求超时兜底 | 从未配置（axios 0.24.0 默认 `timeout: 0` = 永不超时），后端卡死则请求永久 pending、遮罩关不掉、用户反复点击堆积请求 | 默认 30s 自动失败并提示；文件上传等慢接口用 `opts.timeout` 放宽 |
+| 4 | 会话超时能力不回退 | 依赖全局拦截器的 `timeout:true` → 超时页跳转 | 新实例保留同样逻辑，跳转地址可按端配置（`HQ_TIMEOUT_URL`） |
+| 5 | 调用样板大幅减少 | 单次调用约 15 行（请求 + 成功判断 + 提示 + catch） | 约 4 行，调用方只写业务数据处理 |
+| 6 | 零侵入、可渐进、可回滚 | — | 存量代码一行不改；按模块逐个接入；删除 refFiles 引入行即回滚 |
+| 7 | 自包含，不依赖加载顺序 | 依赖 `axiosHeader.js` 先改好全局 `defaults` | 序列化、默认超时、拦截器全部自带，仅依赖 `axios` / `Qs` / `Valert` |
+| 8 | 支持静默请求 | 错误一律弹窗，轮询等场景无法抑制 | `opts.silent = true` 关闭提示，reject 照常 |
+| 9 | 后续演进只改一处 | 加防重复提交、请求取消等要改 88 个文件或三份拦截器 | 只改 `hqRequest.js`；新代码立即受益，存量随迁移逐步受益 |
+
+## 五、用法
 
 ### 1. 引入方式（各端 `refFiles.js`）
 
@@ -88,7 +102,7 @@ hqRequest(url, act, data, opts) → Promise
 | `url` | string | 接口地址，如 `'/ExpenseApplyUTravelV2'` |
 | `act` | string \| null | 后端 act 参数；无 act 的接口传 `null`（`ajax:true` 标志仍会自动带上，会话超时判定依赖它） |
 | `data` | object | 业务参数（会被合并进请求体） |
-| `opts` | object，可选 | 见四.4 |
+| `opts` | object，可选 | 见五.4 |
 
 **resolve**：后端响应体（含 `success`/`objectMap`/`message` 等），即旧写法里 `response.data` 的内容——成功判断已由封装完成，调用方直接用数据。
 **reject**：三种情况——业务失败（`success=false`，响应体）、请求超时/网络错误（Error）、会话超时（`{timeout:true}`，页面同时已跳转）。
@@ -146,10 +160,10 @@ hqRequest('/ExpenseApplyUTravelV2', 'hotel_loadFilter')
 
 - 存量 `axios({...})` **一行不用改**，继续走旧拦截器；
 - 新接口一律 `hqRequest(...)`；
-- 同一模块两个都引（四.1）；
+- 同一模块两个都引（五.1）；
 - 迁移期同一接口新旧并存时，出错表现会不同（旧：空提示/静默；新：具体原因）——这是预期差异，排查时先确认现场走的哪条路径（DevTools 看响应/报错即可区分）。
 
-## 五、错误提示对照
+## 六、错误提示对照
 
 | 场景 | 旧写法实际表现 | 新写法表现 |
 |---|---|---|
@@ -158,7 +172,7 @@ hqRequest('/ExpenseApplyUTravelV2', 'hotel_loadFilter')
 | 网络错误 / 500 | 弹空提示或静默（bug 1） | 弹"网络异常或服务器错误，请稍后重试"，原始错误 `console.error('[hqRequest]', url, err)` |
 | 会话过期（ajax） | 整页跳超时页 | 同左（机制保留） |
 
-## 六、注意事项
+## 七、注意事项
 
 1. **不支持 `config.loading`**：新实例未注册 loading 遮罩，传了不生效；新代码继续用业务自己的 `tableLoading`（现状多数业务本来就是手动设的）。若将来确需遮罩，在 hqRequest 内实现引用计数版，不要复活旧逻辑。
 2. **慢接口记得覆盖 timeout**：默认 30s 对文件类/大查询接口可能不够，用 `opts.timeout` 放宽。
