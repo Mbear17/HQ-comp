@@ -104,6 +104,7 @@ export default defineConfig({
         {
           text: '重要改动记录',
           items: [
+            { text: '2026-12-09 hqRequest 统一 AJAX 入口', link: '/changes/hqRequest统一AJAX入口' },
             { text: '2026-11-24 全系统四主题颜色重构', link: '/changes/四主题颜色系统重构' },
             { text: '2026-11-06 apply_blocked 接入 pdf.js 全屏预览', link: '/changes/pdfjs改动说明' },
             { text: '2026-06-23 数据检测流程（datacheck v2）', link: '/changes/datacheck数据检测流程' }
