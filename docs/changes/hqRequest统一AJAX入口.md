@@ -1,6 +1,6 @@
 # hqRequest 统一 AJAX 入口 — 改动说明
 
-> 记录时间：2026-12-09
+> 记录时间：2026-12-09（2026-12-10 补充 `hqCatch`、错误清单与提示组件分工）
 > 涉及模块：前端 AJAX 层，仅新增 `WebRoot/javascript/hqRequest.js`；**不涉及 Java、JSP、web.xml，不改动任何现有 js 文件**
 
 ## 一、需求背景
@@ -27,14 +27,14 @@
 
 | 文件 | 说明 |
 |---|---|
-| `WebRoot/javascript/hqRequest.js` | 统一 AJAX 入口。IIFE 封装，仅暴露 `window.hqRequest`；**UTF-8 编码**（新文件统一用 UTF-8）；`node --check` 语法校验通过 |
+| `WebRoot/javascript/hqRequest.js` | 统一 AJAX 入口。IIFE 封装，暴露 `window.hqRequest` 与 `window.hqCatch`；**UTF-8 编码**（新文件统一用 UTF-8）；`node --check` 语法校验通过 |
 
 文件内实现要点：
 
 - `axios.create()` **独立实例**——不继承旧拦截器（`create` 只快照合并 `defaults`，不复制 interceptors），这是与旧体系隔离的关键；
 - 自带 `Content-Type` + `Qs.stringify` 序列化 + **30s 默认请求超时**（不依赖 `axiosHeader.js` 的加载顺序）；
 - 响应拦截：`res.data.timeout` → 跳超时页；错误分支 `Promise.reject`（修正问题 1）；
-- 请求失败/业务失败统一 `Valert` 弹提示，`silent` 选项可关闭。
+- 请求失败/业务失败统一 `Valert` 弹提示，`silent` 选项可关闭；`hqCatch` 的代码错误轻提示直用 `$message`。
 
 ### 未改动（明确零改动）
 
@@ -53,7 +53,7 @@
 | 错误进 `.catch` | ❌ 永远不进（`return err`） | ✅ 正常 reject |
 | 请求超时 | 永不超时 | 默认 30s，可覆盖 |
 | 会话超时跳转 | `/overtime.jsp` 或 `/WechatLogin` | 同（地址可配置，见五.5） |
-| 业务失败提示 | 各文件手写 `Valert` | 统一弹 `message` |
+| 业务失败提示 | 各文件手写 `Valert` | 统一 `Valert` |
 | `config.loading` | 支持（有并发覆盖 bug） | 不支持（沿用业务自己的 `tableLoading`） |
 
 两者共享的只有 `Valert`、`Qs` 等工具全局——本就该共享，不构成冲突。
@@ -63,12 +63,12 @@
 | # | 优化点 | 旧写法痛点 | 新写法收益 |
 |---|---|---|---|
 | 1 | 错误真正进 `.catch` | 拦截器 `return err` 把 reject 变成 resolve，存量 `.catch` 全部失效 | 网络错误 / 500 正常 reject，调用方可按需兜底 |
-| 2 | 错误提示统一且有信息量 | 88 个文件各自手写 `success` 判断与 `Valert`，风格不一、易漏写；网络错误只弹空提示或静默 | 收敛到封装一处：业务失败弹 `message`、超时弹「请求超时，请重试」、网络异常弹专属文案并 `console.error` 原始错误 |
+| 2 | 错误提示统一且有信息量 | 88 个文件各自手写 `success` 判断与 `Valert`，风格不一、易漏写；网络错误只弹空提示或静默 | 收敛到封装一处：业务失败弹 `Valert(message)`、超时弹「请求超时，请重试」、网络异常弹专属文案并 `console.error` 原始错误 |
 | 3 | 请求超时兜底 | 从未配置（axios 0.24.0 默认 `timeout: 0` = 永不超时），后端卡死则请求永久 pending、遮罩关不掉、用户反复点击堆积请求 | 默认 30s 自动失败并提示；文件上传等慢接口用 `opts.timeout` 放宽 |
 | 4 | 会话超时能力不回退 | 依赖全局拦截器的 `timeout:true` → 超时页跳转 | 新实例保留同样逻辑，跳转地址可按端配置（`HQ_TIMEOUT_URL`） |
 | 5 | 调用样板大幅减少 | 单次调用约 15 行（请求 + 成功判断 + 提示 + catch） | 约 4 行，调用方只写业务数据处理 |
 | 6 | 零侵入、可渐进、可回滚 | — | 存量代码一行不改；按模块逐个接入；删除 refFiles 引入行即回滚 |
-| 7 | 自包含，不依赖加载顺序 | 依赖 `axiosHeader.js` 先改好全局 `defaults` | 序列化、默认超时、拦截器全部自带，仅依赖 `axios` / `Qs` / `Valert` |
+| 7 | 自包含，不依赖加载顺序 | 依赖 `axiosHeader.js` 先改好全局 `defaults` | 序列化、默认超时、拦截器全部自带，仅依赖 `axios` / `Qs` / `Valert` / `Vue+Element` |
 | 8 | 支持静默请求 | 错误一律弹窗，轮询等场景无法抑制 | `opts.silent = true` 关闭提示，reject 照常 |
 | 9 | 后续演进只改一处 | 加防重复提交、请求取消等要改 88 个文件或三份拦截器 | 只改 `hqRequest.js`；新代码立即受益，存量随迁移逐步受益 |
 
@@ -105,7 +105,7 @@ hqRequest(url, act, data, opts) → Promise
 | `opts` | object，可选 | 见五.4 |
 
 **resolve**：后端响应体（含 `success`/`objectMap`/`message` 等），即旧写法里 `response.data` 的内容——成功判断已由封装完成，调用方直接用数据。
-**reject**：三种情况——业务失败（`success=false`，响应体）、请求超时/网络错误（Error）、会话超时（`{timeout:true}`，页面同时已跳转）。
+**reject**：三种情况——业务失败（`success=false`，响应体）、请求超时/网络错误（Error）、会话超时（`{timeout:true}`，页面同时已跳转）。封装层 reject 的值带不可枚举 `__hqAlerted` 标记，供 `hqCatch` 识别"提示已弹过"（见六.2）。
 
 ### 3. 基本示例
 
@@ -134,10 +134,20 @@ hqRequest('/ExpenseApplyUTravelV2', 'hotel_loadFilter')
     .then(res => {
         this.personOptions = res.objectMap.teamdtls.map(...);
     })
-    .catch(() => {});   // 错误提示已由 hqRequest 统一弹出，catch 只做收尾
+    .catch(hqCatch);   // 封装层已弹→只留痕；then 里代码错→人话轻提示+留痕
 ```
 
 `ajax:true` 与 `act` 自动带上；`success` 判断、`Valert` 提示、`.catch` 样板全部收敛进封装。
+
+**业务 catch 统一写法（新代码规约）**：一律 `.catch(hqCatch)`（`hqCatch` 由 hqRequest.js 提供，与 `hqRequest` 同引入）。它做两件事：`console.error` 留痕；对封装层**没弹过**的错误（业务 `then` 里抛的 `TypeError` 等）补一条人话轻提示——**测试和用户不开 DevTools 也能感知出错**，且不把技术原文怼给用户。
+
+**提示组件规约**：
+
+- **封装层错误**（业务失败/超时/网络）：hqRequest 内部用 `Valert`（模态框，强阻断）——保持不变
+- **代码错误轻提示**（hqCatch）：不用 `Vwarning` 封装，直用 Element `$message`——全局函数里写 `Vue.prototype.$message`，组件内等价写法 `this.$message`
+- **业务一般提示**（成功提示等）：组件内直接 `this.$message({ type: 'success', message: '...' })`
+
+不要写空 `catch(() => {})`（TypeError 彻底静默），也不要写旧式 `Valert({msg: error})`（弹技术原文）。行为明细见六.3。
 
 ### 4. opts 参数
 
@@ -163,18 +173,60 @@ hqRequest('/ExpenseApplyUTravelV2', 'hotel_loadFilter')
 - 同一模块两个都引（五.1）；
 - 迁移期同一接口新旧并存时，出错表现会不同（旧：空提示/静默；新：具体原因）——这是预期差异，排查时先确认现场走的哪条路径（DevTools 看响应/报错即可区分）。
 
-## 六、错误提示对照
+## 六、错误清单（新写法全链路）
+
+从拦截器层到业务层的全部错误出口。**两类提示**：封装层 3 种固定文案用 `Valert`（`$alert` 模态框，需点确定，强阻断）；业务层 1 种轻提示用 Element `$message`（5s 自动消失，仅代码错误时由 `hqCatch` 补发）——`Vwarning` 封装不再用于新代码。
+
+### 1. 拦截器层（0 个弹窗）
+
+| 触发条件 | 动作 | 弹窗 |
+|---|---|---|
+| HTTP 200 且 `res.data.timeout`（会话过期） | 整页跳转超时页（`HQ_TIMEOUT_URL`）+ reject `{timeout:true}` | **无**（靠跳转，不打扰用户） |
+| 其他任何请求错误 | 原样 `Promise.reject(err)` 透传封装层 | **无**（弹窗责任下放） |
+
+### 2. 封装层（3 种弹窗）
+
+| # | 弹出文案 | 触发条件 | `silent` 可抑制 | console 留痕 |
+|---|---|---|---|---|
+| 1 | 后端 `res.message`；无 message 时弹**「操作失败」** | HTTP 200 但 `success=false`；或响应体为空/非对象（`!res`） | ✅ | ❌ |
+| 2 | **「请求超时，请重试」** | `err.code==='ECONNABORTED'` 且 message 含 `timeout`（默认 30s / `opts.timeout`） | ✅ | ✅ `console.error('[hqRequest]', url, err)` |
+| 3 | **「网络异常或服务器错误，请稍后重试」** | 断网、404、5xx、CORS 被拒、请求取消等其余一切 | ✅ | ✅ 同上（**`silent` 时也留痕**） |
+
+> `timeout:true` 的响应在拦截器层已被接走跳转，**不会**落到第 1 类弹「操作失败」——这是保留拦截器逻辑的意义。
+> 封装层 reject 的值统一带**不可枚举**的 `__hqAlerted` 标记（`JSON.stringify` 不会带出，业务数据零污染），供 `hqCatch` 识别"已弹过"，见六.3。
+
+### 3. 业务层（`hqCatch` 统一处理）
+
+| 场景 | 封装层已弹？ | `hqCatch` 行为 |
+|---|---|---|
+| 调用方 `then` 里数据结构不符（如 `TypeError: (resp.objectMap.payDtls \|\| []).map is not a function`） | ❌ | `console.error` 留痕 + `$message` 轻提示**「页面处理出错，请刷新页面重试」**（5s 自动消失，**非**技术原文） |
+| 业务失败 / 请求错误的 reject（值带 `__hqAlerted`） | ✅ 已弹 | 只 `console.error`，**不重复弹** |
+| 会话超时 reject `{timeout:true}` | 不需要（页面跳转中） | 只 `console.error`，不弹 |
+
+**业务 catch 统一写法**（新代码规约，与五.3 示例一致）：
+
+```javascript
+hqRequest(url, act, data)
+    .then(res => { /* 只写业务数据处理 */ })
+    .catch(hqCatch);   // hqCatch 由 hqRequest.js 提供：留痕 + 按需补人话轻提示
+```
+
+> **为什么不能只靠 console**：测试人员和最终用户通常不开 DevTools，纯 `console.error` 意味着「点了没反应、无任何提示」——功能失败却毫无感知，这本身就是 UI bug。旧代码的错不在"弹了"，而在"弹的是 TypeError 原文"；空 `catch(() => {})` 是另一个极端（彻底静默）。`hqCatch` 取中：**用户/测试看到人话轻提示，开发者在 DevTools 看技术细节**。
+> **防重复弹**：封装层已弹过的错误带 `__hqAlerted` 标记、会话超时带 `timeout` 字段，`hqCatch` 见任一即只留痕——避免 `Valert` 模态框之后又跟一条 `$message` 的双提示。
+
+### 4. 与旧写法对照
 
 | 场景 | 旧写法实际表现 | 新写法表现 |
 |---|---|---|
-| 业务失败（`success=false`） | 各文件手写 `Valert(message)` | 统一弹 `message`（无 message 时弹"操作失败"） |
+| 业务失败（`success=false`） | 各文件手写 `Valert(message)` | 统一 `Valert` 弹 `message`（无 message 时弹"操作失败"） |
 | 请求超时（>30s） | 永不触发（未配置） | 弹"请求超时，请重试" |
 | 网络错误 / 500 | 弹空提示或静默（bug 1） | 弹"网络异常或服务器错误，请稍后重试"，原始错误 `console.error('[hqRequest]', url, err)` |
+| 业务层 TypeError | `Valert({msg: error})` 弹技术原文（全项目 3162 处这种写法） | `hqCatch`：console 留痕 + `$message` 人话轻提示「页面处理出错，请刷新页面重试」（不弹技术原文） |
 | 会话过期（ajax） | 整页跳超时页 | 同左（机制保留） |
 
 ## 七、注意事项
 
 1. **不支持 `config.loading`**：新实例未注册 loading 遮罩，传了不生效；新代码继续用业务自己的 `tableLoading`（现状多数业务本来就是手动设的）。若将来确需遮罩，在 hqRequest 内实现引用计数版，不要复活旧逻辑。
 2. **慢接口记得覆盖 timeout**：默认 30s 对文件类/大查询接口可能不够，用 `opts.timeout` 放宽。
-3. **`Valert` 来自 `hq_components.js`**（移动端为 `mov_hq_components.js`），引入清单里的顺序保证它先于 hqRequest 定义；`Valert` 实际渲染为 `$alert` 模态框，不支持 `type`/`showClose` 属性（存量代码传了也会被忽略，属历史遗留）。
+3. **提示组件分工**：封装层错误 hqRequest 内部用 `Valert`（来自 `hq_components.js`，移动端 `mov_hq_components.js`，模态框——保持不变）；`hqCatch` 轻提示与业务一般提示用 Element `$message`（`Vwarning` 封装不再用于新代码）。`Valert` 实际渲染为 `$alert`，不支持 `type`/`showClose` 属性（存量代码传了也会被忽略，属历史遗留）。
 4. **编码**：hqRequest.js 为 UTF-8；同目录旧的 `axiosHeader.js` 等仍是 GBK——按"逐文件验证编码"的规则处理，不要互相转换。
