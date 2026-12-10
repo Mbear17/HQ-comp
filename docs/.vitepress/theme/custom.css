@@ -7,3 +7,227 @@
 .vp-doc table {
     display: table;
 }
+
+/* ============================================================
+   首页
+   配色取自报账平台本身的主题红；内页仍用 VitePress 默认的靛蓝，
+   封面有自己的身份，正文保持安静。
+   ============================================================ */
+
+/* 中文为主的站点：拉丁字体在前，中文字体依次兜底 */
+:root {
+    --vp-font-family-base:
+        'Inter', ui-sans-serif, system-ui, -apple-system, 'Segoe UI',
+        'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans SC',
+        sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol',
+        'Noto Color Emoji';
+}
+
+:root {
+    --hq-red: #ef3531;
+    --hq-red-ink: #c0201c;
+    --hq-ink: #16191f;
+    --hq-mist: #f4f6f8;
+    --hq-line: #e3e7ec;
+}
+
+.dark {
+    --hq-red: #ff615c;
+    --hq-red-ink: #ff807b;
+    --hq-ink: #e8ebf0;
+    --hq-mist: #16191e;
+    --hq-line: #262c34;
+}
+
+/* 注意：VitePress 把 --vp-button-brand-* / --vp-home-hero-name-* 声明在 :root，
+   那里就把 var() 解析成了靛蓝并向下继承，所以必须在 .VPHome 上重新声明一次。 */
+.VPHome {
+    --vp-c-brand-1: var(--hq-red-ink);
+    --vp-c-brand-2: #d02622;
+    --vp-c-brand-3: #e02b27;
+    --vp-c-brand-soft: rgba(224, 43, 39, 0.12);
+    --vp-button-brand-bg: #e02b27;
+    --vp-button-brand-hover-bg: #d02622;
+    --vp-button-brand-active-bg: #a81a17;
+    --vp-home-hero-name-color: var(--hq-ink);
+}
+
+.dark .VPHome {
+    --vp-c-brand-2: #e8423c;
+    --vp-c-brand-3: #df322c;
+    --vp-c-brand-soft: rgba(223, 50, 44, 0.16);
+    --vp-button-brand-bg: #df322c;
+    --vp-button-brand-hover-bg: #e8423c;
+    --vp-button-brand-active-bg: #c9231f;
+}
+
+/* ---------- 主视觉 ---------- */
+
+/* 标题左侧的红竖条：与报账平台内页「| 章节标题」是同一个构件 */
+.VPHome .VPHero .heading {
+    border-left: 4px solid var(--hq-red);
+    padding-left: 22px;
+}
+
+.VPHome .VPHero .heading .name {
+    color: var(--hq-ink);
+    -webkit-text-fill-color: var(--hq-ink);
+    font-weight: 800;
+    letter-spacing: -0.01em;
+}
+
+/* 默认主题里这行和主标题同字号，压成副标题，层级才立得住 */
+.VPHome .VPHero .heading .text {
+    max-width: 24em;
+    margin-top: 12px;
+    font-size: clamp(17px, 2vw, 21px);
+    line-height: 1.6;
+    font-weight: 500;
+    letter-spacing: 0;
+    color: var(--vp-c-text-1);
+}
+
+.VPHome .VPHero .tagline {
+    max-width: 32em;
+    margin-top: 14px;
+    font-size: 15px;
+    line-height: 1.8;
+    color: var(--vp-c-text-2);
+}
+
+/* ---------- 章节标题 ---------- */
+
+.VPHome .vp-doc h2 {
+    border-top: none;
+    margin-top: 52px;
+    padding-top: 0;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 21px;
+    font-weight: 700;
+    letter-spacing: 0;
+    color: var(--hq-ink);
+}
+
+.VPHome .vp-doc h2::before {
+    content: '';
+    flex: none;
+    width: 4px;
+    height: 1.15em;
+    background: var(--hq-red);
+    border-radius: 1px;
+}
+
+/* ---------- 组件索引 ---------- */
+
+.VPHome .hq-index {
+    margin-top: 18px;
+    padding: 4px 22px 14px;
+    background: var(--hq-mist);
+    border: 1px solid var(--hq-line);
+    border-radius: 12px;
+}
+
+.VPHome .hq-index-bar {
+    display: flex;
+    justify-content: flex-end;
+    padding: 10px 0 2px;
+}
+
+.VPHome .hq-index-count {
+    font-size: 13px;
+    color: var(--vp-c-text-2);
+}
+
+.VPHome .hq-index-group + .hq-index-group {
+    margin-top: 26px;
+}
+
+.VPHome .hq-index-group h3 {
+    margin: 0 0 6px;
+    padding: 0;
+    border: none;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    color: var(--vp-c-text-2);
+}
+
+.VPHome .hq-index-group ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+    column-gap: 36px;
+    border-top: 1px solid var(--hq-line);
+}
+
+.VPHome .hq-index-group li {
+    margin: 0;
+    border-bottom: 1px solid var(--hq-line);
+}
+
+.VPHome .hq-index-group li a {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 11px 8px;
+    border-radius: 6px;
+    text-decoration: none;
+    color: var(--vp-c-text-1);
+    transition: background-color 0.15s ease;
+}
+
+.VPHome .hq-index-group li a:hover {
+    background: var(--vp-c-bg);
+}
+
+.VPHome .hq-index-group li a:focus-visible {
+    outline: 2px solid var(--hq-red-ink);
+    outline-offset: -2px;
+}
+
+.VPHome .hq-index-name {
+    font-size: 14.5px;
+    font-weight: 500;
+}
+
+.VPHome .hq-index-group li code {
+    flex: none;
+    font-family: var(--vp-font-family-mono);
+    font-size: 12px;
+    color: var(--vp-c-text-2);
+    background: transparent;
+    padding: 0;
+    border-radius: 0;
+    transition: color 0.15s ease;
+}
+
+.VPHome .hq-index-group li a:hover code {
+    color: var(--hq-red-ink);
+}
+
+@media (max-width: 640px) {
+    .VPHome .hq-index {
+        padding: 4px 14px 12px;
+    }
+
+    .VPHome .hq-index-group ul {
+        column-gap: 20px;
+    }
+
+    .VPHome .VPHero .heading {
+        padding-left: 16px;
+    }
+}
+
+/* 导航栏在 .VPHome 之外，拿不到首页的红色变量；
+   首页这一项单独跟上，避免顶栏靛蓝、正文红两套配色打架。
+   base 改动时选择器会自然失效（只是不再变色，不会报错）。 */
+.VPNavBarMenuLink.active[href="/HQ-comp/"],
+.VPNavScreenMenuLink.active[href="/HQ-comp/"] {
+    color: var(--hq-red-ink);
+}

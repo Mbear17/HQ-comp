@@ -1,6 +1,7 @@
 import DefaultTheme from 'vitepress/theme';
 import imageViewer from 'vitepress-plugin-image-viewer';
 import vImageViewer from 'vitepress-plugin-image-viewer/lib/vImageViewer.vue';
+import HomeIndex from './components/HomeIndex.vue';
 import { EnhanceAppContext, useRoute, inBrowser } from 'vitepress';
 // @ts-ignore
 import './custom.css';
@@ -11,6 +12,7 @@ export default {
         DefaultTheme.enhanceApp(ctx);
         // 注册全局组件（可选）
         ctx.app.component('vImageViewer', vImageViewer);
+        ctx.app.component('HomeIndex', HomeIndex);
     },
     setup() {
         const route = useRoute();

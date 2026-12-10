@@ -34,7 +34,7 @@ export default defineConfig({
       { text: '组件',
         items: [
           { text: '按功能查询', link: '/comp/expense_apply_travel' },
-          { text: '积木组件', link: '/comp/block/ins-def-1001' },
+          { text: '框架组件', link: '/comp/block/ins-def-1001' },
           { text: '通用组件', link: '/comp/block/cpt-upload' },
         ]
       },
@@ -67,7 +67,7 @@ export default defineConfig({
           ]
         },
         {
-          text: '积木组件',
+          text: '框架组件',
           // collapsed: true,
           items: [
             { text: 'ins-def-1001 票据信息', link: '/comp/block/ins-def-1001' },

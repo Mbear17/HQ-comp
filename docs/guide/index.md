@@ -4,7 +4,7 @@
 
 ## 一、这个项目是什么
 
-「慧泉软件组件库」是一个基于 **VitePress** 的文档网站，仅供内部使用，用来记录各类组件（积木组件、通用组件等）的用法，方便开发时查阅。
+「慧泉软件组件库」是一个基于 **VitePress** 的文档网站，仅供内部使用，用来记录各类组件（框架组件、通用组件等）的用法，方便开发时查阅。
 
 技术栈非常简单：
 
@@ -129,7 +129,7 @@ HQ-comp/                  ← 项目根目录
 ├── docs/                 ← 所有文档内容
 │   ├── .vitepress/       ← 站点配置（导航、侧边栏等）
 │   ├── comp/             ← 组件文档页面
-│   │   └── block/        ← 积木组件、通用组件
+│   │   └── block/        ← 框架组件、通用组件
 │   ├── index.md          ← 网站首页
 │   └── public/           ← 静态资源（图片等）
 ├── package.json          ← 依赖与脚本配置
@@ -194,7 +194,7 @@ http://localhost:5173/HQ-comp/
 
 ### 6.2 新增一个文档页面
 
-以在「积木组件」下新增一个组件页为例：
+以在「框架组件」下新增一个组件页为例：
 
 **第 1 步：** 在 `docs\comp\block\` 下新建 Markdown 文件，例如 `ins-def-9999.md`，写入内容：
 
@@ -208,7 +208,7 @@ http://localhost:5173/HQ-comp/
 ……
 ```
 
-**第 2 步：** 打开 `docs\.vitepress\config.mts`，在 `sidebar` →「积木组件」的 `items` 列表末尾加一行：
+**第 2 步：** 打开 `docs\.vitepress\config.mts`，在 `sidebar` →「框架组件」的 `items` 列表末尾加一行：
 
 ```ts
 { text: 'ins-def-9999 示例组件', link: '/comp/block/ins-def-9999' },

@@ -12,7 +12,7 @@
 | 浏览器 | 不支持 IE11 |
 | 构建 | 无构建步骤，脚本用 `document.write` 动态加载，带 `?v=` + `Date.now()` 防缓存 |
 
-## 二、组件文件与注册（ins-def 积木组件）
+## 二、组件文件与注册（ins-def 框架组件）
 
 1. 组件文件命名 `ins-def-{number}.js`，放 `WebRoot/saap/component/`
 2. 页面 `<head>` 里 `document.write` 引入脚本
@@ -66,7 +66,7 @@
 
 ## 六、数据检测（datacheck）联动
 
-新积木组件若参与「下一步」数据检测，三件事缺一不可：
+新框架组件若参与「下一步」数据检测，三件事缺一不可：
 
 1. 接收 `:datacheck_msg="datacheckMsgMap[item.panel_id] || ''"` 并透传给内部的 `<datacheck-alert :msg="...">`
 2. 页面引入 `/saap/component/datacheck-alert.js`（使用 3001~3004 的页面必须带）
