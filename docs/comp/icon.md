@@ -217,7 +217,7 @@ import '/css/icon.css'
 
 ## 文档格式图标（ins-def-1012 使用）
 
-多文件上传组件中使用的文档格式图标。
+报销要件组件（ins-def-1012）中使用的文档格式图标。
 
 <div class="icon-grid">
   <div class="icon-item">

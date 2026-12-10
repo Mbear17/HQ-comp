@@ -22,18 +22,27 @@
     document.write('<script src="/saap/component/ins-def-2002.js?v=' + Date.now() +'" type="text/javascript" charset="UTF-8"><\/script>');
 </script>
 
-<!-- 一般配合框架使用（editable 控制添加/删除/清空按钮） -->
+<!-- 一般配合框架使用（真实页面写法，见 expense_apply_Inspect.html / expense_apply_pay.html） -->
 <ins-def-2002
     v-if="item.panel_id === '2002'"
+    v-show="item.require_flag !== '2'"
     :ref="'cpt' + item.panel_id"
-    editable="T"
+    :editable="item.panel_editable"
     @re-load="reload"
+    :datacheck_msg="datacheckMsgMap[item.panel_id] || ''"
 >
 </ins-def-2002>
 
-<!-- 查看模式：editable 传 F，隐藏操作按钮 -->
-<ins-def-2002 editable="F"></ins-def-2002>
+<!-- 车辆业务页面（expense_apply_ins_car.html）：不传 @re-load 与 datacheck_msg -->
+<ins-def-2002
+    v-if="item.panel_id === '2002'"
+    :ref="'cpt' + item.panel_id"
+    :editable="item.panel_editable"
+>
+</ins-def-2002>
 ```
+
+`editable` 为字符串，只有 `'T'` 时才显示"添加/清空"按钮和行内删除列（源码判断是 `editable === 'T'`）。
 
 ## API
 
@@ -52,10 +61,13 @@
 
 ### 方法
 
-| 方法名 | 说明                     | 类型         |
-| :----- | :----------------------- | :----------- |
-| load   | 重新加载已选资产列表     | `() => void` |
-| save   | 保存业务表单（预留逻辑） | `() => void` |
+| 方法名          | 说明                                             | 类型                          |
+| :-------------- | :----------------------------------------------- | :---------------------------- |
+| load            | 重新加载已选资产列表（调 `aset_appload`）        | `() => void`                  |
+| save            | 合并已选资产与业务表单数据并保存（见下方说明）   | `(callback?: Function) => void` |
+| callParentFunc  | 触发 `re-load` 通知框架刷新                      | `() => void`                  |
+
+> **`save` 的真实行为**：源码 `methods` 里先后定义了两个 `save`（前一个只是 `console.log` 占位，后一个覆盖它），生效的是后者——把 `asetInputArr` 与 `curBusiForm` 合并、金额字段做 `toNum` 归一后 POST `busi_save`，成功后接着调 `carSave` → `car_save`；通过 `reqSaveObj.status` 做并发锁，保存期间再次调用会置 `dataNotSend` 并在 1s 后重试，重试成功后 `$bus.$emit("refreshBusi", "busi")`。
 
 ### 事件
 
@@ -65,9 +77,14 @@
 
 ### 事件总线
 
+通过 `this.$bus.$emit(...)` 发出（不是组件 `$emit`），父页面用 `$bus.$on` 监听：
+
 | 事件名             | 说明                                       | 类型                          |
 | :----------------- | :----------------------------------------- | :---------------------------- |
-| transRealReqsaData | 弹窗确定后回传已选资产批次，主组件监听并保存 | `(selection: Array) => void`  |
+| transRealReqsaData | 选择资产弹窗确定后回传已选批次数组，主组件监听后写入并保存 | `(selection: Array) => void`  |
+| refreshBusi        | 资产保存链路完成后通知刷新业务信息（`"busi"`） | `(busi: String) => void`     |
+
+> 源码中另有 4 处 `$bus.$emit("submitError")` 已被注释，当前不会发出该事件。
 
 ## 接口说明
 
@@ -170,7 +187,7 @@
 
 ### 保存业务表单
 
-资产保存后联动保存业务表单数据（源码中 save 方法调用，依赖外部注入的表单数据结构）。
+由 `save()` 发起（资产增删改之后），把 `asetInputArr`（资产侧字段）与 `curBusiForm`（业务表单字段）合并后的对象提交；成功后链式调用「保存车辆等扩展业务数据」。
 
 - 请求地址：`POST /ExpenseApply`
 
@@ -192,6 +209,8 @@
 ```
 
 ### 保存车辆等扩展业务数据
+
+`save()` 内部在 `busi_save` 成功后自动调用（`carSave`），业务页面一般不会单独触发。
 
 - 请求地址：`POST /ExpenseApply`
 

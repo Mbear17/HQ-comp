@@ -6,14 +6,18 @@
 
 ## 功能特性
 
-- 按开票部门分组展示开票内容卡片，支持「所有部门」及各部门项数统计
-- 支持按关键字搜索开票内容
-- 卡片点击选择/取消，已选卡片高亮并展示「已选」提示
-- 文本溢出时悬停显示完整名称与税率
-- 选择/取消后自动重新加载开票内容及已选状态
-- 内嵌经费项目组件（`expense-apply-fund`），按当前开票内容的 `prj_codedef` 联动过滤
+- 按开票部门分组展示开票内容卡片，左侧「所有部门」及各部门带项数统计
+- 支持按关键字搜索开票内容（不区分大小写）
+- 卡片点击选择/取消，已选卡片高亮并展示「已选：xxx」提示
+- 文本溢出时悬停显示完整名称与税率（`el-tooltip`，100ms 防抖检测）
+- 选择/取消后重新加载开票内容及已选状态
+- 选中判定优先按「部门 + 业务大类」（`dpt_code` + `catalog_no`）匹配，无值时回退 `goods_taxno`
+- 卡片区无匹配结果时展示「暂无匹配的开票内容」空态
+- 内嵌经费项目组件（`expense-apply-fund`），按当前开票内容的 `prj_codedef` 联动过滤；该子组件带 `:manual-load="true"`，**不自行发起请求**，由本组件 `fundReload()` / `fundClearChecked()` 驱动
 - 取消开票内容时先清空已选经费项目，再刷新开票内容与经费列表
-- 查看模式（`detail`）只读展示已选开票内容，不可切换
+- 标题随模式切换：编辑态「选择开票内容」、`detail` 态「开票内容信息」
+- 数据检测提示条（`datacheck-alert` 组件，由 `datacheck_msg` 驱动）仅编辑态显示
+- 查看模式（`detail`）只读展示已选开票内容，点击卡片不生效
 
 ## 使用示例
 
@@ -22,14 +26,16 @@
     document.write('<script src="/saap/component/ins-def-4101.js?v=' + Date.now() +'" type="text/javascript" charset="UTF-8"><\/script>');
 </script>
 
-<!-- 一般配合框架使用 -->
+<!-- 一般配合框架使用（当前仅 expense_apply_Inspect.html 以此方式挂载） -->
 <ins-def-4101
     v-if="item.panel_id === '4101'"
     :ref="'cpt' + item.panel_id"
     @re-load="reload"
-></ins-def-4101>
+    :datacheck_msg="datacheckMsgMap[item.panel_id] || ''"
+>
+</ins-def-4101>
 
-<!-- 查看模式下使用 -->
+<!-- 查看模式（组件已实现 detail 分支，当前无页面挂载） -->
 <ins-def-4101 detail :apply_id="apply.apply_id"></ins-def-4101>
 ```
 
@@ -47,8 +53,9 @@
 
 | 方法名 | 说明         | 类型                        |
 | :----- | :----------- | :-------------------------- |
-| load   | 加载组件数据 | `(callback?: Function) => void` |
-| save   | 保存组件     | `() => void`                |
+| load   | 加载组件数据（按 `detail` 走 detail / 编辑两条分支） | `(callback?: Function) => void` |
+| save   | 保存入口，**当前为空实现**（选择/取消由 `invDpt_save` / `invDpt_del` 即时落库） | `() => void`                |
+| callParentFunc | 通知父组件刷新，触发 `re-load` | `() => void`          |
 
 ### 事件
 
@@ -61,6 +68,7 @@
 ### 初始化开票内容
 
 - 请求地址：`POST /ExpenseApplyUBankArrV2`
+- 说明：加载全部开票内容卡片、按部门分组统计、已选开票内容与已选经费项目；成功后回调中会 `$nextTick` 调用子组件 `fundReload()` 按新 `prj_codedef` 重查经费。
 
 **请求参数**
 
@@ -96,9 +104,12 @@
 }
 ```
 
+> 未选中时 `invDpt` 为空对象，前端会把 `inv_type_no` / `goods_taxno` / `dpt_code` / `catalog_no` / `prj_codedef` 一并清空。
+
 ### 选择开票内容
 
 - 请求地址：`POST /ExpenseApplyUBankArrV2`
+- 说明：选择成功后重新执行 `invDpt_init`，并 `$nextTick` 调用子组件 `fundReload()` 刷新经费列表。
 
 **请求参数**
 
@@ -122,6 +133,7 @@
 ### 取消开票内容
 
 - 请求地址：`POST /ExpenseApplyUBankArrV2`
+- 说明：取消成功后先调用子组件 `fundClearChecked()` 清空已选经费项目，再执行 `invDpt_init` 并 `$nextTick` 调用 `fundReload()`。
 
 **请求参数**
 
@@ -172,5 +184,10 @@
 ```
 
 ::: tip 经费项目联动说明
-开票内容相关的 `fund_load`、`fund_save`、`fund_pagging` 等请求由内嵌的 `expense-apply-fund` 组件发起，本组件通过 `prj_codedef` 与 `fundReload` / `fundClearChecked` 方法与该子组件联动，接口详见 [报账-选经费卡](./expense-apply-fund.md)。
+`fund_init` / `fund_load` / `fund_pagging` / `fund_save` 在本文件中**已整体注释停用**（历史的内嵌经费表格），现由组合的 `expense-apply-fund` 组件（`CptExpenseApplyFund`）承担，本组件只通过 `prj_codedef` 属性与 `fundReload()` / `fundClearChecked()` 方法驱动它，接口详见 [报账-选经费卡](./expense-apply-fund.md)。
 :::
+
+## 版本说明
+
+- 早期版本在组件内嵌经费项目表格与 `fund_*` 系列请求，现已注释保留但不再执行，改为组合 `expense-apply-fund` 组件（带 `manual-load` 手动加载模式）。
+- 卡片选中判定由「按 `goods_taxno` 匹配」演进为「优先 `dpt_code` + `catalog_no`，无值再回退 `goods_taxno`」。

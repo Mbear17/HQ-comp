@@ -7,13 +7,15 @@
 ## 功能特性
 
 - 展示交通行程列表（出差人员、差标等级、行程日期、出发站、到达站、交通工具、舱位/等级、票面金额、实报金额）
-- 支持编辑/保存切换，保存前逐行必填校验
+- 支持编辑/保存切换，保存前逐行必填校验（提示"第 N 行的"xx"不能为空"）
 - 支持内联添加行程行
 - 支持行程删除（带确认提示，前端新增未保存行直接移除）
 - 非编辑态下同行人员（相同出差人员）的"出差人员""差标等级"两列自动行合并
+- 差标等级展示名优先取后端 `traveller_std_CN`，否则用 `getStdLevelName` 从 `stdlevels` 映射
 - 交通工具与舱位等级联动（切换交通工具后清空并重选舱位）
-- 表尾合计实报金额自动计算
-- 支持查看模式（detail），只读展示
+- 舱位/等级下拉支持**搜索、自定义输入（allow-create）、清空**（`filterable` + `allow-create` + `clearable`）
+- 表尾合计实报金额自动计算（`getTotalCostTraffic`）
+- 支持查看模式（detail），只读展示（隐藏编辑/保存/添加按钮）
 
 ## 使用示例
 
@@ -22,18 +24,18 @@
     document.write('<script src="/saap/component/ins-def-3002.js?v=' + Date.now() +'" type="text/javascript" charset="UTF-8"><\/script>');
 </script>
 
-<!-- 一般配合框架使用 -->
+<!-- 一般配合框架使用（真实页面写法，见 expense_apply_travel.html） -->
 <ins-def-3002
     v-if="item.panel_id === '3002'"
     :ref="'cpt' + item.panel_id"
-    :datacheck_msg="datacheck.msg3002"
     @re-load="reload"
+    :datacheck_msg="datacheckMsgMap[item.panel_id] || ''"
 >
 </ins-def-3002>
 
-<!-- 查看模式下使用 -->
+<!-- 查看模式下使用（真实页面写法，见 expense_apply_confirm/query/success.html） -->
 <section class="mb20" v-if="expend_ins.some(item => item.panel_id === '3002')">
-    <ins-def-3002 detail :datacheck_msg="datacheck.msg3002"></ins-def-3002>
+    <ins-def-3002 detail></ins-def-3002>
 </section>
 ```
 
@@ -46,13 +48,20 @@
 | detail         | 是否为查看模式             | `Boolean` | false  |
 | datacheck_msg  | 数据校验提示信息（展示用） | `String`  | ''     |
 
-### 方法或事件
+### 方法
+
+| 方法名          | 说明                                                             | 类型                             |
+| :-------------- | :--------------------------------------------------------------- | :------------------------------- |
+| load            | 加载行程与人员数据；`flag==='T'` 时先跑 `traffic_editinit` 再加载并触发 `re-load`，`'F'` 只加载 | `(flag: 'T'\|'F', callback?: Function) => void` |
+| callParentFunc  | 触发 `re-load` 通知框架刷新                                       | `() => void`                     |
+
+**组件未定义 `save()`**：编辑态保存走模板里的"保存"按钮 → `saveAllRows()` → 串行逐行提交 `traffic_editsave`，成功后 `load('F')`、退出编辑态并 `traffic_datacheck()`。
+
+### 事件
 
 | 事件名  | 说明               | 类型         |
 | :------ | :----------------- | :----------- |
 | re-load | 需要刷新框架时触发 | `() => void` |
-
-组件内置固定方法：`load(flag)` 加载行程与人员数据（flag 为 'T' 时先刷新编辑初始化数据再加载并触发 re-load）。
 
 ## 接口说明
 
@@ -136,6 +145,8 @@
 ```
 
 ### 保存交通行程
+
+由编辑态"保存"按钮 `saveAllRows()` 触发：先逐行做必填校验，通过后**串行**（`async/await` 逐条）提交，全部成功再 `load('F')` 退出编辑态并触发 `traffic_datacheck`。
 
 - 请求地址：`POST /ExpenseApplyUTravelV2`
 
@@ -254,4 +265,6 @@
 
 ## 版本说明
 
-源码中"添加其他行程"按钮已通过 `v-if="false"` 隐藏，但对应弹窗与 `traffic_editsave` 后端逻辑仍保留；`expend_load`、`busi_save`、`car_save` 相关业务费用联动逻辑同样保留在源码中，当前调用已被注释。
+源码中"添加其他行程"按钮已通过 `v-if="false"` 隐藏，但对应弹窗与 `traffic_editsave` 后端逻辑仍保留；`expend_load`、`busi_save`、`car_save` 相关业务费用联动逻辑同样保留在源码中，当前调用已被注释（`load` 与保存链路里的 `this.busi_save(...)` 均为注释状态）。
+
+舱位/等级下拉于 2026-11-30（r42589）增加 `filterable`、`allow-create`、`clearable`，可在预设舱位之外自行输入。

@@ -71,7 +71,7 @@ export default defineConfig({
           // collapsed: true,
           items: [
             { text: 'ins-def-1001 票据信息', link: '/comp/block/ins-def-1001' },
-            { text: 'ins-def-1012 多文件上传', link: '/comp/block/ins-def-1012' },
+            { text: 'ins-def-1012 报销要件', link: '/comp/block/ins-def-1012' },
             { text: 'ins-def-2001 采购结算单', link: '/comp/block/ins-def-2001' },
             { text: 'ins-def-2002 选择资产明细', link: '/comp/block/ins-def-2002' },
             { text: 'ins-def-2101 选择合同', link: '/comp/block/ins-def-2101' },
@@ -84,7 +84,6 @@ export default defineConfig({
             { text: 'ins-def-3007 国际差旅报销', link: '/comp/block/ins-def-3007' },
             { text: 'ins-def-4001 选择到款信息', link: '/comp/block/ins-def-4001' },
             { text: 'ins-def-4002 合同与待核销发票', link: '/comp/block/ins-def-4002' },
-            { text: 'ins-def-4003 城市间交通（预留）', link: '/comp/block/ins-def-4003' },
             { text: 'ins-def-4101 选择开票内容', link: '/comp/block/ins-def-4101' },
             { text: 'ins-def-4102 填写开票信息', link: '/comp/block/ins-def-4102' }
           ]

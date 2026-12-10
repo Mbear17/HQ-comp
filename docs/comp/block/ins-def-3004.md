@@ -12,8 +12,26 @@
 - 支持通过弹窗添加杂费项目（选择费用项目、输入金额，未选项目时校验提示）
 - 支持删除杂费项目（带确认弹窗，删除成功后联动保存业务金额）
 - 支持数据校验消息提示（`datacheck_msg`）
-- 支持查看模式（`detail`，只读展示）
+- 支持查看模式（`detail`）
 - 组件暴露固定方法 `load` / `save`，配合框架刷新与保存
+
+::: warning 当前不可达的交互
+模板右上角的「编辑 / 保存 / 添加」按钮、卡片上的「删除」图标**均已被注释掉**，`el-dialog` 添加弹窗没有打开入口：
+
+```html
+<div class="fr" v-if="!detail">
+<!--            <el-button v-show="!edit" ... @click="edit = true">编辑</el-button>-->
+<!--            <el-button v-show="edit" ... @click="edit_save()">保存</el-button>-->
+<!--            <el-button ... @click="addOthers()">添加</el-button>-->
+</div>
+```
+
+因此运行时**只有金额输入框可交互**；`addOthers` / `addOthersSubmit` / `del_others` 方法仍然保留，但没有任何 UI 触发它们。同理 `del_others` 成功后调用的 `busi_save` → `car_save` 联动链路当前不可达，`expend_load` 在 `created` / `load` 中的调用也被注释。
+:::
+
+::: tip detail 模式的真实行为
+`detail` 只控制右上角按钮区（`v-if="!detail"`），**金额输入框没有 `v-show`/`readonly` 控制**——查看模式下仍可编辑金额，失焦时照常调用 `othercost_save` 保存。若要在查询/确认页做到真正只读，需要另行处理。
+:::
 
 ## 使用示例
 
@@ -31,7 +49,7 @@
 >
 </ins-def-3004>
 
-<!-- 查看模式下使用 -->
+<!-- 查看模式（预留，当前无页面给 3004 传 detail） -->
 <ins-def-3004 detail :apply_id="apply.apply_id"></ins-def-3004>
 ```
 
@@ -41,17 +59,23 @@
 
 | 属性名         | 说明               | 类型      | 默认值 |
 | :------------- | :----------------- | :-------- | :----- |
-| detail         | 是否为查看模式     | `Boolean` | false  |
-| apply_id       | 业务单号           | `String`  | ''     |
+| detail         | 是否为查看模式（当前无页面传入，预留） | `Boolean` | false  |
+| apply_id       | 业务单号（组件内未使用，预留）       | `String`  | ''     |
 | datacheck_msg  | 数据校验提示消息   | `String`  | ''     |
 
 ### 方法
 
-| 事件名  | 说明               | 类型         |
-| :------ | :----------------- | :----------- |
-| re-load | 需要刷新框架时触发 | `() => void` |
+| 方法名         | 说明                                             |
+| :------------- | :----------------------------------------------- |
+| load           | 重新加载费用项目字典与杂费列表（框架固定方法）   |
+| save           | 框架固定方法，**当前为空实现**（仅 `console.log`）——金额保存在失焦时已由 `othercost_save` 完成 |
+| callParentFunc | 触发 `re-load` 事件；**组件内目前没有地方调用它** |
 
-组件同时提供固定命名方法：`load()`（重新加载数据）、`save()`（保存入口）。
+### 事件
+
+| 事件名  | 说明               | 回调参数   |
+| :------ | :----------------- | :--------- |
+| re-load | 需要刷新框架时触发（`callParentFunc` 内 `$emit`） | ''（空字符串） |
 
 ## 接口说明
 
@@ -165,7 +189,7 @@
 ### 加载费用定义（备用）
 
 - 请求地址：`POST /ExpenseApplyUTravelV2`
-- 说明：源码中保留 `expend_load` 方法，但当前版本 `created` / `load` 中的调用已被注释。
+- 说明：源码中保留 `expend_load` 方法，但 `created` / `load` 中的调用**已被注释**，且方法写入的 `this.expendDefs` 并非本组件 `data` 中声明的 `expdefs`——当前不可达，仅作留档。
 
 **请求参数**
 
@@ -189,7 +213,7 @@
 ### 业务金额联动保存
 
 - 请求地址：`POST /ExpenseApplyUInsV2`
-- 说明：删除杂费成功后调用，将各费用项目杂费合计金额写入业务表。
+- 说明：删除成功后调用，将各费用项目杂费合计金额写入业务表。**唯一调用方 `del_others` 的删除按钮已被注释，当前链路不可达。**
 
 **请求参数**
 

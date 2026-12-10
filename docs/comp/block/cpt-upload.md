@@ -1,12 +1,13 @@
 # 附件上传组件
 
 ::: tip 组件说明
-此组件用于附件上传和管理，支持文件自动上传、预览、下载和删除功能，并可根据文件类型展示对应图标。常用于报销单据等需要上传证明附件的场景。
+此组件用于附件上传和管理，支持文件自动上传、预览、下载和删除功能，并可根据文件类型展示对应图标。仅允许上传 PDF 与图片格式。常用于报销单据等需要上传证明附件的场景。
 :::
 
 ## 功能特性
 
 - 支持文件自动上传（`el-upload`，`auto-upload` 为 true）
+- 支持上传类型限制（仅 PDF 与图片，其他类型在上传前拦截并提示）
 - 支持按文件扩展名显示专属图标（PDF、PNG、JPG、DOC、XLS、JAR、ZIP，其他类型显示通用文件图标）
 - 支持文件下载（跳转后端下载地址）
 - 支持文件删除（非只读模式下显示删除按钮）
@@ -24,7 +25,7 @@
 
 <!-- 一般配合框架使用 -->
 <cpt-upload
-    v-if="item.panel_id === 'upload'"
+    v-if="item.panel_id === '1011'"
     :ref="'cpt' + item.panel_id"
     @re-load="reload"
     tip="请上传相关证明材料"
@@ -60,7 +61,7 @@
 | handleDownload | 下载指定附件，拼接 `docId`、`docOrd` 跳转下载地址        |
 | handleRemove   | 删除指定附件，成功后刷新列表并提示「删除成功！」         |
 | onSuccess      | 上传成功回调，重新拉取附件列表                           |
-| beforeUpload   | 上传前回调，当前为空实现                                 |
+| beforeUpload   | 上传前回调，校验文件类型（仅 `application/pdf` 与 `image/*`），不合法时 `$message.error` 提示并返回 `false` 阻止上传 |
 
 ### 事件
 
@@ -94,7 +95,7 @@
 ### 上传附件
 
 - 请求地址：`POST /ExpenseApplyUInsV2?ajax=true&act=edoc_upload`
-- 说明：由 `el-upload` 的 `action` 直接上传，上传成功后触发 `onSuccess` 重新加载列表。
+- 说明：由 `el-upload` 的 `action` 直接上传，上传成功后触发 `onSuccess` 重新加载列表。上传前经 `beforeUpload` 校验文件类型，仅 PDF 与图片（`image/*`）可通过，其他类型不会发出请求。
 
 **请求参数**
 
@@ -141,3 +142,7 @@
 1. **只读模式通过注入全局样式实现**
 
 `readonly` 为 true 时，组件在 `created` 阶段向 `document.head` 注入样式隐藏上传入口（`.el-upload--picture-card { display: none !important; }`），删除按钮则通过 `v-show="!readonly"` 控制。
+
+2. **仅允许上传 PDF 和图片**
+
+`beforeUpload` 按 Element UI 推荐写法校验 `file.type`（`application/pdf` 或 `image/*` 前缀），不合法时通过 `$message.error` 提示「只能上传 PDF 或图片格式的文件！」并返回 `false`，请求不会发出。历史附件中的其他类型（DOC、XLS、ZIP 等）仍正常展示图标，仅限制新上传。

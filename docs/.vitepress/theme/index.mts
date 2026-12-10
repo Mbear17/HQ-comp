@@ -1,7 +1,7 @@
 import DefaultTheme from 'vitepress/theme';
 import imageViewer from 'vitepress-plugin-image-viewer';
 import vImageViewer from 'vitepress-plugin-image-viewer/lib/vImageViewer.vue';
-import { EnhanceAppContext, useRoute } from 'vitepress';
+import { EnhanceAppContext, useRoute, inBrowser } from 'vitepress';
 // @ts-ignore
 import './custom.css';
 
@@ -14,7 +14,12 @@ export default {
     },
     setup() {
         const route = useRoute();
-        // 启用插件
-        imageViewer(route);
+        // VitePress 默认主题在 prefers-reduced-motion 下会把 * 的 transition-duration 置为 0s!important，
+        // 而 viewerjs 的 show/hide/zoom 状态机是靠 transitionend 事件推进的：
+        // 时长为 0 时该事件永不触发，弹窗就停在“只出遮罩、不出图”。
+        // 这里跟随系统偏好关闭过渡，让 viewerjs 走同步分支（直接 shown()/render()）。
+        const reducedMotion = inBrowser
+            && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        imageViewer(route, '.vp-doc', { transition: !reducedMotion });
     }
 };

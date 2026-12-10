@@ -6,16 +6,17 @@
 
 ## 功能特性
 
-- 按经费代码/名称模糊搜索，支持「包含余额为零」「包含已封存项目」过滤（CUP 另有「包含已结题项目」）
-- 已选经费置顶高亮，备选经费分页展示
-- 支持经费项目选择/取消，并实时 `fund_save` 持久化
-- 选择后触发 `fund_next` 经费规则校验，失败时提示并通知框架
-- 支持查看项目预算明细弹窗（预算数/执行数/预扣数/余额），并可导出预算分项
-- 业务类型 `apply_type === '60'` 时支持「添加经费项目」弹窗（项目名称、负责人、部门、结题日期）
-- 提供 `prj_codedef` 属性，配合 `fundReload` / `fundClearChecked` 与开票内容联动
-- `manualLoad` 为 true 时 created 不自动加载，由父组件驱动，避免并发请求遮罩冲突
-- 结题日期列按学校差异化展示（USTB 隐藏）；经费余额无权限时显示 `-`
+- 按经费代码/名称模糊搜索（回车或点搜索图标触发），支持「包含余额为零」「包含已封存项目」过滤（CUP 另有「包含已结题项目」），三个勾选框变化即重新查询
+- 已选经费置顶高亮（`cur_row`），备选经费按 `fund_pagging` 分页展示；表格列含序号/经费代码/经费名称/负责人/结题日期/经费余额/状态/预算/选择
+- 支持经费项目选择/取消（`+`/`-` 图标），选择后实时 `fund_save` 持久化
+- 选择后触发 `fund_next` 经费规则校验，失败时提示并通过总线 `submitError` 通知框架
+- 支持查看项目预算明细弹窗（预算代码/预算名称/预算数/执行数/预扣数/余额 + 合计行），并可导出预算分项
+- 业务类型 `apply_type === '60'` 时显示「添加经费项目」按钮，弹窗内可新建项目（项目名称、负责人、部门、结题日期）
+- 提供 `prj_codedef` 属性，配合 `fundReload` / `fundClearChecked` 与开票内容（4101）联动
+- `manualLoad` 为 true 时 created 不自动 `fundInit`/`fundLoad`，由父组件驱动，避免并发请求共用同一 loading 目标导致遮罩关不掉
+- 结题日期列按学校差异化展示（USTB 隐藏）；经费余额无权限（`_prop.grantAuth` 为空）时显示 `-`，预算图标置灰
 - 经费数据变化时通过事件总线 `refreshFund` 通知兄弟组件
+- 组件内部自行注册两个弹窗子组件（`expense-apply-fund-bgtwin` 预算明细、`expense-apply-fund-addFundWin` 添加项目），父页面无需额外引入
 
 ## 使用示例
 
@@ -24,16 +25,32 @@
     document.write('<script src="/saap/component/expense-apply-fund.js?v=' + Date.now() +'" type="text/javascript" charset="UTF-8"><\/script>');
 </script>
 
-<!-- 一般配合框架使用 -->
-<expense-apply-fund ref="fundList"></expense-apply-fund>
+<!-- 1) 报账框架内挂载（真实写法见 expense_apply.html:119） -->
+<expense-apply-fund @refreshFund="refreshFund" class="mb20">
+</expense-apply-fund>
 
-<!-- 配合开票内容组件使用（manualLoad + prj_codedef 联动） -->
-<expense-apply-fund
-    ref="fundList"
-    :prj_codedef="curPrjCodedef"
-    :manual-load="true"
-></expense-apply-fund>
+<!-- 2) 带 tip 插槽（真实写法见 expense_apply_fund.html:38） -->
+<expense-apply-fund>
+    <template slot="tip" v-if="apply_type === '60'">
+        <div class="title_line">
+            <span class="tips">
+                <i class="el-icon-warning-outline"></i>
+                2026年10月31日前开具票据对应的来款通过线下方式认领
+            </span>
+        </div>
+    </template>
+</expense-apply-fund>
+
+<!-- 3) 与开票内容组件联动（真实写法见 ins-def-4101.js:80） -->
+<expense-apply-fund v-if="!detail" ref="fundList" :prj_codedef="curPrjCodedef" :manual-load="true">
+</expense-apply-fund>
+
+<!-- 4101 内通过 ref 驱动加载 / 清空 -->
+self.$refs.fundList.fundReload()
+self.$refs.fundList.fundClearChecked()
 ```
+
+> 真实页面上的 `@refreshFund="refreshFund"` 绑定实际不会触发：组件只用 `$bus.$emit('refreshFund')` 发消息，生效的是父页面的 `this.$bus.$on('refreshFund', ...)`（见 `expense_apply.html:273`）。
 
 ## API
 
@@ -54,6 +71,13 @@
 | fundLoad        | 加载经费项目列表（可带 `prj_codedef`）       | `(flag?: 'T'|'F') => void`            |
 | fundSave        | 保存当前已选经费编码                         | `(callback?: Function) => void`       |
 
+### 插槽
+
+| 插槽名             | 说明                                                     |
+| :----------------- | :------------------------------------------------------- |
+| label_status_fund  | 搜索区上方的自定义内容（源码中目前未被任何页面使用）      |
+| tip                | 搜索区上方的提示条，真实页面用于业务类型 60 的开票提示     |
+
 ### 事件（事件总线 `$bus`）
 
 | 事件名        | 说明                                     | 触发/监听方式                     |
@@ -64,7 +88,9 @@
 | carReload     | `fund_init` 成功后通知行程组件重载       | 发送                              |
 | submitError   | `fund_next` 失败时通知框架               | 发送                              |
 | addFundAction | 打开新增项目弹窗时传递已选与 `vApplyId`  | 发送                              |
-| fund60AddButton | 控制是否加载新增项目部门列表           | 监听                              |
+| fund60AddButton | 控制是否加载新增项目部门列表           | 监听（由 `CptExpenseApplyFundAddFundwin` 注册） |
+
+> 本组件**没有**对外的 `this.$emit`：模板里出现的 `update:isShowBudget` / `update:isShowAddFund` / `tableRowCur` 是组件与其内部两个弹窗子组件之间的 `.sync` 及表格渲染用法，父页面监听不到，不属于对外 API。
 
 ## 接口说明
 

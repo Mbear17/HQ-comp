@@ -12,8 +12,19 @@
 - 支持合同选择/取消选择（已申请合同仅显示"已申请"，不可再选）
 - 已选合同固定置顶显示并高亮行
 - 支持合同金额拆分（将一笔合同金额拆分为两笔，第二笔自动计算）
-- 金额支持千分位格式化显示
+  - 第一笔留空/为 0 时第二笔自动等于全额，否则第二笔 = 待支付金额 − 第一笔
+  - 拆分金额走内部 `currency-input` 组件：编辑中显示原始数字，失焦后按 `decimals`（默认 2）显示千分位
+  - 第二笔输入框 `disabled`，只能改第一笔；「确认」后走 `div_save` 并刷新列表、通知框架
+- 金额列统一千分位格式化（`formatCurrency`）
 - 支持表格分页
+
+::: warning 分页会抛 `TypeError`
+`pageChange()` / `handleSizeChange()` 调用的 `this.prj_init()` **在本组件中没有定义**（`methods` 里不存在），点击分页或修改每页条数会直接抛 `TypeError`，列表不会刷新。要翻页只能重新触发 `confirm_init()`（如改筛选条件）。
+:::
+
+::: warning 未声明的 `datacheck_msg`
+页面会传 `:datacheck_msg="datacheckMsgMap[item.panel_id] || ''"`，但 `InsDef2101` **没有声明 props**，该值仅落到根元素的 `attrs`，组件内不读取、也不渲染 `datacheck-alert`。
+:::
 
 ## 使用示例
 
@@ -27,23 +38,43 @@
     v-if="item.panel_id === '2101'"
     :ref="'cpt' + item.panel_id"
     @re-load="reload"
+    :datacheck_msg="datacheckMsgMap[item.panel_id] || ''"
 >
 </ins-def-2101>
 ```
+
+真实页面：`expense_apply_Inspect.html`、`expense_apply_pay.html`（组件无 detail 模式，两页写法一致）。
 
 ## API
 
 ### 属性
 
-此组件无 props。
+`InsDef2101` 本身**未声明任何 props**（源码中无 `props` 块），页面传入的 `datacheck_msg` 仅作为非 prop 属性落到根元素。
+
+文件顶部另定义了内部子组件 `CurrencyInput`（模板里注册为 `currency-input`），供金额拆分弹窗使用：
+
+| 属性名   | 说明                                   | 类型                | 默认值 |
+| :------- | :------------------------------------- | :------------------ | :----- |
+| value    | 金额值，`v-model` 双向绑定             | `Number \| String`  | —      |
+| decimals | 失焦后展示的小数位数（千分位格式化）   | `Number`            | 2      |
+
+`CurrencyInput` 对外只透传 `input` / `blur` / `focus`（由内部 `handleInput` / `handleBlur` / `handleFocus` 发出），父页面不监听这些事件。
 
 ### 方法
+
+| 方法名         | 说明                                 | 类型                    |
+| :------------- | :----------------------------------- | :---------------------- |
+| load           | 重新初始化并加载合同列表             | `() => void`            |
+| save           | 保存（空实现，仅 console）           | `() => void`            |
+| callParentFunc | 触发 `re-load` 通知框架刷新          | `() => void`            |
+
+组件由 `created()` 自动调用 `confirm_init()` 完成首屏加载；`save()` 不做任何事。选择/取消选择、拆分保存成功后由组件内部调用 `callParentFunc()`。
+
+### 事件
 
 | 事件名  | 说明               | 类型         |
 | :------ | :----------------- | :----------- |
 | re-load | 需要刷新框架时触发 | `() => void` |
-
-组件内置固定方法：`load()` 重新加载合同列表，`save()` 为空实现。
 
 ## 接口说明
 
@@ -109,6 +140,8 @@
     "list": []                 // 合同列表
 }
 ```
+
+**行为说明**：每行补 `row_icon`（`el-icon-plus pointer` 未选 / `el-icon-minus pointer` 已选）后，把 `targetPrj1` 整体 `unshift` 到当前页顶部并加 `choose_row_1` 行高亮（未按当前页去重，与 2001 的写法不同）；`pagging[1]` 回写页码、`pagging[2]` 作为 `total`。
 
 ### 选择/取消选择合同
 

@@ -7,14 +7,17 @@
 ## 功能特性
 
 - 支持开票类型选择（专票/普票，由后端根据已选开票内容映射）
-- 支持「对方单位无需开票」勾选
+- 支持「对方单位无需开票」勾选（`no_inv`，当前不参与 `inv_save` 报文）
 - 购买方信息（名称、统一社会信用代码）与销售方信息并排展示，销售方只读
+- 商品服务种类旁提示"如需选择页面未列示的其他商品服务种类，请先与财务处确认"
 - 商品服务明细单行录入：种类、规格型号、单位、数量、单价、金额
 - 含税/不含税开关切换，单价与金额列标签随开关联动
 - 税率/征收率与税额只读，由后端回算回填
 - 价税合计支持大写与小写金额自动换算
-- 附加信息：收件人邮箱、收件人电话、发票备注
+- 附加信息：收件人邮箱、收件人电话、发票备注，并提示发票发送方式规则
 - 各字段变更后 300ms 防抖自动保存，必填未齐时不调接口
+- 保存成功后回填后端重算的单价/金额/税额与开票序号
+- 保存时若存在数据检测提示（`datacheck_msg` 非空），保存后重跑 `inv_datacheck` 并通知框架刷新
 - 查看模式（`detail`）以描述列表只读展示开票信息
 
 ## 使用示例
@@ -28,12 +31,12 @@
 <ins-def-4102
     v-if="item.panel_id === '4102'"
     :ref="'cpt' + item.panel_id"
-    :datacheck_msg="item.datacheck_msg"
     @re-load="reload"
+    :datacheck_msg="datacheckMsgMap[item.panel_id] || ''"
 ></ins-def-4102>
 
 <!-- 查看模式下使用 -->
-<ins-def-4102 detail :apply_id="apply.apply_id" :datacheck_msg="item.datacheck_msg"></ins-def-4102>
+<ins-def-4102 detail :apply_id="apply.apply_id"></ins-def-4102>
 ```
 
 ## API
@@ -52,6 +55,8 @@
 | :----- | :----------------------------- | :-------------------------- |
 | load   | 初始化加载（类型/列表/明细）   | `() => void`                |
 | save   | 保存开票信息（detail 下跳过）  | `() => void`                |
+
+组件内置固定方法：`callParentFunc()` 触发 `re-load` 通知框架刷新。
 
 ### 事件
 
@@ -239,6 +244,12 @@
 }
 ```
 
+**行为说明**：
+
+- 300ms 防抖后才发起；`validateInvForm()` 校验购买方名称/信用代码、商品种类、单位、数量、单价、金额，未填齐直接跳过不调接口。
+- 成功后用 `inv_issuedtl` 回填后端重算的税额、金额、单价（保留两位小数），并记录 `inv_issue.inv_ord` 供下次更新。
+- `datacheck_msg` 非空时，保存成功后追加调用 `inv_datacheck`，完成后再 `callParentFunc()` 通知框架刷新。
+
 ### 开票信息数据检测
 
 - 请求地址：`POST /ExpenseApplyUBankArrV2`
@@ -268,3 +279,11 @@
 unit_name2: '北京科技大学',
 unit_code2: '121000004000022245',
 ```
+
+2. **加载链路**
+
+编辑模式：`inv_init`（4101 已选类型/商品）→ `inv_load`（开票列表）→ `inv_editInit`（取第一条明细）；查看模式第一步改走 `query_load_UBankArrV2Inv`。接口支持多张开票单，当前功能只取第一条。
+
+3. **`no_inv`（对方单位无需开票）未持久化**
+
+该勾选只存在于前端 `inv_form.no_inv`，`inv_save` 的 `formDatas` 中不含此字段，后端不会保存。
