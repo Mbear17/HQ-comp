@@ -1,7 +1,11 @@
 import DefaultTheme from 'vitepress/theme';
 import imageViewer from 'vitepress-plugin-image-viewer';
 import vImageViewer from 'vitepress-plugin-image-viewer/lib/vImageViewer.vue';
+import { ElTooltip } from 'element-plus';
+// 只引 tooltip 自己的样式（含 base / popper 依赖），不整包引入 element-plus
+import 'element-plus/es/components/tooltip/style/css';
 import HomeIndex from './components/HomeIndex.vue';
+import ThemeCards from './components/ThemeCards.vue';
 import { EnhanceAppContext, useRoute, inBrowser } from 'vitepress';
 // @ts-ignore
 import './custom.css';
@@ -13,6 +17,8 @@ export default {
         // 注册全局组件（可选）
         ctx.app.component('vImageViewer', vImageViewer);
         ctx.app.component('HomeIndex', HomeIndex);
+        ctx.app.component('ThemeCards', ThemeCards);
+        ctx.app.component('ElTooltip', ElTooltip);
     },
     setup() {
         const route = useRoute();

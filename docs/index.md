@@ -15,6 +15,12 @@ hero:
       link: /guide/
 ---
 
+## 主题
+
+四套主题共用一份结构样式，色值全部走 CSS 变量，换学校只改配置、不改页面。完整色表见 [系统主题](/comp/theme)。
+
+<ThemeCards />
+
 ## 组件索引
 
 <HomeIndex />

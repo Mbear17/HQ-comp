@@ -64,12 +64,7 @@ HQWeb 全站颜色由 **四套主题** 统一驱动：结构样式只写一份�
 
 ### 四主题核心色并排速览
 
-| 主题 | 主题色 | 浅背景 | hover | 深按压 | 选中行 |
-|---|---|---|---|---|---|
-| CUP | <i class="swatch sw-cup-primary"></i>`#EF3531` | <i class="swatch sw-cup-bg"></i>`#FEF5F4` | <i class="swatch sw-cup-hover"></i>`#F25D5A` | <i class="swatch sw-cup-dark"></i>`#BF2A27` | <i class="swatch sw-cup-selected"></i>`#FABCBA` |
-| USTB | <i class="swatch sw-ustb-primary"></i>`#005B94` | <i class="swatch sw-ustb-bg"></i>`#EAEFF5` | <i class="swatch sw-ustb-hover"></i>`#336EAD` | <i class="swatch sw-ustb-dark"></i>`#004976` | <i class="swatch sw-ustb-selected"></i>`#A4C3D8` |
-| HEUET | <i class="swatch sw-heuet-primary"></i>`#30669F` | <i class="swatch sw-heuet-bg"></i>`#EBF0F6` | <i class="swatch sw-heuet-hover"></i>`#5985B2` | <i class="swatch sw-heuet-dark"></i>`#26527F` | <i class="swatch sw-heuet-selected"></i>`#B3C7DD` |
-| CQJTU | <i class="swatch sw-cqjtu-primary"></i>`#94070A` | <i class="swatch sw-cqjtu-bg"></i>`#F5E7E7` | <i class="swatch sw-cqjtu-hover"></i>`#A9393B` | <i class="swatch sw-cqjtu-dark"></i>`#760608` | <i class="swatch sw-cqjtu-selected"></i>`#D8A4A5` |
+<ThemeCards />
 
 ### 全局色（不随主题变化，四套共用）
 
@@ -94,7 +89,7 @@ HQWeb 全站颜色由 **四套主题** 统一驱动：结构样式只写一份�
 | <i class="swatch sw-bg-page"></i> | `--hq-bg-page` | 页面底色 | `#efeded` |
 | <i class="swatch sw-bg-white"></i> | `--hq-bg-white` | 白底 | `#ffffff` |
 
-> 以上色值与 `WebRoot/css/theme/tokens.css` 一一对应；改主题色只改 tokens.css（及本页 `<style>` 中对应 swatch，供文档预览同步）。
+> 以上色值与 `WebRoot/css/theme/tokens.css` 一一对应；改主题色只改 tokens.css（及 `theme/custom.css` 中对应 swatch，供文档预览同步）。
 
 ### 主题图标（四套 SVG，2026-11-25）
 
@@ -198,7 +193,7 @@ window.HQ_UNIT  = 'JLUFE';   // 单位代码 → favicon，与 SystemConfig 的 
 }
 ```
 
-**只改 tokens.css，不要去改各页面/组件里的 css。** 若希望本页色块同步显示新色，改本文件顶部 `<style>` 里对应的 `.sw-*` 类。
+**只改 tokens.css，不要去改各页面/组件里的 css。** 若希望本页色块同步显示新色，改 `docs/.vitepress/theme/custom.css` 里对应的 `.sw-*` 类。
 
 ### 3.3 页面里写新样式
 
@@ -263,69 +258,3 @@ var icons = {
 9. **上线前**：确认 `theme-config.js` 已改成目标学校主题；上线后抽查报账页、`flow_audit`、首页、移动端页面。
 10. **绿色禁用**：主题相关图标/强调色不要用 `#67C23A`，一律跟主题色。
 
-
-
-<style>
-.swatch {
-  display: inline-block;
-  width: 1.15em;
-  height: 1.15em;
-  border-radius: 3px;
-  vertical-align: -0.15em;
-  margin-right: 6px;
-  border: 1px solid rgba(0, 0, 0, 0.12);
-  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.15);
-}
-.sw-success { background: #7cba59; }
-.sw-warning { background: #e6af58; }
-.sw-warning-tint { background: #FEF2D9; }
-.sw-danger { background: #EF3531; }
-.sw-danger-tint { background: #FEF0F0; }
-.sw-info { background: #757575; }
-.sw-secondary { background: #4a78ab; }
-.sw-highlight { background: #F8FD70; }
-.sw-text-primary { background: #333333; }
-.sw-text-regular { background: #666666; }
-.sw-text-sec { background: #999999; }
-.sw-border-base { background: #dcdfe6; }
-.sw-border-light { background: #e4e7ed; }
-.sw-border-lighter { background: #ebeef5; }
-.sw-bg-page { background: #efeded; }
-.sw-bg-white { background: #ffffff; }
-.sw-cup-primary { background: #EF3531; }
-.sw-cup-bg { background: #FEF5F4; }
-.sw-cup-hover { background: #F25D5A; }
-.sw-cup-dark { background: #BF2A27; }
-.sw-cup-selected { background: #FABCBA; }
-.sw-cup-fade { background: #FEF5F4; }
-.sw-cup-border { background: #F5B5B4; }
-.sw-cup-border-l { background: #FAD5D4; }
-.sw-cup-tint { background: #FDF0EF; }
-.sw-ustb-primary { background: #005B94; }
-.sw-ustb-bg { background: #EAEFF5; }
-.sw-ustb-hover { background: #336EAD; }
-.sw-ustb-dark { background: #004976; }
-.sw-ustb-selected { background: #A4C3D8; }
-.sw-ustb-fade { background: #EAEFF5; }
-.sw-ustb-border { background: #B7C9DB; }
-.sw-ustb-border-l { background: #D0DEEA; }
-.sw-ustb-tint { background: #F0F4F8; }
-.sw-heuet-primary { background: #30669F; }
-.sw-heuet-bg { background: #EBF0F6; }
-.sw-heuet-hover { background: #5985B2; }
-.sw-heuet-dark { background: #26527F; }
-.sw-heuet-selected { background: #B3C7DD; }
-.sw-heuet-fade { background: #EBF0F6; }
-.sw-heuet-border { background: #C3D0E0; }
-.sw-heuet-border-l { background: #D6DEE9; }
-.sw-heuet-tint { background: #F2F5F9; }
-.sw-cqjtu-primary { background: #94070A; }
-.sw-cqjtu-bg { background: #F5E7E7; }
-.sw-cqjtu-hover { background: #A9393B; }
-.sw-cqjtu-dark { background: #760608; }
-.sw-cqjtu-selected { background: #D8A4A5; }
-.sw-cqjtu-fade { background: #F5E7E7; }
-.sw-cqjtu-border { background: #D9AFB0; }
-.sw-cqjtu-border-l { background: #E9CFD0; }
-.sw-cqjtu-tint { background: #F8F0F0; }
-</style>

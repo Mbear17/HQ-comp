@@ -210,6 +210,142 @@
     color: var(--hq-red-ink);
 }
 
+/* ---------- 主题色 ----------
+   排版参照 Element 文档的色彩页：主色大块承载名称与色值，下方接一条色阶。
+   色块与色阶条复用文件末尾的 .sw-* 色板类，这里不重复写色值。
+   不加 .VPHome 前缀——同一套卡片也用在系统主题页。 */
+
+.hq-themes {
+    margin-top: 18px;
+    display: grid;
+    /* 固定档位而不是 auto-fit：auto-fit 在某些宽度会排成 3 列，
+       第 4 套主题孤零零掉到第二行。1 / 2 / 4 列永远不会出现孤行。 */
+    grid-template-columns: minmax(0, 1fr);
+    gap: 24px;
+}
+
+@media (min-width: 640px) {
+    .hq-themes {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 24px;
+    }
+}
+
+/* 四列阈值：内容区要放得下 4 张约 250px 的卡 + 3 道 24px 间隙，
+   对应视口约 1200px；再窄就退回两列，避免名字挤成三行。 */
+@media (min-width: 1200px) {
+    .hq-themes {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+}
+
+/* 外框是静止的：hover 时只有里面的色块动 */
+.hq-theme {
+    display: flex;
+    flex-direction: column;
+    background: var(--vp-c-bg);
+    border: 1px solid var(--hq-line);
+    border-radius: 8px;
+}
+
+/* 主色大块：只放大、不位移。位移会在它和色阶之间拉出一道白缝；
+   1.015 刚好盖过 1px 边框并微微探出外框，配阴影读作「浮起」。 */
+.hq-theme-head {
+    flex: 1;
+    min-height: 104px;
+    padding: 14px 16px 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    color: #fff;
+    border-radius: 7px 7px 0 0;
+    transform-origin: center center;
+    transition: transform 0.35s cubic-bezier(0.22, 0.61, 0.36, 1),
+        box-shadow 0.35s cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+
+.hq-theme-head:hover {
+    transform: scale(1.015);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.16);
+}
+
+.dark .hq-theme-head:hover {
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.5);
+}
+
+.hq-theme-label {
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 1.45;
+}
+
+.hq-theme-value {
+    font-family: var(--vp-font-family-mono);
+    font-size: 15px;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+}
+
+.hq-theme-ramp {
+    display: flex;
+    /* flex 比 grid 贴边：最后一块会顶到容器右缘，不留亚像素缝 */
+    align-items: flex-start;
+}
+
+/* 覆盖 .swatch 的固定尺寸、外边距与描边 */
+.hq-theme-ramp i {
+    flex: 1 1 0;
+    min-width: 0;
+    height: auto;
+    aspect-ratio: 1;
+    margin: 0;
+    border: none;
+    border-radius: 0;
+    box-shadow: none;
+    transform-origin: center center;
+    transition: transform 0.3s cubic-bezier(0.22, 0.61, 0.36, 1),
+        box-shadow 0.3s cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+
+/* 两端的方块向内缩放，放大时不会探出卡片左右边 */
+.hq-theme-ramp i:first-child {
+    transform-origin: left center;
+    border-bottom-left-radius: 7px;
+}
+
+.hq-theme-ramp i:last-child {
+    transform-origin: right center;
+    border-bottom-right-radius: 7px;
+}
+
+/* 原地放大 + 阴影「脱离图层」：只 scale，不位移 */
+.hq-theme-ramp i:hover {
+    position: relative;
+    z-index: 3;
+    transform: scale(1.14);
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.22);
+}
+
+.dark .hq-theme-ramp i:hover {
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.55);
+}
+
+/* 这两处 hover 必须有过渡动画。
+   VitePress 的全局 reduced-motion 规则写在 @layer __vitepress_base 里，
+   且 important 声明的层序是反的（层内 > 层外），所以裸写 !important 会被压过；
+   必须放进同一个层，靠类选择器(0,1,0) > *(0,0,0) 生效，只影响主题色块。 */
+@media (prefers-reduced-motion: reduce) {
+    @layer __vitepress_base {
+        .hq-theme-head {
+            transition-duration: 0.35s, 0.35s !important;
+        }
+
+        .hq-theme-ramp i {
+            transition-duration: 0.3s, 0.3s !important;
+        }
+    }
+}
+
 @media (max-width: 640px) {
     .VPHome .hq-index {
         padding: 4px 14px 12px;
@@ -231,3 +367,72 @@
 .VPNavScreenMenuLink.active[href="/HQ-comp/"] {
     color: var(--hq-red-ink);
 }
+
+/* ============================================================
+   色板 swatch
+   原先写在 docs/comp/theme.md 的 <style> 里，靠 markdown 样式抽取；
+   首页要用这些色块，抽到主题 CSS 才能保证 dev / build 都全局生效。
+   色值仍与 WebRoot/css/theme/tokens.css 一一对应，改主题色两处同步。
+   ============================================================ */
+.swatch {
+  display: inline-block;
+  width: 1.15em;
+  height: 1.15em;
+  border-radius: 3px;
+  vertical-align: -0.15em;
+  margin-right: 6px;
+  border: 1px solid rgba(0, 0, 0, 0.12);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.15);
+}
+.sw-success { background: #7cba59; }
+.sw-warning { background: #e6af58; }
+.sw-warning-tint { background: #FEF2D9; }
+.sw-danger { background: #EF3531; }
+.sw-danger-tint { background: #FEF0F0; }
+.sw-info { background: #757575; }
+.sw-secondary { background: #4a78ab; }
+.sw-highlight { background: #F8FD70; }
+.sw-text-primary { background: #333333; }
+.sw-text-regular { background: #666666; }
+.sw-text-sec { background: #999999; }
+.sw-border-base { background: #dcdfe6; }
+.sw-border-light { background: #e4e7ed; }
+.sw-border-lighter { background: #ebeef5; }
+.sw-bg-page { background: #efeded; }
+.sw-bg-white { background: #ffffff; }
+.sw-cup-primary { background: #EF3531; }
+.sw-cup-bg { background: #FEF5F4; }
+.sw-cup-hover { background: #F25D5A; }
+.sw-cup-dark { background: #BF2A27; }
+.sw-cup-selected { background: #FABCBA; }
+.sw-cup-fade { background: #FEF5F4; }
+.sw-cup-border { background: #F5B5B4; }
+.sw-cup-border-l { background: #FAD5D4; }
+.sw-cup-tint { background: #FDF0EF; }
+.sw-ustb-primary { background: #005B94; }
+.sw-ustb-bg { background: #EAEFF5; }
+.sw-ustb-hover { background: #336EAD; }
+.sw-ustb-dark { background: #004976; }
+.sw-ustb-selected { background: #A4C3D8; }
+.sw-ustb-fade { background: #EAEFF5; }
+.sw-ustb-border { background: #B7C9DB; }
+.sw-ustb-border-l { background: #D0DEEA; }
+.sw-ustb-tint { background: #F0F4F8; }
+.sw-heuet-primary { background: #30669F; }
+.sw-heuet-bg { background: #EBF0F6; }
+.sw-heuet-hover { background: #5985B2; }
+.sw-heuet-dark { background: #26527F; }
+.sw-heuet-selected { background: #B3C7DD; }
+.sw-heuet-fade { background: #EBF0F6; }
+.sw-heuet-border { background: #C3D0E0; }
+.sw-heuet-border-l { background: #D6DEE9; }
+.sw-heuet-tint { background: #F2F5F9; }
+.sw-cqjtu-primary { background: #94070A; }
+.sw-cqjtu-bg { background: #F5E7E7; }
+.sw-cqjtu-hover { background: #A9393B; }
+.sw-cqjtu-dark { background: #760608; }
+.sw-cqjtu-selected { background: #D8A4A5; }
+.sw-cqjtu-fade { background: #F5E7E7; }
+.sw-cqjtu-border { background: #D9AFB0; }
+.sw-cqjtu-border-l { background: #E9CFD0; }
+.sw-cqjtu-tint { background: #F8F0F0; }

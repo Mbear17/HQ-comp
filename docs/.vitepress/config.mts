@@ -7,6 +7,14 @@ export default defineConfig({
   description: "记录组件的用法，方便查询开发",
   lang: "zh-CN",
   lastUpdated: true,
+  // element-plus 只用到 ElTooltip。默认 SSR 会把它 external 掉，
+  // 由 Node 直接 require，遇到包里的 .css 导入就报 ERR_UNKNOWN_FILE_EXTENSION；
+  // 让 Vite 打进 bundle，样式才能正常处理。
+  vite: {
+    ssr: {
+      noExternal: ['element-plus'],
+    },
+  },
   locales: {
     "/": {
       label: "简体中文",
