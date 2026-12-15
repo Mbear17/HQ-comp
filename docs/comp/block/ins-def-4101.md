@@ -1,7 +1,7 @@
 # 选择开票内容
 
 ::: tip 组件说明
-此组件用于在报账流程中选择开票内容（商品服务种类），按开票部门分组展示卡片，并与经费项目组件联动过滤。常用于开票相关业务申请中的开票内容与经费项目选择。
+此组件用于在报账流程中选择开票内容（开票业务类型），按开票部门分组展示卡片，并与经费项目组件联动过滤。常用于开票相关业务申请中的开票内容与经费项目选择。
 :::
 
 ## 图示
@@ -13,11 +13,13 @@
 ## 功能特性
 
 - 按开票部门分组展示开票内容卡片，左侧「所有部门」及各部门带项数统计
-- 支持按关键字搜索开票内容（不区分大小写）
+- 接口 `invDptsMap` 按部门分组，值为该部门的开票业务类型数组（`{ dpt_code: [ ... ] }`），前端展开平铺为卡片列表
+- 卡片名优先显示 `catalog_name`（开票业务类型名称），回退 `_prop.goods_name` / `goods_taxno`
+- 支持按关键字搜索开票内容（不区分大小写，匹配卡片显示名）
 - 卡片点击选择/取消，已选卡片高亮并展示「已选：xxx」提示
-- 文本溢出时悬停显示完整名称与税率（`el-tooltip`，100ms 防抖检测）
+- 文本溢出时悬停显示完整名称与税率（`el-tooltip`，100ms 防抖检测）；卡片 `key` 与溢出判定映射使用 `dpt_code` + `catalog_no`（不同部门/业务可共用 `goods_taxno`）
 - 选择/取消后重新加载开票内容及已选状态
-- 选中判定优先按「部门 + 业务大类」（`dpt_code` + `catalog_no`）匹配，无值时回退 `goods_taxno`
+- 选中判定优先按「部门 + 业务大类」（`dpt_code` + `catalog_no`）匹配，无值时回退 `goods_taxno`；「已选」提示同样按该规则查找已选卡片
 - 卡片区无匹配结果时展示「暂无匹配的开票内容」空态
 - 内嵌经费项目组件（`expense-apply-fund`），按当前开票内容的 `prj_codedef` 联动过滤；该子组件带 `:manual-load="true"`，**不自行发起请求**，由本组件 `fundReload()` / `fundClearChecked()` 驱动
 - 取消开票内容时先清空已选经费项目，再刷新开票内容与经费列表
@@ -90,13 +92,40 @@
     "isOvertime": false,
     "objectMap": {
         "invDptsMap": {
-            "001": {
-                "goods_taxno": "1010101",
-                "inv_type_no": "01",
-                "dpt_code": "D001",
-                "catalog_no": "C01",
-                "_prop": { "goods_name": "咨询服务费", "taxrate": 6, "dpt_name": "科研处" }
-            }
+            "C0100": [
+                {
+                    "dpt_code": "C0100",
+                    "catalog_no": "1",
+                    "catalog_name": "文献检索费",
+                    "inv_type_no": "02",
+                    "goods_taxno": "1010101",
+                    "prj_codedef": "BGT01",
+                    "expend_code": "E0101",
+                    "_prop": { "goods_name": "咨询服务费", "taxrate": 6, "dpt_name": "科研处" }
+                },
+                {
+                    "dpt_code": "C0100",
+                    "catalog_no": "2",
+                    "catalog_name": "科技查新费",
+                    "inv_type_no": "02",
+                    "goods_taxno": "1010102",
+                    "prj_codedef": "BGT01",
+                    "expend_code": "E0102",
+                    "_prop": { "goods_name": "科技服务费", "taxrate": 6, "dpt_name": "科研处" }
+                }
+            ],
+            "B0800": [
+                {
+                    "dpt_code": "B0800",
+                    "catalog_no": "1",
+                    "catalog_name": "资产管理费",
+                    "inv_type_no": "02",
+                    "goods_taxno": "1010101",
+                    "prj_codedef": "BGT02",
+                    "expend_code": "E0801",
+                    "_prop": { "goods_name": "咨询服务费", "taxrate": 6, "dpt_name": "资产处" }
+                }
+            ]
         },
         "invDpt": {
             "inv_type_no": "01",
@@ -110,6 +139,8 @@
 }
 ```
 
+> `invDptsMap` 结构为 `{ 部门编码: UBP_inv_departs[] }`，每个元素是一条开票业务类型（唯一标识为 `dpt_code` + `catalog_no`），部门名称、商品服务名称、税率在 `_prop` 中。
+>
 > 未选中时 `invDpt` 为空对象，前端会把 `inv_type_no` / `goods_taxno` / `dpt_code` / `catalog_no` / `prj_codedef` 一并清空。
 
 ### 选择开票内容
@@ -197,3 +228,4 @@
 
 - 早期版本在组件内嵌经费项目表格与 `fund_*` 系列请求，现已注释保留但不再执行，改为组合 `expense-apply-fund` 组件（带 `manual-load` 手动加载模式）。
 - 卡片选中判定由「按 `goods_taxno` 匹配」演进为「优先 `dpt_code` + `catalog_no`，无值再回退 `goods_taxno`」。
+- 适配后端 `invDpt_init` 新数据结构（2026-12-15）：`invDptsMap` 由 `{ 部门编码: 单个对象 }` 改为 `{ 部门编码: 对象数组 }`；卡片名称优先取 `catalog_name`；卡片 `key`、tooltip 溢出映射与「已选」提示匹配改用 `dpt_code` + `catalog_no`。
