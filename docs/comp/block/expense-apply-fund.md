@@ -19,7 +19,9 @@
 - 支持查看项目预算明细弹窗（预算代码/预算名称/预算数/执行数/预扣数/余额 + 合计行），并可导出预算分项
 - 业务类型 `apply_type === '60'` 时显示「添加经费项目」按钮，弹窗内可新建项目（项目名称、负责人、部门、结题日期）
 - 提供 `prj_codedef` 属性，配合 `fundReload` / `fundClearChecked` 与开票内容（4101）联动
-- `manualLoad` 为 true 时 created 不自动 `fundInit`/`fundLoad`，由父组件驱动，避免并发请求共用同一 loading 目标导致遮罩关不掉
+- `manualLoad` 为 true 时 created 不自动 `fundInit`/`fundLoad`，由父组件（4101）通过 `fundReload` 驱动，避免与父组件初始化重复请求
+- 经费区域（搜索栏 + 表格）统一使用组件内 `v-loading`（`fundLoadingCount` 计数聚合 `fund_init` / `fund_load` / `fund_pagging` / `fund_save` / `fund_clear` / `fund_budget` 等请求），不再为这些请求配置全局 `axios` loading，避免同一 target 并发请求导致遮罩泄漏、残留全屏 loading
+- `fundInit` / `fundLoad` / `fund_pagging`（`loadPage`）均带请求序号（`initSeq` / `loadSeq`），快速连续触发 `fundReload` 时过期响应会被丢弃，只应用最后一次请求结果
 - 结题日期列按学校差异化展示（USTB 隐藏）；经费余额无权限（`_prop.grantAuth` 为空）时显示 `-`，预算图标置灰
 - 经费数据变化时通过事件总线 `refreshFund` 通知兄弟组件
 - 组件内部自行注册两个弹窗子组件（`expense-apply-fund-bgtwin` 预算明细、`expense-apply-fund-addFundWin` 添加项目），父页面无需额外引入
@@ -71,10 +73,10 @@ self.$refs.fundList.fundClearChecked()
 
 | 方法名          | 说明                                         | 类型                                  |
 | :-------------- | :------------------------------------------- | :------------------------------------ |
-| fundReload      | 重查已选并刷新经费列表（开票内容联动时调用） | `(callback?: Function) => void`       |
-| fundClearChecked| 清空已选经费（`fund_save` 传 `prjCodes=''`） | `(callback?: Function) => void`       |
+| fundReload      | 重查已选并刷新经费列表（开票内容联动时调用），`callback` 在列表加载完成后触发 | `(callback?: Function) => void`       |
+| fundClearChecked| 清空已选经费（`fund_save` 传 `prjCodes=''`），失败时调用 `errback` | `(callback?: Function, errback?: Function) => void` |
 | fundInit        | 初始化已选经费项目                           | `(callback?: Function) => void`       |
-| fundLoad        | 加载经费项目列表（可带 `prj_codedef`）       | `(flag?: 'T'|'F') => void`            |
+| fundLoad        | 加载经费项目列表（可带 `prj_codedef`），`done` 在后续分页加载完成后触发 | `(flag?: 'T'|'F', done?: Function) => void`            |
 | fundSave        | 保存当前已选经费编码                         | `(callback?: Function) => void`       |
 
 ### 插槽
@@ -418,3 +420,9 @@ if (unitCode === 'CUP') {
     return valueSymbol + "-";
 }
 ```
+
+5. **loading 与并发请求修复（2026-12-16）**
+
+原实现给 `fund_init` / `fund_load` 等请求配置全局 `loading: { target: ... }`。全局拦截器（`axiosHeader.js`）按 target 只记录最后一个 loading 实例，多个请求并发打同一 target 时旧遮罩不会被关闭；连续点击开票内容卡片触发多轮 `fundReload` 时，残留遮罩会覆盖全屏且不消失。
+
+现改为：移除这些请求的全局 `loading` 配置，在经费区域容器上使用本地 `v-loading="fundLoading"`（`fundLoadingCount` 计数）；`fundInit` / `fundLoad` / `loadPage` 通过 `initSeq` / `loadSeq` 丢弃过期响应；`fundReload` 开头递增 `loadSeq` 作废在途的 `fund_load` / `fund_pagging` 响应。

@@ -19,6 +19,8 @@
 - 卡片点击选择/取消，已选卡片高亮并展示「已选：xxx」提示
 - 文本溢出时悬停显示完整名称与税率（`el-tooltip`，100ms 防抖检测）；卡片 `key` 与溢出判定映射使用 `dpt_code` + `catalog_no`（不同部门/业务可共用 `goods_taxno`）
 - 选择/取消后重新加载开票内容及已选状态
+- 选择/取消请求进行中锁定卡片点击（`invBusy`），避免连续点击引发并发请求；请求失败或加载完成后自动解锁
+- 卡片区域 loading 覆盖保存/取消与重新加载全过程（`v-loading="initLoading || invBusy"`）；`invDpt_init` 使用请求序号（`initSeq`）丢弃过期响应，仅最新一次响应生效
 - 选中判定优先按「部门 + 业务大类」（`dpt_code` + `catalog_no`）匹配，无值时回退 `goods_taxno`；「已选」提示同样按该规则查找已选卡片
 - 卡片区无匹配结果时展示「暂无匹配的开票内容」空态
 - 内嵌经费项目组件（`expense-apply-fund`），按当前开票内容的 `prj_codedef` 联动过滤；该子组件带 `:manual-load="true"`，**不自行发起请求**，由本组件 `fundReload()` / `fundClearChecked()` 驱动
@@ -229,3 +231,4 @@
 - 早期版本在组件内嵌经费项目表格与 `fund_*` 系列请求，现已注释保留但不再执行，改为组合 `expense-apply-fund` 组件（带 `manual-load` 手动加载模式）。
 - 卡片选中判定由「按 `goods_taxno` 匹配」演进为「优先 `dpt_code` + `catalog_no`，无值再回退 `goods_taxno`」。
 - 适配后端 `invDpt_init` 新数据结构（2026-12-15）：`invDptsMap` 由 `{ 部门编码: 单个对象 }` 改为 `{ 部门编码: 对象数组 }`；卡片名称优先取 `catalog_name`；卡片 `key`、tooltip 溢出映射与「已选」提示匹配改用 `dpt_code` + `catalog_no`。
+- loading 与并发点击优化（2026-12-16）：新增 `invBusy` 点击锁与 `initSeq` 过期响应丢弃；经费项目区域改为组件内统一 loading（见 [报账-选经费卡](./expense-apply-fund.md) 版本说明第 5 条），连续点击卡片不再出现两个先后 loading 或残留全屏 loading。
