@@ -1,0 +1,72 @@
+<svg id="提交失败" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="556" height="253.393" viewBox="0 0 556 253.393">
+  <defs>
+    <style>
+      .cls-1 {
+        fill: #f5e7e7;
+      }
+
+      .cls-2 {
+        fill: #fcc;
+      }
+
+      .cls-3 {
+        fill: #fff;
+      }
+
+      .cls-4 {
+        fill: #d8a4a5;
+      }
+
+      .cls-5 {
+        fill: red;
+        stroke-width: 4px;
+      }
+
+      .cls-5, .cls-6 {
+        stroke: #fff;
+      }
+
+      .cls-6, .cls-8 {
+        fill: none;
+      }
+
+      .cls-6 {
+        stroke-width: 9px;
+      }
+
+      .cls-7 {
+        stroke: none;
+      }
+
+      .cls-9 {
+        filter: url(#矩形_215);
+      }
+    </style>
+    <filter id="矩形_215" x="188" y="93.393" width="190" height="149" filterUnits="userSpaceOnUse">
+      <feOffset dy="3" input="SourceAlpha"/>
+      <feGaussianBlur stdDeviation="3" result="blur"/>
+      <feFlood flood-opacity="0.161"/>
+      <feComposite operator="in" in2="blur"/>
+      <feComposite in="SourceGraphic"/>
+    </filter>
+  </defs>
+  <ellipse id="椭圆_80" data-name="椭圆 80" class="cls-1" cx="278" cy="28" rx="278" ry="28" transform="translate(0 197.393)"/>
+  <path id="路径_104" data-name="路径 104" class="cls-2" d="M151.53,0A150.893,150.893,0,0,1,280.773,229.821H20.594C7.523,207.482,0,179.4,0,151.53A151.53,151.53,0,0,1,151.53,0Z" transform="translate(127)"/>
+  <g class="cls-9" transform="matrix(1, 0, 0, 1, 0, 0)">
+    <rect id="矩形_215-2" data-name="矩形 215" class="cls-3" width="172" height="131" transform="translate(197 99.39)"/>
+  </g>
+  <rect id="矩形_216" data-name="矩形 216" class="cls-4" width="103" height="11" rx="5.5" transform="translate(251 154.393)"/>
+  <rect id="矩形_217" data-name="矩形 217" class="cls-4" width="22" height="11" rx="5.5" transform="translate(216 154.393)"/>
+  <rect id="矩形_218" data-name="矩形 218" class="cls-4" width="103" height="11" rx="5.5" transform="translate(251 175.393)"/>
+  <rect id="矩形_219" data-name="矩形 219" class="cls-4" width="22" height="11" rx="5.5" transform="translate(216 175.393)"/>
+  <rect id="矩形_220" data-name="矩形 220" class="cls-4" width="103" height="10" rx="5" transform="translate(251 198.393)"/>
+  <rect id="矩形_221" data-name="矩形 221" class="cls-4" width="22" height="10" rx="5" transform="translate(216 198.393)"/>
+  <g id="组_312" data-name="组 312" transform="translate(243.291 54.719)">
+    <g id="椭圆_79" data-name="椭圆 79" class="cls-5" transform="translate(-0.291 -0.327)">
+      <circle class="cls-7" cx="40.5" cy="40.5" r="40.5"/>
+      <circle class="cls-8" cx="40.5" cy="40.5" r="38.5"/>
+    </g>
+    <path id="路径_105" data-name="路径 105" class="cls-6" d="M721.555,16082.089l17.287,17.553,17.241-17.553" transform="translate(-698.529 -16059.233)"/>
+    <path id="路径_170" data-name="路径 170" class="cls-6" d="M721.555,16099.643l17.287-17.553,17.241,17.553" transform="translate(-698.528 -16041.682)"/>
+  </g>
+</svg>

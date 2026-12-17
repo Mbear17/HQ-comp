@@ -1,0 +1,155 @@
+// ins-def-4002 合同与待核销发票 —— 假数据（内存态：选/取消发票、改合同都会即时反映）
+(function () {
+  var state = {
+    vApplyId: 'APPLY20260001',
+    total_amt: 500,
+    contract_no: 'HT-2026-0012',
+    contract_name: '实验室设备采购合同',
+    due_flag: 'F',
+    from_name: '',
+    selected: ['DUE2026001'],
+    all: [
+      {
+        duerec_id: 'DUE2026001',
+        request_id: 'REQ001',
+        dtldue_amt: 200,
+        _prop: {
+          inacc_prjcode: 'A2026-01',
+          rp_name: '国家自然科学基金项目',
+          inv_date: '2026-11-02',
+          due_payname: '北京华夏科技有限公司',
+          abst: '技术服务费',
+          digital_invno: '26110000123456789',
+          due_amt: 500
+        }
+      },
+      {
+        duerec_id: 'DUE2026002',
+        request_id: 'REQ002',
+        dtldue_amt: 300,
+        _prop: {
+          inacc_prjcode: 'A2026-02',
+          rp_name: '横向课题-智慧校园平台研发',
+          inv_date: '2026-11-08',
+          due_payname: '上海启明信息技术有限公司',
+          abst: '软件开发费',
+          digital_invno: '26110000123456790',
+          due_amt: 800
+        }
+      },
+      {
+        duerec_id: 'DUE2026003',
+        request_id: 'REQ003',
+        dtldue_amt: 0,
+        _prop: {
+          inacc_prjcode: 'B2026-07',
+          rp_name: '教学改革专项经费',
+          inv_date: '2026-10-21',
+          due_payname: '北京华夏科技有限公司',
+          abst: '培训服务费',
+          digital_invno: '26110000123456791',
+          due_amt: 1200
+        }
+      },
+      {
+        duerec_id: 'DUE2026004',
+        request_id: 'REQ004',
+        dtldue_amt: 150,
+        _prop: {
+          inacc_prjcode: 'B2026-09',
+          rp_name: '实验室建设与设备维护',
+          inv_date: '2026-11-12',
+          due_payname: '天津恒远仪器有限公司',
+          abst: '仪器维保费',
+          digital_invno: '26110000123456792',
+          due_amt: 650
+        }
+      }
+    ]
+  };
+
+  function selectedRows() {
+    return state.all.filter(function (r) {
+      return state.selected.indexOf(r.duerec_id) >= 0;
+    });
+  }
+
+  function recomputeTotal() {
+    state.total_amt = selectedRows().reduce(function (sum, r) {
+      return sum + Number((r._prop && r._prop.due_amt) || 0);
+    }, 0);
+  }
+
+  function ok() {
+    return { success: true };
+  }
+
+  window.__CASE = {
+    component: 'InsDef4002',
+    props: {
+      datacheck_msg: '',
+      divider: true
+    },
+    deps: ['saap/component/datacheck-alert.js'],
+    mock: {
+      // 默认用非 USTB 学校，才能看到「对方单位无需开票」与「如需开具发票…」提示
+      loadCommon: {
+        success: true,
+        objectMap: { comJo: { unit_code: 'CUP', unit_name: '中国石油大学' } }
+      },
+      due_init: function () {
+        recomputeTotal();
+        return {
+          success: true,
+          objectMap: {
+            total_amt: state.total_amt,
+            contract_no: state.contract_no,
+            contract_name: state.contract_name,
+            due_flag: state.due_flag,
+            from_name: state.from_name,
+            duearrivals: selectedRows()
+          }
+        };
+      },
+      due_load: function (cfg) {
+        var kw = String((cfg.data && cfg.data.from_name) || '').trim();
+        var arr = state.all.filter(function (r) {
+          if (state.selected.indexOf(r.duerec_id) >= 0) return false;
+          if (kw && (r._prop.due_payname || '').indexOf(kw) < 0) return false;
+          return true;
+        });
+        return { success: true, objectMap: { duearrivals: arr } };
+      },
+      due_save: function (cfg) {
+        var id = cfg.data && cfg.data.duerec_id;
+        if (id && state.selected.indexOf(id) < 0) state.selected.push(id);
+        return ok();
+      },
+      due_del: function (cfg) {
+        var id = cfg.data && cfg.data.duerec_id;
+        state.selected = state.selected.filter(function (x) { return x !== id; });
+        return ok();
+      },
+      contract_save: function (cfg) {
+        var d = cfg.data || {};
+        if (d.contract_no !== undefined) state.contract_no = d.contract_no;
+        if (d.contract_name !== undefined) state.contract_name = d.contract_name;
+        if (d.due_flag !== undefined) state.due_flag = d.due_flag;
+        return ok();
+      },
+      due_datacheck: ok(),
+      query_load_BankArrV2Due: function () {
+        recomputeTotal();
+        return {
+          success: true,
+          objectMap: {
+            total_amt: state.total_amt,
+            duearrivals: selectedRows(),
+            contract_no: state.contract_no,
+            contract_name: state.contract_name
+          }
+        };
+      }
+    }
+  };
+})();

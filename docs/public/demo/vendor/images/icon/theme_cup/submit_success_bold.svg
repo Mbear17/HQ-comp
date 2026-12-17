@@ -1,0 +1,31 @@
+<svg width="436" height="199" viewBox="0 0 436 199" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g clip-path="url(#clip0_116_1509)">
+<path fill-rule="evenodd" clip-rule="evenodd" d="M436 176.5C436 188.926 338.398 199 218 199C97.6019 199 0 188.926 0 176.5C0 164.074 97.6019 154 218 154C338.398 154 436 164.074 436 176.5Z" fill="#fef5f4"/>
+<path fill-rule="evenodd" clip-rule="evenodd" d="M217.765 0C283.366 0 336.546 53.18 336.546 118.781C336.546 141.282 330.007 162.112 319.075 180.151H115.127C104.881 162.64 98.9844 140.626 98.9844 118.781C98.9844 53.18 152.164 0 217.765 0Z" fill="#ef3531"/>
+<g filter="url(#filter0_d_116_1509)">
+<path fill-rule="evenodd" clip-rule="evenodd" d="M154 77H288V180H154V77Z" fill="white"/>
+</g>
+<path fill-rule="evenodd" clip-rule="evenodd" d="M196 125C196 122.791 197.791 121 200 121H274C276.209 121 278 122.791 278 125C278 127.209 276.209 129 274 129H200C197.791 129 196 127.209 196 125Z" fill="#fef5f4"/>
+<path fill-rule="evenodd" clip-rule="evenodd" d="M169 125C169 122.791 170.791 121 173 121H183C185.209 121 187 122.791 187 125C187 127.209 185.209 129 183 129H173C170.791 129 169 127.209 169 125Z" fill="#fef5f4"/>
+<path fill-rule="evenodd" clip-rule="evenodd" d="M196 142C196 139.791 197.791 138 200 138H274C276.209 138 278 139.791 278 142C278 144.209 276.209 146 274 146H200C197.791 146 196 144.209 196 142Z" fill="#fef5f4"/>
+<path fill-rule="evenodd" clip-rule="evenodd" d="M169 142C169 139.791 170.791 138 173 138H183C185.209 138 187 139.791 187 142C187 144.209 185.209 146 183 146H173C170.791 146 169 144.209 169 142Z" fill="#fef5f4"/>
+<path fill-rule="evenodd" clip-rule="evenodd" d="M196 159C196 156.791 197.791 155 200 155H274C276.209 155 278 156.791 278 159C278 161.209 276.209 163 274 163H200C197.791 163 196 161.209 196 159Z" fill="#fef5f4"/>
+<path fill-rule="evenodd" clip-rule="evenodd" d="M169 159C169 156.791 170.791 155 173 155H183C185.209 155 187 156.791 187 159C187 161.209 185.209 163 183 163H173C170.791 163 169 161.209 169 159Z" fill="#fef5f4"/>
+<path d="M221.5 45C237.792 45 251 58.2076 251 74.5C251 90.7924 237.792 104 221.5 104C205.208 104 192 90.7924 192 74.5C192 58.2076 205.208 45 221.5 45Z" fill="#008036" stroke="white" stroke-width="4"/>
+<path d="M202.845 74.4014L215.219 86.9658L240.157 62.0293" stroke="white" stroke-width="5"/>
+</g>
+<defs>
+<filter id="filter0_d_116_1509" x="148" y="74" width="146" height="115" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feColorMatrix in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="hardAlpha"/>
+<feOffset dy="3"/>
+<feGaussianBlur stdDeviation="3"/>
+<feColorMatrix type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.16 0"/>
+<feBlend mode="normal" in2="BackgroundImageFix" result="effect1_dropShadow_116_1509"/>
+<feBlend mode="normal" in="SourceGraphic" in2="effect1_dropShadow_116_1509" result="shape"/>
+</filter>
+<clipPath id="clip0_116_1509">
+<rect width="436" height="199" fill="white"/>
+</clipPath>
+</defs>
+</svg>

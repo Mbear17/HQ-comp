@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="14.487" height="16.309" viewBox="0 0 14.487 16.309">
+  <defs>
+    <style>
+      .cls-1 {
+        fill: #fff;
+      }
+
+      .cls-2 {
+        fill: none;
+        stroke: #fff;
+      }
+    </style>
+  </defs>
+  <g id="组_18632" data-name="组 18632" transform="translate(-405.438 -155.2)">
+    <path id="减去_1" data-name="减去 1" class="cls-1" d="M21908.844,12068.037h-9.453v-6.836h5.676v2.123h1.8v-2.123h5.773v3.123l-.033.033h-1l.033-.033v-2.122h-3.773v2.117h-3.795v-2.117h-3.68v4.834h8.453v1Z" transform="translate(-21493.951 -11897.656)"/>
+    <path id="路径_336" data-name="路径 336" class="cls-2" d="M409.076,168.621v-6.413h1.832v6.413" transform="translate(-2.172 -4.579)"/>
+    <path id="路径_337" data-name="路径 337" class="cls-2" d="M415.228,157.66v-1.929h8.632v8.342" transform="translate(-6.492 -0.031)"/>
+    <path id="路径_338" data-name="路径 338" class="cls-2" d="M421.381,165.284h5.707" transform="translate(-11.192 -6.739)"/>
+    <path id="路径_339" data-name="路径 339" class="cls-2" d="M421.381,165.284h5.707" transform="translate(-11.192 -3.845)"/>
+    <g id="组_1757" data-name="组 1757" transform="translate(415.049 166.632)">
+      <path id="路径_350" data-name="路径 350" class="cls-1" d="M.424,3.825C.089,3.828,0,3.554,0,3.219V.606C0,.271.089.01.424,0S.847.271.847.606V3.219C.847,3.554.759,3.823.424,3.825Z" transform="translate(4.877 2.541) rotate(90)"/>
+      <path id="路径_355" data-name="路径 355" class="cls-1" d="M245.424,847.824c-.335,0-.424-.271-.424-.606v-2.613c0-.335.089-.6.424-.606s.424.271.424.606v2.613C245.847,847.553,245.759,847.822,245.424,847.824Z" transform="translate(-242.459 -842.947)"/>
+    </g>
+  </g>
+</svg>

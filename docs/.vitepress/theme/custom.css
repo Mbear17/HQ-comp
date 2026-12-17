@@ -436,3 +436,100 @@
 .sw-cqjtu-border { background: #D9AFB0; }
 .sw-cqjtu-border-l { background: #E9CFD0; }
 .sw-cqjtu-tint { background: #F8F0F0; }
+
+/* ---------- 组件演示 iframe ---------- */
+
+.hq-demo {
+    margin: 16px 0 6px;
+}
+
+.hq-demo-toolbar {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 8px;
+    font-size: 13px;
+}
+
+.hq-demo-toolbar-label {
+    color: var(--vp-c-text-3);
+    margin-right: 2px;
+}
+
+.hq-demo-theme-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 3px 10px;
+    border: 1px solid var(--hq-line);
+    border-radius: 14px;
+    background: var(--vp-c-bg);
+    color: var(--vp-c-text-2);
+    font-size: 12.5px;
+    line-height: 1.6;
+    cursor: pointer;
+    transition: border-color 0.15s ease, color 0.15s ease, background-color 0.15s ease;
+}
+
+.hq-demo-theme-btn:hover {
+    color: var(--vp-c-text-1);
+    border-color: var(--vp-c-text-3);
+}
+
+.hq-demo-theme-btn.active {
+    color: var(--hq-red-ink);
+    border-color: var(--hq-red-ink);
+    background: rgba(239, 53, 49, 0.06);
+}
+
+.dark .hq-demo-theme-btn.active {
+    background: rgba(255, 128, 123, 0.12);
+}
+
+.hq-demo-theme-btn .swatch {
+    margin-right: 0;
+    flex: none;
+}
+
+.hq-demo-open {
+    margin-left: auto;
+    color: var(--vp-c-text-2);
+    font-size: 13px;
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+.hq-demo-open:hover {
+    color: var(--hq-red-ink);
+    text-decoration: underline;
+}
+
+.hq-demo-frame {
+    display: block;
+    width: 100%;
+    border: 1px solid var(--hq-line);
+    border-radius: 8px;
+    background: #ffffff;
+}
+
+.hq-demo-bar {
+    margin-top: 8px;
+    font-size: 13px;
+    color: var(--vp-c-text-3);
+}
+
+/* ---------- 文档全宽布局 ----------
+   VitePress 默认在 ≥1440px 时把整页按 --vp-layout-max-width(1440px) 居中限宽，
+   正文列 .content-container 又被卡在 688px。
+   这里放开：左侧目录贴左、右侧页面导航贴右，中间正文占满剩余宽度。 */
+
+:root {
+    /* 用 100%（而非 100vw）避免滚动条把两侧撑出横向溢出 */
+    --vp-layout-max-width: 100%;
+}
+
+/* VitePress 的选择器带 [data-v-xxx]，特异性更高，这里用 !important 压过 */
+.VPDoc.has-aside .content-container {
+    max-width: none !important;
+}

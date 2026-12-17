@@ -10,11 +10,9 @@
 car50 模块中的开关 `showLaborTaxCalculator` **恒为 `false`（组件已下线）**：`data()` 初值为 false 且 `carInit()` 里再次强制置为 false，因此页面上 `<labor-tax-calculator>` 不会渲染。组件本体与计算逻辑完好，重新上线只需把该开关置 `true`。
 :::
 
-## 图示
+## 演示
 
-::: tip 待补充截图
-本组件的界面截图待补充，补充后删除本提示。
-:::
+<ComponentDemo />
 
 ## 功能特性
 

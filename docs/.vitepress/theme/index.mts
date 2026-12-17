@@ -6,6 +6,7 @@ import { ElTooltip } from 'element-plus';
 import 'element-plus/es/components/tooltip/style/css';
 import HomeIndex from './components/HomeIndex.vue';
 import ThemeCards from './components/ThemeCards.vue';
+import ComponentDemo from './components/ComponentDemo.vue';
 import { EnhanceAppContext, useRoute, inBrowser } from 'vitepress';
 // @ts-ignore
 import './custom.css';
@@ -19,6 +20,7 @@ export default {
         ctx.app.component('HomeIndex', HomeIndex);
         ctx.app.component('ThemeCards', ThemeCards);
         ctx.app.component('ElTooltip', ElTooltip);
+        ctx.app.component('ComponentDemo', ComponentDemo);
     },
     setup() {
         const route = useRoute();

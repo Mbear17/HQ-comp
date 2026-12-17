@@ -1,0 +1,79 @@
+/* ============================================================
+ * HQ 主题令牌 tokens.css —— 全系统唯一色值来源（四主题）
+ * 结构：:root 默认 CUP；[data-theme=...] 覆盖其余主题
+ * theme.js 依据 theme-config.js 设置 <html data-theme="...">
+ * ============================================================ */
+
+/* ---------- 全局状态色（不随主题变化） ---------- */
+:root {
+  --hq-success: #7cba59;
+  --hq-warning: #e6af58;
+  --hq-warning-tint: #FEF2D9;
+  --hq-danger: #EF3531;
+  --hq-danger-tint: #FEF0F0;
+  --hq-info: #757575;
+  --hq-secondary: #4a78ab;
+  --hq-highlight: #F8FD70;
+
+  --hq-text-primary: #333333;
+  --hq-text-regular: #666666;
+  --hq-text-secondary: #999999;
+  --hq-border-base: #dcdfe6;
+  --hq-border-light: #e4e7ed;
+  --hq-border-lighter: #ebeef5;
+  --hq-bg-page: #efeded;
+  --hq-bg-white: #ffffff;
+}
+
+/* ---------- CUP（默认） ---------- */
+:root,
+[data-theme="CUP"] {
+  --hq-primary: #EF3531;
+  --hq-primary-bg: #FEF5F4;
+  --hq-primary-hover: #F25D5A;
+  --hq-primary-dark: #BF2A27;
+  --hq-primary-selected: #FABCBA;
+  --hq-primary-fade: #FEF5F4;
+  --hq-primary-border: #F5B5B4;
+  --hq-primary-border-light: #FAD5D4;
+  --hq-primary-tint: #FDF0EF;
+}
+
+/* ---------- USTB ---------- */
+[data-theme="USTB"] {
+  --hq-primary: #005B94;
+  --hq-primary-bg: #EAEFF5;
+  --hq-primary-hover: #336EAD;
+  --hq-primary-dark: #004976;
+  --hq-primary-selected: #A4C3D8;
+  --hq-primary-fade: #EAEFF5;
+  --hq-primary-border: #B7C9DB;
+  --hq-primary-border-light: #D0DEEA;
+  --hq-primary-tint: #F0F4F8;
+}
+
+/* ---------- HEUET（及老版报账、小客户） ---------- */
+[data-theme="HEUET"] {
+  --hq-primary: #30669F;
+  --hq-primary-bg: #EBF0F6;
+  --hq-primary-hover: #5985B2;
+  --hq-primary-dark: #26527F;
+  --hq-primary-selected: #B3C7DD;
+  --hq-primary-fade: #EBF0F6;
+  --hq-primary-border: #C3D0E0;
+  --hq-primary-border-light: #D6DEE9;
+  --hq-primary-tint: #F2F5F9;
+}
+
+/* ---------- CQJTU ---------- */
+[data-theme="CQJTU"] {
+  --hq-primary: #94070A;
+  --hq-primary-bg: #F5E7E7;
+  --hq-primary-hover: #A9393B;
+  --hq-primary-dark: #760608;
+  --hq-primary-selected: #D8A4A5;
+  --hq-primary-fade: #F5E7E7;
+  --hq-primary-border: #D9AFB0;
+  --hq-primary-border-light: #E9CFD0;
+  --hq-primary-tint: #F8F0F0;
+}

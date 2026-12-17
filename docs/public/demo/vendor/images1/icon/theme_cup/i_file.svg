@@ -1,0 +1,21 @@
+<svg id="detail_查看" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 18 18">
+  <defs>
+    <style>
+      .cls-1 {
+        fill: #fff;
+        opacity: 0;
+      }
+
+      .cls-2 {
+        fill: #ef3531;
+      }
+    </style>
+  </defs>
+  <rect id="内容背景" class="cls-1" width="18" height="18"/>
+  <g id="档案系统-档案管理-灰" transform="translate(-326.034 -16.754)">
+    <path id="路径_900" data-name="路径 900" class="cls-2" d="M342.237,32.957H327.83V18.55h14.407Zm-12.966-1.441H340.8V19.991H329.271Z" transform="translate(0)"/>
+    <path id="路径_901" data-name="路径 901" class="cls-2" d="M428.372,320.437H439.9v1.441H428.372Z" transform="translate(-99.101 -297.561)"/>
+    <path id="路径_902" data-name="路径 902" class="cls-2" d="M781,170.038m-.72,0a.72.72,0,1,0,.72-.72A.72.72,0,0,0,780.279,170.038Z" transform="translate(-445.966 -148.607)"/>
+    <path id="路径_903" data-name="路径 903" class="cls-2" d="M781,471.723m-.72,0A.72.72,0,1,0,781,471,.72.72,0,0,0,780.279,471.723Z" transform="translate(-445.966 -445.969)"/>
+  </g>
+</svg>

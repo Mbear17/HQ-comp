@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>组件演示</title>
+<script>
+  // 主题：?theme=CUP|USTB|HEUET|CQJTU，默认 CUP（tokens.css 的 :root 默认主题）
+  (function () {
+    var q = new URLSearchParams(location.search);
+    var t = (q.get('theme') || 'CUP').toUpperCase();
+    if (['CUP', 'USTB', 'HEUET', 'CQJTU'].indexOf(t) === -1) t = 'CUP';
+    document.documentElement.setAttribute('data-theme', t);
+  })();
+
+  // 父页面（VitePress 的 ComponentDemo）切换主题：直接改 data-theme，不重载 iframe
+  window.addEventListener('message', function (e) {
+    var d = e.data;
+    if (!d || d.type !== 'hq-demo-theme' || !d.theme) return;
+    var t = String(d.theme).toUpperCase();
+    if (['CUP', 'USTB', 'HEUET', 'CQJTU'].indexOf(t) === -1) return;
+    document.documentElement.setAttribute('data-theme', t);
+    window.HQ_THEME = t;
+  });
+
+  // 记录运行期错误，验证脚本用
+  window.__demoErrors = [];
+  window.addEventListener('error', function (e) {
+    window.__demoErrors.push(String((e && e.message) || e));
+  });
+  window.addEventListener('unhandledrejection', function (e) {
+    window.__demoErrors.push('unhandledrejection: ' + String(e && e.reason));
+  });
+
+  // 组件模板里写死绝对路径的图片（/images1/icon/...、/ExpenseApplyUInsV2?...act=inv_createQR）：
+  // 在 /HQ-comp/ base 的 demo 里会 404。在 Vue 创建/设置 <img> 之前就改写成 demo 可用地址。
+  (function () {
+    var QR = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(
+      '<svg xmlns="http://www.w3.org/2000/svg" width="140" height="140">' +
+      '<rect width="140" height="140" rx="6" fill="#fff"/>' +
+      '<rect x="10" y="10" width="120" height="120" rx="4" fill="none" stroke="#c8c8c8" stroke-width="2"/>' +
+      '<text x="70" y="76" font-size="13" text-anchor="middle" fill="#999">二维码(演示)</text></svg>'
+    );
+    window.__demoRewriteAsset = function (v) {
+      if (typeof v !== 'string') return v;
+      if (/^\/(images1|images)\//.test(v)) return 'vendor' + v;
+      if (/^\/ExpenseApply[^?#]*\?.*inv_createQR/.test(v)) return QR;
+      return v;
+    };
+    var origSetAttr = Element.prototype.setAttribute;
+    Element.prototype.setAttribute = function (name, value) {
+      if (this && this.tagName === 'IMG' && String(name).toLowerCase() === 'src') {
+        value = window.__demoRewriteAsset(value);
+      }
+      return origSetAttr.call(this, name, value);
+    };
+    var desc = Object.getOwnPropertyDescriptor(HTMLImageElement.prototype, 'src');
+    if (desc && desc.set) {
+      Object.defineProperty(HTMLImageElement.prototype, 'src', {
+        configurable: true,
+        get: desc.get,
+        set: function (v) { desc.set.call(this, window.__demoRewriteAsset(v)); }
+      });
+    }
+  })();
+
+  // el-upload 的直传走 XMLHttpRequest（不经过 axios），这里把上传请求拦成假成功：
+  // 命中 act=edoc_upload / ins_edocupload / inv_upload 时不发网络请求，
+  // 回调 window.__CASE.onFakeUpload({ url, act, filename }) 让 case 更新自己的假数据。
+  (function () {
+    var proto = window.XMLHttpRequest && window.XMLHttpRequest.prototype;
+    if (!proto) return;
+    var UPLOAD_ACT = /[?&]act=(edoc_upload|ins_edocupload|inv_upload)\b/;
+    var origOpen = proto.open;
+    var origSend = proto.send;
+
+    proto.open = function (method, url) {
+      this.__demoUploadUrl = UPLOAD_ACT.test(String(url || '')) ? String(url) : '';
+      return origOpen.apply(this, arguments);
+    };
+
+    function readFilename(url) {
+      var m = String(url || '').match(/[?&]filename=([^&]+)/);
+      if (m) {
+        try { return decodeURIComponent(m[1]); } catch (e) {}
+      }
+      return '';
+    }
+
+    proto.send = function (body) {
+      var url = this.__demoUploadUrl;
+      if (!url) return origSend.apply(this, arguments);
+
+      var xhr = this;
+      var filename = readFilename(url);
+      if (!filename && body && typeof body.entries === 'function') {
+        try {
+          var it = body.entries();
+          var step;
+          while (!(step = it.next()).done) {
+            var v = step.value[1];
+            if (v && v.name) { filename = v.name; break; }
+          }
+        } catch (e) {}
+      }
+      filename = filename || '上传文件.pdf';
+
+      var m = url.match(UPLOAD_ACT);
+      var act = m ? m[1] : '';
+      var resp = { success: true };
+      try {
+        if (window.__CASE && typeof window.__CASE.onFakeUpload === 'function') {
+          resp = window.__CASE.onFakeUpload({ url: url, act: act, filename: filename }) || resp;
+        }
+      } catch (e) {
+        console.error('[demo] onFakeUpload 出错:', e);
+      }
+
+      setTimeout(function () {
+        var text = JSON.stringify(resp);
+        Object.defineProperty(xhr, 'status', { configurable: true, value: 200 });
+        Object.defineProperty(xhr, 'readyState', { configurable: true, value: 4 });
+        Object.defineProperty(xhr, 'responseText', { configurable: true, value: text });
+        Object.defineProperty(xhr, 'response', { configurable: true, value: text });
+        if (typeof xhr.onload === 'function') {
+          try { xhr.onload({ type: 'load', target: xhr }); } catch (e) { console.error(e); }
+        }
+      }, 400);
+    };
+  })();
+
+  // 下载统一拦截：demo 没有真实后端，任何下载/导出都拦住并提示「demo不支持下载功能」。
+  // 命中：window.open(...)、location.href 整页跳转（Navigation API）、<a href> 指向下载地址或带 download 属性
+  (function () {
+    function isDownloadUrl(url) {
+      var s = String(url || '');
+      if (!s) return false;
+      if (/[?&]down(=|&|#|$)/i.test(s)) return true; // /ExpenseApply?down=...
+      var m = s.match(/[?&]act=([^&#]*)/i);
+      return !!m && /down/i.test(decodeURIComponent(m[1])); // edoc_download / ins_edocDown
+    }
+
+    window.__demoDownloadBlocked = 0;
+    window.__demoBlockDownload = function () {
+      window.__demoDownloadBlocked++;
+      var msg = 'demo不支持下载功能';
+      var V = window.Vue;
+      if (V && V.prototype && typeof V.prototype.$message === 'function') {
+        V.prototype.$message({ type: 'warning', message: msg });
+      } else {
+        console.info('[demo] ' + msg);
+      }
+    };
+
+    // 真实页面 refFiles 里有全局 Base64，expense-apply-fund 导出拼接 location.href 会用到
+    if (!window.Base64) {
+      window.Base64 = {
+        encode: function (s) {
+          try { return btoa(unescape(encodeURIComponent(String(s)))); } catch (e) { return ''; }
+        }
+      };
+    }
+
+    // window.open（ins-def-1012 文件预览 / 下载范例）
+    var origOpen = window.open;
+    window.open = function (url) {
+      if (isDownloadUrl(url)) {
+        window.__demoBlockDownload();
+        return null;
+      }
+      return origOpen.apply(window, arguments);
+    };
+
+    // location.href = '...'（cpt-upload 下载、expense-apply-fund 导出）：
+    // navigate 事件在导航发生前触发，preventDefault 取消这次跳转
+    if (window.navigation && typeof window.navigation.addEventListener === 'function') {
+      window.navigation.addEventListener('navigate', function (e) {
+        var url = (e.destination && e.destination.url) || '';
+        if (isDownloadUrl(url)) {
+          e.preventDefault();
+          window.__demoBlockDownload();
+        }
+      });
+    }
+
+    // <a href="..."> 形式的下载链接（带 download 属性或 href 指向下载地址）
+    document.addEventListener('click', function (e) {
+      var a = e.target && e.target.closest ? e.target.closest('a[href]') : null;
+      if (!a) return;
+      if (a.hasAttribute('download') || isDownloadUrl(a.getAttribute('href'))) {
+        e.preventDefault();
+        e.stopPropagation();
+        window.__demoBlockDownload();
+      }
+    }, true);
+  })();
+</script>
+<link rel="stylesheet" href="vendor/css/theme/tokens.css">
+<link rel="stylesheet" href="vendor/css/base.css">
+<link rel="stylesheet" href="vendor/css/element/hq_elui_lib.css">
+<link rel="stylesheet" href="vendor/css/element/hq_elui_theme.css">
+<link rel="stylesheet" href="vendor/css/icon.css">
+<link rel="stylesheet" href="vendor/saap/css/hq_elui_mod.css">
+<link rel="stylesheet" href="vendor/saap/css/expense_apply.css">
+<link rel="stylesheet" href="vendor/saap/css/inv_apply_new.css">
+<link rel="stylesheet" href="vendor/saap/css/flow_form.css">
+<link rel="stylesheet" href="vendor/css/iconfont/iconfont.css">
+<link rel="stylesheet" href="demo.css">
+</head>
+<body>
+<div id="app"></div>
+
+<script src="vendor/javascript/vue.min.js"></script>
+<script src="vendor/javascript/element-ui.js"></script>
+<script src="vendor/javascript/hq_components.js"></script>
+<script src="mock.js"></script>
+<script>
+(function () {
+  var q = new URLSearchParams(location.search);
+  var name = (q.get('c') || '').replace(/[^a-z0-9-]/g, '');
+  var app = document.getElementById('app');
+
+  function loadScript(src) {
+    return new Promise(function (resolve, reject) {
+      var s = document.createElement('script');
+      s.src = src;
+      s.onload = function () { resolve(); };
+      s.onerror = function () { reject(new Error('脚本加载失败：' + src)); };
+      document.body.appendChild(s);
+    });
+  }
+
+  function fail(err) {
+    app.innerHTML = '<pre class="demo-error">' + ((err && err.message) || err) + '</pre>';
+    reportHeight();
+  }
+
+  // 把 iframe 内容高度回传给 VitePress 里的 ComponentDemo
+  function visibleDialog() {
+    var wrappers = document.querySelectorAll('.el-dialog__wrapper');
+    for (var i = 0; i < wrappers.length; i++) {
+      var w = wrappers[i];
+      if (w.style.display === 'none') continue;
+      var d = w.querySelector('.el-dialog');
+      if (d) return d;
+    }
+    return null;
+  }
+
+  function reportHeight() {
+    var main = document.querySelector('.main');
+    var contentH = main ? Math.ceil(main.getBoundingClientRect().bottom + 12) : 80;
+
+    // el-dialog 是 fixed 定位、margin-top: 15vh，要给它留出 0.15H*2 + 高度 的空间，
+    // 解得 H >= dialogH / 0.7，否则弹窗会被 iframe 视口裁掉
+    var dlg = visibleDialog();
+    if (dlg) {
+      var need = Math.ceil(dlg.getBoundingClientRect().height / 0.7) + 24;
+      contentH = Math.max(contentH, need);
+    }
+
+    var height = Math.min(3000, Math.max(contentH, 80) + 4);
+    window.parent.postMessage({ type: 'hq-demo-height', height: height }, '*');
+  }
+
+  if (!name) { fail(new Error('缺少 ?c= 组件名')); return; }
+
+  // 兜底：innerHTML 等方式插入的 <img> 不走 setAttribute 补丁，这里再扫一遍
+  function fixDemoAssets() {
+    var imgs = document.querySelectorAll('img[src]');
+    for (var i = 0; i < imgs.length; i++) {
+      var img = imgs[i];
+      var src = img.getAttribute('src') || '';
+      var fixed = window.__demoRewriteAsset ? window.__demoRewriteAsset(src) : src;
+      if (fixed !== src) img.setAttribute('src', fixed);
+    }
+  }
+
+  loadScript('cases/' + name + '.js')
+    .then(function () {
+      var demoCase = window.__CASE;
+      if (!demoCase) throw new Error('case 文件没有定义 window.__CASE');
+      var deps = demoCase.deps || [];
+      return deps.reduce(function (p, dep) {
+        return p.then(function () { return loadScript('vendor/' + dep); });
+      }, Promise.resolve()).then(function () {
+        return loadScript('vendor/saap/component/' + name + '.js').then(function () { return demoCase; });
+      });
+    })
+    .then(function (demoCase) {
+      // 组件脚本里的顶级 const 不挂在 window 上，用一行内联脚本把它取出来
+      var s = document.createElement('script');
+      s.textContent = 'window.__DEMO_COMPONENT__ = ' + demoCase.component + ';';
+      document.body.appendChild(s);
+
+      var Comp = window.__DEMO_COMPONENT__;
+      if (!Comp) throw new Error('组件脚本里找不到 ' + demoCase.component);
+
+      var props = demoCase.props || {};
+      var inner = demoCase.template ||
+        '<div class="area_content mt10"><demo-case v-bind="props"></demo-case></div>';
+
+      new Vue({
+        el: '#app',
+        components: { 'demo-case': Comp },
+        data: function () { return { props: props }; },
+        template: '<div class="main demo-main">' + inner + '</div>'
+      });
+
+      if (window.ResizeObserver && document.body) {
+        new ResizeObserver(reportHeight).observe(document.body);
+      }
+      // 弹窗是 fixed 定位，不会改变 body 尺寸，要靠观察 DOM 变化来调整 iframe 高度
+      if (window.MutationObserver && document.body) {
+        var raf = 0;
+        var schedule = function () {
+          if (raf) return;
+          raf = requestAnimationFrame(function () { raf = 0; reportHeight(); });
+        };
+        new MutationObserver(schedule).observe(document.body, {
+          childList: true, subtree: true, attributes: true, attributeFilter: ['style', 'class']
+        });
+      }
+      setTimeout(reportHeight, 60);
+      setTimeout(reportHeight, 400);
+
+      fixDemoAssets();
+      if (window.MutationObserver && document.body) {
+        new MutationObserver(fixDemoAssets).observe(document.body, {
+          childList: true, subtree: true, attributes: true, attributeFilter: ['src']
+        });
+      }
+    })
+    .catch(fail);
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,25 @@
+/* demo 壳的少量覆盖：让组件在 iframe 里自适应宽度（真实页面里 .main 是固定 1200/1400） */
+.demo-main.main {
+  width: auto;
+  max-width: 1500px;
+  min-width: 0;
+  min-height: 0;
+  margin: 12px auto;
+  padding: 24px 28px 20px;
+}
+
+.demo-error {
+  padding: 16px 20px;
+  color: #c0201c;
+  font-size: 14px;
+  white-space: pre-wrap;
+}
+
+body {
+  margin: 0;
+}
+
+/* iframe 宽度比真实页面窄：把 el-dialog 限制在视口内（真实页面够宽时不会触发） */
+.el-dialog {
+  max-width: calc(100% - 24px);
+}

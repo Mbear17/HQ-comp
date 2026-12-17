@@ -5,7 +5,9 @@
   "scripts": {
     "docs:dev": "vitepress dev docs --host",
     "docs:build": "vitepress build docs",
-    "docs:preview": "vitepress preview docs"
+    "docs:preview": "vitepress preview docs",
+    "demo:sync": "node scripts/sync-demo.mjs",
+    "demo:check": "node scripts/check-demo-sync.mjs"
   },
   "dependencies": {
     "@element-plus/icons-vue": "^2.3.2",

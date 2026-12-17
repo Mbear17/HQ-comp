@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="9" height="9" viewBox="0 0 9 9">
+  <defs>
+    <style>
+      .cls-1, .cls-3 {
+        fill: none;
+      }
+
+      .cls-1 {
+        stroke: #336ead;
+        stroke-width: 2px;
+      }
+
+      .cls-2 {
+        stroke: none;
+      }
+    </style>
+  </defs>
+  <g id="椭圆_181" data-name="椭圆 181" class="cls-1">
+    <circle class="cls-2" cx="4.5" cy="4.5" r="4.5"/>
+    <circle class="cls-3" cx="4.5" cy="4.5" r="3.5"/>
+  </g>
+</svg>

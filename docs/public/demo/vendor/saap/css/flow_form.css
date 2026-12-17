@@ -1,0 +1,18 @@
+. flow_form .S {
+    /*Í¨¹ý*/
+
+}
+.flow_form .E {
+    /*¾Ü¾ø*/
+    background-color: #f7a900;
+    border: 1px solid #f7a900;
+}
+.flow_form .C {
+   /*Ç©ÊðÖÐ*/
+    background-color: #fff;
+    border: 1px solid #4a78ab;
+    color:#4a78ab
+}
+.flow_form .el-step__title .has_line .line{
+    z-index: 100;
+}

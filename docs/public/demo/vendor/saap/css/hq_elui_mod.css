@@ -1,0 +1,938 @@
+/* hq_elui_mod.css —— saap Element 覆盖层（四主题）
+ * 色值来源：/css/theme/tokens.css（CUP/USTB/HEUET/CQJTU）
+ * 禁止写死主题色
+ */
+.select_bank_list .el-tabs__header {
+  margin-bottom: 8px;
+}
+.select_bank_list .bank_list {
+  border-bottom: 1px solid #e4e7ed;
+  padding-bottom: 8px;
+  margin-bottom: 0;
+  display: flex;
+  justify-content: flex-start;
+  text-align: initial;
+  vertical-align: middle;
+}
+.select_bank_list .bank_list dt {
+  padding: 0 10px;
+  color: var(--hq-primary);
+  line-height: 22px;
+}
+.select_bank_list .bank_list.common,
+.select_bank_list .bank_list:last-child {
+  border-bottom: 0;
+  padding-bottom: 0;
+  margin-bottom: 0;
+}
+.select_bank_list .el-link {
+  display: inline;
+  margin-right: 5px;
+  line-height: 18px;
+  text-align: initial;
+}
+.select_bank_list .el-link .el-link--inner {
+  font-size: 12px;
+  white-space: nowrap;
+}
+.select_bank_list .el-tabs__content {
+  max-height: 33vh;
+  overflow-y: auto;
+  overflow-x: hidden;
+}
+.select_bank_list .el-tabs__content::-webkit-scrollbar {
+  width: 5px;
+}
+.select_bank_list .el-tabs__content::-webkit-scrollbar-thumb {
+  background: var(--hq-primary) !important;
+}
+.select_bank_list dl.common dd {
+  /* 上海浦东发展银行 */
+  /* 工商银行 */
+  /* 农业银行 */
+  /* 中国银行 */
+  /* 中国建设银行 */
+  /* 交通银行 */
+  /* 招商银行 */
+  /* 兴业银行 */
+  /* 中信银行 */
+  /* 中国民生银行 */
+  /* 中国光大银行 */
+  /* 平安银行 */
+  /* 华夏银行 */
+  /* 广发银行 */
+  /* 北京银行 */
+  /* 上海银行 */
+  /* 江苏银行 */
+  /* 中国邮政储蓄银行*/
+}
+.select_bank_list dl.common dd a {
+  width: 125px;
+  display: inline-block;
+  overflow: hidden;
+  white-space: nowrap;
+  line-height: 20px;
+  height: 28px;
+  margin-bottom: 8px;
+  background-image: url("../../images1/icon/bank.jpg");
+}
+.select_bank_list dl.common dd .BK310290000013 {
+  background-position: 0 -398px;
+}
+.select_bank_list dl.common dd .BK102100099996 {
+  background-position: 0 -2px;
+}
+.select_bank_list dl.common dd .BK103100000026 {
+  background-position: 0 -38px;
+}
+.select_bank_list dl.common dd .BK104100000004 {
+  background-position: 0 -148px;
+}
+.select_bank_list dl.common dd .BK105100000017 {
+  background-position: 0 -74px;
+}
+.select_bank_list dl.common dd .BK301290000007 {
+  background-position: 0 -219px;
+}
+.select_bank_list dl.common dd .BK308584000013 {
+  background-position: 0 -112px;
+}
+.select_bank_list dl.common dd .BK309391000011 {
+  background-position: 0 -363px;
+}
+.select_bank_list dl.common dd .BK302100011000 {
+  background-position: 0 -254px;
+}
+.select_bank_list dl.common dd .BK305100000013 {
+  background-position: 0 -292px;
+}
+.select_bank_list dl.common dd .BK303100000006 {
+  background-position: 0 -328px;
+}
+.select_bank_list dl.common dd .BK307584007998 {
+  background-position: 0 -506px;
+}
+.select_bank_list dl.common dd .BK304100040000 {
+  background-position: 0 -470px;
+}
+.select_bank_list dl.common dd .BK306581000003 {
+  background-position: 0 -434px;
+}
+.select_bank_list dl.common dd .BK313100000013 {
+  background-position: 0 -542px;
+}
+.select_bank_list dl.common dd .BK325290000012 {
+  background-position: 0 -580px;
+}
+.select_bank_list dl.common dd .BK313301099999 {
+  background-position: 0 -614px;
+}
+.select_bank_list dl.common dd .BK403100000004 {
+  background-position: 0 -182px;
+}
+.clear_bank {
+  position: absolute;
+  right: 14px;
+  top: 22px;
+  z-index: 9;
+}
+.bank_img {
+  background-position: center center;
+  background-repeat: no-repeat;
+  width: 30px;
+  height: 20px;
+  display: inline-block;
+  vertical-align: middle;
+  margin-right: 5px;
+  background-size: contain;
+}
+.bank_img.ICBC {
+  background-image: url("../../images/bank/ICBC.svg");
+}
+.bank_img.ABC {
+  background-image: url("../../images/bank/ABC.svg");
+}
+.bank_img.BOC {
+  background-image: url("../../images/bank/BOC.svg");
+}
+.bank_img.CCB {
+  background-image: url("../../images/bank/CCB.svg");
+}
+.bank_img.BCM {
+  background-image: url("../../images/bank/BCM.svg");
+}
+.bank_img.PSBC {
+  background-image: url("../../images/bank/PSBC.svg");
+}
+.bank_img.CMB {
+  background-image: url("../../images/bank/CMB.svg");
+}
+.bank_img.CITIC {
+  background-image: url("../../images/bank/CITIC.svg");
+}
+.bank_img.CEB {
+  background-image: url("../../images/bank/CEB.svg");
+}
+.bank_img.SPABANK {
+  background-image: url("../../images/bank/SPABANK.svg");
+}
+.bank_img.CMBC {
+  background-image: url("../../images/bank/CMBC.svg");
+}
+.bank_img.CIB {
+  background-image: url("../../images/bank/CIB.svg");
+}
+.bank_img.HXB {
+  background-image: url("../../images/bank/HXB.svg");
+}
+.bank_img.GDB {
+  background-image: url("../../images/bank/GDB.svg");
+}
+.bank_img.SPDB {
+  background-image: url("../../images/bank/SPDB.svg");
+}
+.bank_img.BOB {
+  background-image: url("../../images/bank/BOB.svg");
+}
+.bank_img.BOS {
+  background-image: url("../../images/bank/BOS.svg");
+}
+.bank_img.JSBANK {
+  background-image: url("../../images/bank/JSBANK.svg");
+}
+/* 项目授权经费信息 */
+.budget_info {
+  background-color: #fff5f5;
+  padding: 8px 10px;
+  color: #333333;
+  margin-bottom: 20px;
+  font-size: 16px;
+}
+.input_search.el-input {
+  width: 300px;
+}
+.el-table .setting_btn.el-button--mini {
+  font-size: 14px;
+}
+.i_manage {
+  cursor: pointer;
+  vertical-align: middle;
+  display: inline-block;
+  width: 18px;
+  height: 18px;
+  background: var(--hq-icon-i_manage) no-repeat;
+}
+i.update {
+  background-image: var(--hq-icon1-update);
+  width: 16px;
+  height: 16px;
+}
+.top-redBar {
+  width: 5px;
+  height: 15px;
+  background: var(--hq-primary);
+  display: inline-block;
+}
+.fund_item_box {
+  position: relative;
+}
+.fund_item_box .fund_item_info {
+  width: calc(100% - 580px);
+}
+.fund_item_box .fund_item_info .fund_item_1 {
+  font-size: 16px;
+  font-weight: bold;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  overflow: hidden;
+}
+.fund_item_box .fund_item_info .fund_item_2 {
+  font-size: 14px;
+  color: #757575;
+  margin-top: 10px;
+}
+.fund_item_box .el-tabs__header {
+  position: absolute;
+  top: 0;
+  right: 0;
+}
+.fund_item_box .el-tabs__header .el-tabs__nav {
+  border-radius: 4px;
+  border-color: #dcdfe6;
+}
+.fund_item_box .el-tabs__header .el-tabs__item {
+  font-size: 14px;
+  background-color: #faf5f5;
+  border-bottom: 1px solid #dcdfe6;
+}
+.fund_item_box .el-tabs__header .el-tabs__item.is-active {
+  background-color: var(--hq-primary);
+  border-bottom: var(--hq-primary);
+  color: #ffffff;
+}
+.FlowAppFormAdd .el-tag {
+  background-color: #faf5f5 !important;
+}
+.FlowAppFormAdd i.i_person1 {
+  background: var(--hq-icon1-person1) no-repeat center;
+  width: 42px;
+  height: 49px;
+  display: inline-block;
+  vertical-align: middle;
+}
+.FlowAppFormAdd .online_approval_steps .el-step.is-vertical .el-step__line {
+  display: block;
+  width: 0;
+  border-left: 2px dashed var(--hq-primary);
+  background: transparent;
+  top: 15px;
+}
+.FlowAppFormAdd .online_approval_steps .el-step.is-vertical .el-step__line:after {
+  content: '';
+  display: block;
+  position: relative;
+  top: 50%;
+  right: 6px;
+  border-right: 5px solid transparent;
+  border-left: 5px solid transparent;
+  border-top: 8px solid var(--hq-primary);
+}
+.i_edit {
+  display: inline-block;
+  width: 16px;
+  height: 16px;
+  background: var(--hq-icon1-edit) no-repeat center;
+}
+.i_delete {
+  display: inline-block;
+  width: 16px;
+  height: 16px;
+  background: var(--hq-icon1-i_del_salary) no-repeat center;
+}
+/*劳酬分页式*/
+.area_title.medium {
+  font-size: 32px;
+  line-height: 32px;
+  margin-bottom: 20px;
+}
+.next_btn {
+  background: #ffffff;
+  box-shadow: 0 -3px 6px 0 #efefef;
+  position: fixed;
+  width: 100%;
+  bottom: 0;
+  left: 0;
+  z-index: 9;
+}
+div.process_step ul {
+  line-height: 40px;
+  text-align: center;
+  font-size: 16px;
+}
+div.process_step ul li {
+  width: 207px;
+  display: inline-block;
+  color: var(--hq-primary);
+  margin-left: -18px;
+}
+div.process_step ul li b {
+  border-radius: 50%;
+  border: 1px solid;
+  padding: 0 5px;
+}
+div.process_step ul li.first {
+  width: 186px;
+  background: var(--hq-icon1-step_1) no-repeat;
+}
+div.process_step ul li.first_cur {
+  width: 186px;
+  color: #ffffff;
+  background: var(--hq-icon1-step_bold_1) no-repeat;
+}
+div.process_step ul li.other {
+  background: var(--hq-icon1-step_3) no-repeat;
+}
+div.process_step ul li.other_cur {
+  color: #ffffff;
+  background: var(--hq-icon1-step_bold_3) no-repeat;
+}
+div.process_step ul li.last {
+  background: var(--hq-icon1-step_4) no-repeat;
+}
+div.process_step ul li.last_cur {
+  color: #ffffff;
+  background: var(--hq-icon1-step_bold_4) no-repeat;
+}
+.edoc_dialog i.attachment {
+  display: inline-block;
+  width: 16px;
+  height: 16px;
+  background: var(--hq-icon-attachment) no-repeat center;
+}
+.edoc_dialog .file_line_container:hover .index,
+.edoc_dialog .file_line_container:hover .file_name_noext,
+.edoc_dialog .file_line_container:hover .el-button {
+  color: var(--hq-primary);
+}
+.edoc_dialog .file_line_container:hover .file_name_noext {
+  border-bottom: 1px solid var(--hq-primary);
+}
+.edoc_dialog .dialogNotice {
+  background-color: var(--hq-primary-fade);
+  width: 100%;
+  height: 42px;
+  display: flex;
+  align-items: center;
+  margin-bottom: 10px;
+}
+.edoc_dialog .dialogNotice span {
+  padding-left: 10px;
+  color: var(--hq-primary);
+}
+i.i_search_bg {
+  background-image: var(--hq-icon-i_search_bg);
+  width: 120px;
+  height: 120px;
+}
+i.i_statistics_bg {
+  background-image: var(--hq-icon-i_statistics_bg);
+  width: 120px;
+  height: 120px;
+}
+i.i_bill_bg {
+  background-image: var(--hq-icon-i_bill_bg);
+  width: 120px;
+  height: 120px;
+}
+i.i_remind_bg {
+  background-image: var(--hq-icon-i_remind_bg);
+  width: 120px;
+  height: 120px;
+}
+i.i_import_bg {
+  background-image: var(--hq-icon-i_import_bg);
+  width: 120px;
+  height: 120px;
+}
+i.i_outport_bg {
+  background-image: var(--hq-icon-i_outport_bg);
+  width: 120px;
+  height: 120px;
+}
+/* 应收库管理 */
+.programa_box .pbox {
+  border: 1px solid #dcdfe6;
+  padding: 20px;
+  position: relative;
+  box-sizing: border-box;
+  display: flex;
+  align-content: space-between;
+  flex-wrap: wrap;
+}
+.programa_box .pbox.has_bg {
+  background-color: #ffd6d6;
+}
+.programa_box .title {
+  font-size: 24px;
+  font-weight: bold;
+  color: var(--hq-primary);
+}
+.programa_box .txt {
+  font-size: 16px;
+  color: #333333;
+}
+.programa_box .bottom_part {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  gap: 10%;
+  position: relative;
+  z-index: 9;
+}
+.programa_box .bgi {
+  position: absolute;
+  right: 3%;
+  bottom: 3%;
+  z-index: 1;
+}
+.programa_box .bgi i {
+  background-repeat: no-repeat;
+  background-position: center;
+  width: 200px;
+  height: 200px;
+  display: block;
+}
+/* 开票信息 */
+.card_ticket .el-card__header {
+  border-top: 2px solid #ff8080;
+  padding: 8px 15px;
+  border-bottom: 7px dotted #ffd6d6;
+  position: relative;
+}
+.card_ticket .el-card__header .title {
+  display: inline-block;
+  margin-right: 10px;
+  font-size: 16px;
+  color: var(--hq-primary);
+}
+.card_ticket .el-card__header .el-tag--primary {
+  background-color: var(--hq-primary);
+  color: #ffffff;
+}
+.card_ticket .el-card__header::before,
+.card_ticket .el-card__header::after {
+  content: "";
+  border-radius: 50%;
+  width: 20px;
+  height: 20px;
+  position: absolute;
+  background-color: #ffffff;
+  z-index: 9;
+  box-shadow: inset 0 2px 12px 0 rgba(0, 0, 0, 0.2);
+}
+.card_ticket .el-card__header::before {
+  left: -10px;
+  bottom: -13px;
+}
+.card_ticket .el-card__header::after {
+  right: -10px;
+  bottom: -13px;
+}
+.card_ticket .el-card__body {
+  padding: 0;
+}
+.card_ticket .el-card__body .card_content {
+  padding: 10px 15px;
+}
+.card_ticket .el-card__body .card_footer {
+  padding: 5px 15px;
+  background-color: #ffd6d6;
+}
+.card_ticket .el-card__body .price {
+  color: var(--hq-primary);
+  font-size: 16px;
+}
+.card_ticket.state_info .el-card__header {
+  border-top-color: #999999;
+}
+/* 应收账龄分析 */
+.chart_box {
+  padding: 6px;
+  margin-bottom: 20px;
+}
+.chart_box.outline {
+  border: 1px solid #dcdfe6;
+}
+.chart_box #chart3 .rank_list {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  padding: 4px 10px;
+  color: #666666;
+}
+.chart_box #chart3 .rank_list:nth-of-type(odd) {
+  background-color: #ffd6d6;
+}
+.chart_box #chart3 .rank_list.top .rank,
+.chart_box #chart3 .rank_list.top .name,
+.chart_box #chart3 .rank_list.top .num {
+  color: var(--hq-primary);
+}
+.chart_box #chart3 .rank_list.top .wp {
+  background-color: var(--hq-primary);
+}
+.chart_box #chart3 .position {
+  text-align: center;
+  width: 15%;
+}
+.chart_box #chart3 .position .rank {
+  font-size: 20px;
+  font-weight: bold;
+  border-bottom: 1px solid var(--hq-primary);
+  margin-bottom: 4px;
+}
+.chart_box #chart3 .position .pos_name {
+  font-size: 12px;
+}
+.chart_box #chart3 .name {
+  width: 38%;
+  font-size: 14px;
+  max-height: 40px;
+  overflow: hidden;
+}
+.chart_box #chart3 .histogram {
+  width: 35%;
+}
+.chart_box #chart3 .histogram .wp {
+  height: 16px;
+  display: inline-block;
+  background-color: var(--hq-primary-dark);
+}
+.chart_box #chart3 .num {
+  width: 12%;
+  text-decoration: underline;
+}
+.chart_box #chart5 .num {
+  font-size: 30px;
+  font-weight: bold;
+  border-bottom: 4px solid #ffd6d6;
+  display: inline-block;
+  margin-bottom: 10px;
+}
+.chart_box #chart5 .txt {
+  font-size: 20px;
+  margin-bottom: 20px;
+}
+.tag_year:not(.el-tag--danger),
+.tag_year:not(.el-tag--warning),
+.tag_year:not(.el-tag--success) {
+  background-color: #efeded;
+  border: 1px solid #efeded;
+  color: #333333;
+}
+.tag_year.el-tag--danger {
+  background-color: var(--hq-danger);
+  border: 1px solid var(--hq-danger);
+  color: #ffffff;
+}
+.tag_year.el-tag--warning {
+  background-color: #e6af58;
+  border: 1px solid #e6af58;
+  color: #ffffff;
+}
+.upload_files {
+  position: relative;
+}
+.upload_right_btn {
+  position: absolute;
+  right: 0;
+  margin-top: -54px;
+}
+.table_business .el-icon-check {
+  color: #7cba59;
+  font-size: 20px;
+  font-weight: bold;
+  vertical-align: middle;
+}
+.table_business .el-icon-close {
+  color: var(--hq-secondary);
+  font-size: 20px;
+  font-weight: bold;
+  vertical-align: middle;
+}
+.input_tips_desc {
+  color: #757575;
+  padding: 0 15px;
+  line-height: 2;
+}
+.subject_btn_box {
+  position: relative;
+}
+.subject_btn_box .el-textarea__inner {
+  padding-right: 40px;
+}
+.subject_btn_box .subject_btn {
+  position: absolute;
+  top: 5px;
+  right: 5px;
+  z-index: 1;
+  margin-right: 2px;
+}
+.subject_btn {
+  background: #ffd6d6;
+  padding: 2px;
+}
+.subject_btn:hover,
+.subject_btn:focus {
+  background: #ffebeb;
+}
+.subject_btn [class*="el-icon-"] {
+  font-size: 14px;
+}
+.w_subject .side_tree .el-tree-node__content {
+  padding: 4px 0;
+}
+.w_subject .side_tree .el-tree-node.is-current > .el-tree-node__content {
+  color: var(--hq-primary);
+}
+.w_subject .ti1 {
+  text-indent: 1em;
+}
+.select_payment_mode.el-collapse,
+.select_payment_mode .el-collapse-item__header,
+.select_payment_mode .el-collapse-item__wrap {
+  border: none;
+}
+.select_payment_mode .el-collapse-item__header {
+  display: inline-block;
+}
+.select_payment_mode .el-collapse-item__arrow {
+  display: none;
+}
+.select_payment_mode .collapse_content {
+  background-color: #fff5f5;
+  padding: 10px 30px 0;
+}
+.select_payment_mode .collapse_content_btn {
+  padding: 10px 30px 0;
+}
+.select_payment_mode .btn_remove {
+  font-size: 20px;
+  color: #757575;
+}
+.select_payment_mode .btn_add {
+  font-size: 20px;
+  color: var(--hq-primary);
+}
+.select_payment_mode .radio_lv1 {
+  margin-right: 0;
+}
+.el-popover.payment_tips .el-popover__title {
+  border-bottom: 1px solid #dcdfe6;
+  padding-bottom: 10px;
+  color: var(--hq-primary);
+}
+.el-popover.payment_tips ol {
+  list-style: auto;
+  padding-left: 20px;
+}
+.el-popover.payment_tips li {
+  margin-bottom: 8px;
+}
+.w_mobile_payment .tips_info {
+  background-color: #fff5f5;
+  padding: 10px 20px;
+}
+.w_mobile_payment .tips_info .tips_title {
+  color: var(--hq-primary);
+  margin-bottom: 8px;
+}
+.w_mobile_payment .tips_info .tips_content {
+  color: #757575;
+}
+.w_mobile_payment .mob_qrcode {
+  text-align: center;
+  padding: 20px;
+  position: relative;
+}
+.w_mobile_payment .mob_qrcode img {
+  height: 250px;
+  display: inline-block;
+}
+.ExpenseBlocked .applyFormDialog .el-descriptions .is-bordered .el-descriptions-item__cell {
+  padding: 8px 10px !important;
+}
+.ExpenseBlocked .applyFormDialog .el-descriptions .is-bordered .el-descriptions-item__cell.el-descriptions-item__label {
+  background-color: var(--hq-primary-fade) !important;
+  width: 110px !important;
+}
+.ExpenseBlocked .applyFormDialog .el-descriptions .is-bordered .el-descriptions-item__cell.el-descriptions-item__content {
+  width: 257.5px !important;
+}
+.ExpenseBlocked .el-message-box .el-button--primary {
+  border-color: var(--hq-primary);
+  background-color: var(--hq-primary);
+}
+.ExpenseBlocked .func_name_block {
+  border-color: var(--hq-primary);
+}
+.ExpenseBlocked .area_title {
+  border-color: var(--hq-primary);
+}
+.ExpenseBlocked .operationBlock .BlockMain .operationTabs .el-tabs__nav-wrap {
+  width: 100%;
+}
+.ExpenseBlocked .operationBlock .BlockMain .operationTabs .el-tabs__item.is-active {
+  color: var(--hq-primary);
+}
+.ExpenseBlocked .operationBlock .BlockMain .operationTabs .el-tabs__item:not(.is-active) {
+  color: #757575;
+}
+.ExpenseBlocked .operationBlock .BlockMain .operationTabs .el-tabs__active-bar {
+  color: var(--hq-primary);
+  height: 5px;
+}
+.ExpenseBlocked .operationBlock .BlockMain .infoContainer .leftInfo .direction {
+  background-color: var(--hq-primary-fade);
+}
+.el-radio__input.is-checked .el-radio__inner {
+  color: var(--hq-primary);
+  border-color: var(--hq-primary);
+  background-color: var(--hq-primary);
+}
+.el-radio__input.is-checked + .el-radio__label {
+  color: var(--hq-primary);
+}
+.ExpenseBlocked .operationBlock .BlockMain .infoContainer .leftInfo .msgTxt {
+  color: var(--hq-primary);
+}
+.ExpenseBlocked .operationBlock .BlockMain .infoContainer .leftInfo .warnTxt {
+  color: var(--hq-primary);
+}
+.ExpenseBlocked .operationBlock .BlockMain .infoContainer .leftInfo .confirmBtn {
+  color: var(--hq-primary);
+  border-color: var(--hq-primary);
+}
+.ExpenseBlocked .operationBlock .BlockMain .infoContainer .leftInfo .confirmBtn:hover,
+.ExpenseBlocked .operationBlock .BlockMain .infoContainer .leftInfo .confirmBtn:focus,
+.ExpenseBlocked .operationBlock .BlockMain .infoContainer .leftInfo .confirmBtn:active {
+  background: var(--hq-primary);
+  border-color: var(--hq-primary);
+  color: #ffffff;
+}
+.ExpenseBlocked .operationBlock .BlockMain .infoContainer .rightInfo {
+  border: 1px solid #efefef;
+}
+.ExpenseBlocked .operationBlock .BlockMain .infoContainer .rightInfo .applyHeader {
+  background-color: #efefef;
+}
+.ExpenseBlocked .operationBlock .BlockMain .infoContainer .rightInfo .applyHeader .applyHeaderLeft {
+  color: rgba(0, 0, 0, 0.85);
+}
+.ExpenseBlocked .operationBlock .BlockMain .infoContainer .rightInfo .applyHeader .applyHeaderRight {
+  color: var(--hq-primary);
+}
+.ExpenseBlocked .operationBlock .BlockMain .infoContainer .rightInfo .applyContentBottom {
+  color: #757575;
+}
+.ExpenseBlocked .operationBlock .BlockMain .infoContainer2 .direction2 {
+  background-color: var(--hq-primary-fade);
+}
+.ExpenseBlocked .recordBlock .recordHeader .recordHint {
+  color: #575757;
+}
+.ExpenseBlocked .recordBlock .recordHeader .toAllRecord .toAllBtn:hover {
+  color: var(--hq-primary);
+}
+.ExpenseBlocked .recordBlock .recordHeader .toAllRecord .toAllBtn {
+  color: rgba(0, 0, 0, 0.65);
+}
+.ExpenseBlocked .pt7 {
+  padding-top: 7px;
+}
+.ExpenseBlocked .pb7 {
+  padding-bottom: 7px;
+}
+.ExpenseBlocked .borderBox {
+  box-sizing: border-box;
+}
+.ExpenseBlocked .has_all_border {
+  border: 1px solid #efefef;
+}
+.ExpenseBlocked .has_other_border {
+  border: 1px solid var(--hq-primary-fade);
+  background-color: var(--hq-primary-fade);
+}
+.ExpenseBlocked .h475 {
+  height: 475px;
+  overflow-y: auto;
+}
+.ExpenseBlocked .batchTable .el-table__cell {
+  padding: 8px 0;
+}
+.ExpenseBlocked .batchTable .cell {
+  padding-left: 10px;
+  padding-right: 0;
+}
+.ExpenseBlocked .batchTable .i_line {
+  display: inline-block;
+  width: 5px;
+  height: 40px;
+  background-color: var(--hq-primary);
+}
+.ExpenseBlocked .batchTable .el-table__row span.Audit {
+  color: var(--hq-primary);
+}
+.ExpenseBlocked .batchTable .el-table__row span.Refuse {
+  color: var(--hq-primary);
+}
+.ExpenseBlocked .batchTable .el-table__row span.Waiting {
+  color: #FAAD14;
+}
+.ExpenseBlocked .el-radio-group.operationRadioGroup .el-radio:not(.Audit, .Pending) .el-radio__label {
+  border-bottom: 1px solid #606266;
+  box-sizing: content-box;
+  padding: 0px;
+  margin-left: 10px;
+}
+.ExpenseBlocked .el-radio-group.operationRadioGroup .el-radio.is-checked:not(.Audit, .Pending) .el-radio__label {
+  border-bottom: 1px solid var(--hq-primary);
+  box-sizing: content-box;
+  padding: 0px;
+  margin-left: 10px;
+}
+.ExpenseBlocked .operation_dialog .dialogNotice {
+  background-color: var(--hq-primary-fade);
+  width: 100%;
+  height: 42px;
+  display: flex;
+  align-items: center;
+  margin-bottom: 10px;
+}
+.ExpenseBlocked .operation_dialog .dialogNotice span {
+  padding-left: 10px;
+  color: var(--hq-primary);
+}
+.ExpenseBlocked .batchQueryBox .rightInfoInput {
+  border: 1px solid #efefef;
+}
+.ExpenseBlocked .batchQueryBox .rightInfoInput .applyHeader {
+  background-color: #efefef;
+}
+.ExpenseBlocked .batchQueryBox .rightInfoInput .applyHeader .applyHeaderLeft {
+  color: rgba(0, 0, 0, 0.85);
+}
+.ExpenseBlocked .batchQueryBox .rightInfoInput .applyHeader .applyHeaderRight {
+  color: var(--hq-primary);
+}
+.ExpenseBlocked .batchQueryBox .rightInfoInput .applyContentBottom {
+  color: #757575;
+}
+.ExpenseBlockedList .func_name .func_name_block {
+  border-color: var(--hq-primary);
+}
+.ExpenseBlockedList .area_title {
+  border-color: var(--hq-primary);
+}
+.ExpenseBlockedList .searchForm .searchBtn button {
+  border: 1px solid #efefef;
+}
+.ExpenseBlockedList .searchForm .searchBtn button:not(:hover) > span {
+  color: rgba(0, 0, 0, 0.65);
+}
+.ExpenseBlockedList .searchForm .searchBtn button:hover {
+  color: var(--hq-primary);
+}
+.ExpenseBlockedList .el-pager li.active {
+  color: var(--hq-primary);
+}
+.ExpenseBlockedList .el-dialog__title {
+  border-color: var(--hq-primary);
+}
+.ExpenseBlockedPrint .block_print .i_warn {
+  background: url("../../images/icon/default/i_warn.svg") no-repeat center;
+  width: 16px;
+  height: 16px;
+  display: inline-block;
+  background-size: contain;
+  vertical-align: middle;
+  left: 2px;
+  bottom: 2px;
+}
+.dptAuth .dptRole {
+  color: var(--hq-primary) !important;
+}
+
+.el-table .choose_row_1 {
+  background-color: var(--hq-primary-selected);
+}
+.choose_row_1 td.el-table__cell {
+  background-color: var(--hq-primary-selected) !important;
+}
+.el-table .choose_row_1 .el-table__cell {
+  color: var(--hq-primary);
+}
+.el-table .choose_row_1 td:first-child {
+  border-left: 5px solid var(--hq-primary);
+}
