@@ -533,3 +533,35 @@
 .VPDoc.has-aside .content-container {
     max-width: none !important;
 }
+
+/* ---------- 页脚「最后更新于」前显示作者 ---------- */
+
+.VPDocFooter .edit-info {
+    flex-wrap: wrap;
+    row-gap: 4px;
+}
+
+.VPDocFooter .last-updated {
+    display: flex;
+    align-items: center;
+    flex: none;
+    gap: 12px;
+}
+
+.VPDocFooter .last-updated .VPLastUpdated {
+    white-space: nowrap;
+}
+
+.hq-last-updated-author {
+    line-height: 24px;
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--vp-c-text-2);
+    white-space: nowrap;
+}
+
+@media (min-width: 640px) {
+    .hq-last-updated-author {
+        line-height: 32px;
+    }
+}

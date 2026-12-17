@@ -1,4 +1,32 @@
 import { defineConfig } from 'vitepress'
+import { execFileSync } from 'node:child_process'
+
+// 页脚要在「最后更新于」前显示作者：一次性用 git log 取每个 md 文件最后一次提交的作者
+let authorMap: Map<string, string> | null = null
+function getAuthorMap(srcDir: string): Map<string, string> {
+  if (authorMap) return authorMap
+  const map = new Map<string, string>()
+  try {
+    // 提交按时间倒序输出，每个文件第一次出现即最后一次提交；--relative 让路径相对 docs 目录，与 pageData.filePath 一致
+    const out = execFileSync('git', ['log', '--format=@@%an', '--name-only', '--relative', '--', '.'], {
+      cwd: srcDir,
+      encoding: 'utf8',
+    })
+    let cur = ''
+    for (const raw of out.split(/\r?\n/)) {
+      const line = raw.trim()
+      if (line.startsWith('@@')) {
+        cur = line.slice(2)
+      } else if (line && cur && !map.has(line.replace(/\\/g, '/'))) {
+        map.set(line.replace(/\\/g, '/'), cur)
+      }
+    }
+  } catch {
+    // 非 git 环境（如源码包解压）时没有作者信息，只是不显示
+  }
+  authorMap = map
+  return map
+}
 
 // https://vitepress.dev/reference/site-config
 export default defineConfig({
@@ -7,6 +35,10 @@ export default defineConfig({
   description: "记录组件的用法，方便查询开发",
   lang: "zh-CN",
   lastUpdated: true,
+  transformPageData(pageData, { siteConfig }) {
+    const author = getAuthorMap(siteConfig.srcDir).get(pageData.filePath.replace(/\\/g, '/'))
+    if (author) pageData.lastUpdatedAuthor = author
+  },
   // element-plus 只用到 ElTooltip。默认 SSR 会把它 external 掉，
   // 由 Node 直接 require，遇到包里的 .css 导入就报 ERR_UNKNOWN_FILE_EXTENSION；
   // 让 Vite 打进 bundle，样式才能正常处理。

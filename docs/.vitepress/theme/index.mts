@@ -7,12 +7,14 @@ import 'element-plus/es/components/tooltip/style/css';
 import HomeIndex from './components/HomeIndex.vue';
 import ThemeCards from './components/ThemeCards.vue';
 import ComponentDemo from './components/ComponentDemo.vue';
+import Layout from './Layout.vue';
 import { EnhanceAppContext, useRoute, inBrowser } from 'vitepress';
 // @ts-ignore
 import './custom.css';
 
 export default {
     ...DefaultTheme,
+    Layout,
     enhanceApp(ctx: EnhanceAppContext) {
         DefaultTheme.enhanceApp(ctx);
         // 注册全局组件（可选）
