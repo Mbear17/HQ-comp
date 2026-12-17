@@ -24,6 +24,7 @@
 - 汇率整数部分限制 5 位，超出时提示「整数部分不能超出5位」
 - 支持数据检测提示（`datacheck_msg` 渲染 `datacheck-alert`）
 - `save()` 前置校验：差旅行程明细必填、附件数量必填、出差人员必填且每人都要有职级
+- 支持底部显示/隐藏分割线（`divider` 属性）
 
 ::: tip `detail` 与 `apply_id`
 `detail` 仅用于跳过 `created()` 里的初始化（`traInit`），**当前没有任何页面对 3007 传 `detail`**；`apply_id` 在源码中声明后从未被读取，实际人员/附件数据来自 `car_init` 返回的 `apply.app_params01` 与 `vApplyId`。
@@ -56,6 +57,7 @@
 | detail         | 是否为查看模式：为 `true` 时跳过 `created()` 中的 `traInit` 初始化，**当前无页面使用** | `Boolean` | false  |
 | apply_id       | 业务单号：源码中声明但**从未被读取**                       | `String`  | ''     |
 | datacheck_msg  | 数据检测提示，传给内部 `datacheck-alert` 展示               | `String`  | ''     |
+| divider        | 是否显示底部分割线（与“折合人民币总计｜附件”间的竖直分割线无关） | `Boolean` | true   |
 
 ### 方法
 

@@ -25,7 +25,7 @@
 - 显示结算单号、合同名称、结算类型、经费项目、本次结算金额
 
 ::: warning 未声明的 `datacheck_msg`
-页面会传 `:datacheck_msg="datacheckMsgMap[item.panel_id] || ''"`，但组件**没有声明任何 props**，该值仅落到根元素的 `attrs`，组件内不读取、也不渲染 `datacheck-alert`。
+页面会传 `:datacheck_msg="datacheckMsgMap[item.panel_id] || ''"`，但组件 `props` 仅声明了 `divider`，未声明 `datacheck_msg`，该值仅落到根元素的 `attrs`，组件内不读取、也不渲染 `datacheck-alert`。
 :::
 
 ## 使用示例
@@ -49,7 +49,11 @@
 
 ## API
 
-本组件**未声明任何 props**（源码中无 `props` 块）。
+### 属性
+
+| 属性名   | 说明               | 类型      | 默认值 |
+| :------- | :----------------- | :-------- | :----- |
+| divider  | 是否显示底部分割线 | `Boolean` | true   |
 
 ### 方法
 

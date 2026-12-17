@@ -65,6 +65,7 @@
 | datacheck_msg       | 数据校验提示信息（展示用）                             | `String`  | ''     |
 | data_check          | 保存后是否调用 `staff_datacheck`，`false` 时直接 `re-load` | `Boolean` | true   |
 | enable_travel_status | 是否启用车程状态（正常出行/未出行）切换；`false` 时隐藏该项并恢复 3 列布局 | `Boolean` | true   |
+| divider             | 是否显示底部分割线（`InsDef3001` 与 `InsDef3001_ustb` 均支持） | `Boolean` | true   |
 
 ### 方法或事件
 

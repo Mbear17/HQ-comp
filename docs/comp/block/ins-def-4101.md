@@ -58,6 +58,7 @@
 | detail         | 是否为查看模式 | `Boolean` | false  |
 | apply_id       | 业务单号       | `String`  | ''     |
 | datacheck_msg  | 数据检测提示   | `String`  | ''     |
+| divider        | 是否显示底部分割线 | `Boolean` | true   |
 
 ### 方法
 

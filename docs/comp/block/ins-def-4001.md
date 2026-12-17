@@ -59,6 +59,7 @@
 | apply_id       | 业务单号                         | `String`  | ''     |
 | tip            | 顶部提示语                       | `String`  | ''     |
 | datacheck_msg  | 数据校验提示消息                 | `String`  | ''     |
+| divider        | 是否显示底部分割线               | `Boolean` | true   |
 
 ### 方法
 

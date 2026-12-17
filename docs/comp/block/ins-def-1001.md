@@ -34,6 +34,7 @@
 - 支持表格分页浏览
 - 支持票号批量添加（弹窗内多行输入，确定后按行转为逗号分隔；真正提交前由 `formatInvoice` 统一中英文逗号/空格切分并去重）
 - 支持纸质发票报销金额登记：勾选「我有纸质发票需要报销，金额：」并填写金额，金额失焦/回车或取消勾选时立即保存；金额必须是大于 0、最多两位小数的数字，清空金额即取消勾选
+- 支持底部显示/隐藏分割线（`divider` 属性）
 
 ## 使用示例
 
@@ -56,18 +57,17 @@ components: {
 }
 ```
 
-> 真实页面还会绑 `:datacheck_msg="datacheckMsgMap[item.panel_id] || ''"`，但组件 `props` 只声明 `title`、`apply_id` 两项，该属性不会被组件读取。
+> 真实页面还会绑 `:datacheck_msg="datacheckMsgMap[item.panel_id] || ''"`，但组件 `props` 只声明 `title`、`apply_id`、`divider` 三项，该属性不会被组件读取。
 
 ## API
 
 ### 属性
 
-源码以数组形式声明 `props: ['title', 'apply_id']`，均无默认值。
-
 | 属性名    | 说明             | 类型     | 默认值 |
 | :-------- | :--------------- | :------- | :----- |
 | title     | 区域标题         | `String` | 无     |
 | apply_id  | 业务单号         | `String` | 无     |
+| divider   | 是否显示底部分割线 | `Boolean` | true   |
 
 ### 方法
 

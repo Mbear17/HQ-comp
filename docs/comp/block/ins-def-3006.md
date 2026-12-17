@@ -52,6 +52,7 @@
 | detail         | 是否为查看模式（当前无页面传入，预留）                   | `Boolean` | false  |
 | apply_id       | 业务单号，仅 detail 路径的 `query_load_TravelV2Orders` 使用 | `String`  | ''     |
 | datacheck_msg  | 数据校验提示消息                                         | `String`  | ''     |
+| divider        | 是否显示底部分割线                                       | `Boolean` | true   |
 
 ### 方法
 

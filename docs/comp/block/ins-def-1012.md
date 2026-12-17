@@ -22,6 +22,7 @@
 - 要件说明超两行自动截断，鼠标悬停显示完整说明（`v-html` 渲染，tooltip 只在文本溢出时启用）
 - 支持数据校验提示消息（`datacheck_msg`）
 - 上传/删除后自动刷新当前类别文件列表；`doc_items` 变化时自动重建并重新加载
+- 支持底部显示/隐藏分割线（`divider` 属性）
 
 ## 使用示例
 
@@ -59,6 +60,7 @@
 | doc_items       | 附件类别配置列表（含 doc_ord、doc_desc、up_require、opt1_content、up_viscond、demo_docid 等） | `Array` | []  |
 | datacheck_msg   | 数据校验提示消息                               | `String`         | ''     |
 | attachtypes     | 允许上传的文件扩展名（逗号分隔）。仅能从 `png,jpg,jpeg,pdf` 中收窄，传入其他扩展名会被过滤掉 | `String`     | ''     |
+| divider         | 是否显示底部分割线                             | `Boolean`        | true   |
 
 ### 方法
 

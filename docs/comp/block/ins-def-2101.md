@@ -29,7 +29,7 @@
 :::
 
 ::: warning 未声明的 `datacheck_msg`
-页面会传 `:datacheck_msg="datacheckMsgMap[item.panel_id] || ''"`，但 `InsDef2101` **没有声明 props**，该值仅落到根元素的 `attrs`，组件内不读取、也不渲染 `datacheck-alert`。
+页面会传 `:datacheck_msg="datacheckMsgMap[item.panel_id] || ''"`，但 `InsDef2101` 的 `props` 仅声明了 `divider`，未声明 `datacheck_msg`，该值仅落到根元素的 `attrs`，组件内不读取、也不渲染 `datacheck-alert`。
 :::
 
 ## 使用示例
@@ -55,7 +55,11 @@
 
 ### 属性
 
-`InsDef2101` 本身**未声明任何 props**（源码中无 `props` 块），页面传入的 `datacheck_msg` 仅作为非 prop 属性落到根元素。
+`InsDef2101` 声明了 `divider` 属性；页面传入的 `datacheck_msg` 仍作为非 prop 属性落到根元素。
+
+| 属性名   | 说明               | 类型      | 默认值 |
+| :------- | :----------------- | :-------- | :----- |
+| divider  | 是否显示底部分割线 | `Boolean` | true   |
 
 文件顶部另定义了内部子组件 `CurrencyInput`（模板里注册为 `currency-input`），供金额拆分弹窗使用：
 

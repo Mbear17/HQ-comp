@@ -20,6 +20,8 @@
 5. **选择结算方式**
 6. **业务单提交** （包含以上组件的detail模式）
 
+> `expense_apply_travel.html` 通过 `lastPanelId` 判断 `insList` 中实际渲染的最后一个组件（排除 `require_flag === '2'` 的隐藏项），向其传 `:divider="false"` 隐藏底部分割线。
+
 ### CUP版
 CUP版为首次开发版，即原版
 

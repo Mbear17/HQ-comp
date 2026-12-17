@@ -35,3 +35,5 @@ axios({
 | 采购结算单   | InsDef2001 | [WebRoot/saap/component/ins-def-2001.js](block/ins-def-2001.md) |
 | 选择资产明细 | InsDef2002 | [WebRoot/saap/component/ins-def-2002.js](block/ins-def-2002.md) |
 | 票据信息     | InsDef1001 | [WebRoot/saap/component/ins_def_1001.js](block/ins-def-1001.md) |
+
+> 页面通过 `lastPanelId` 计算 `insList` 中实际渲染的最后一个组件（含 `1011` 上传附件，排除 `require_flag === '2'` 的隐藏项），并向各组件传 `:divider="item.panel_id !== lastPanelId"`，排在最后的组件不显示底部分割线。
