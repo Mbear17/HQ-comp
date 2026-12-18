@@ -65,15 +65,15 @@ export default defineConfig({
     nav: [
       { text: '首页', link: '/' },
       { text: '指南', link: '/guide/' },
-      { text: '资源',
-        items: [
-          { text: '系统主题', link: '/comp/theme' },
-          { text: '图标集合', link: '/comp/icon' }
-        ]
-      },
+      // { text: '资源',
+      //   items: [
+      //     { text: '系统主题', link: '/comp/theme' },
+      //     { text: '图标集合', link: '/comp/icon' }
+      //   ]
+      // },
       { text: '组件',
         items: [
-          { text: '按功能查询', link: '/comp/expense_apply_travel' },
+          // { text: '按功能查询', link: '/comp/expense_apply_travel' },
           { text: '框架组件', link: '/comp/block/ins-def-1001' },
           { text: '通用组件', link: '/comp/block/cpt-upload' },
         ]
@@ -94,6 +94,7 @@ export default defineConfig({
       '/comp/': [
         {
           text: '资源',
+          collapsed: false,
           items: [
             { text: '系统主题', link: '/comp/theme' },
             { text: '图标集合', link: '/comp/icon' }
@@ -101,14 +102,14 @@ export default defineConfig({
         },
         {
           text: '按功能查询',
-          // collapsed: true,
+          collapsed: false,
           items: [
             { text: '智能差旅', link: '/comp/expense_apply_travel' }
           ]
         },
         {
           text: '框架组件',
-          // collapsed: true,
+          collapsed: false,
           items: [
             { text: 'ins-def-1001 票据信息', link: '/comp/block/ins-def-1001' },
             { text: 'ins-def-1012 报销要件', link: '/comp/block/ins-def-1012' },
@@ -130,7 +131,7 @@ export default defineConfig({
         },
         {
           text: '通用组件',
-          // collapsed: true,
+          collapsed: false,
           items: [
             { text: 'expense-apply-fund 选经费卡', link: '/comp/block/expense-apply-fund' },
             { text: 'cpt-upload 附件上传', link: '/comp/block/cpt-upload' },
@@ -142,6 +143,8 @@ export default defineConfig({
       '/changes/': [
         {
           text: '重要改动记录',
+          link: '/changes/',
+          collapsed: false,
           items: [
             { text: '2026-12-09 hqRequest 统一 AJAX 入口', link: '/changes/hqRequest统一AJAX入口' },
             { text: '2026-11-24 全系统四主题颜色重构', link: '/changes/四主题颜色系统重构' },
