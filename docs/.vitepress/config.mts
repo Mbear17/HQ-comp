@@ -1,5 +1,13 @@
 import { defineConfig } from 'vitepress'
+// @ts-ignore 本项目未装 @types/node，构建运行时由 VitePress 在 Node 环境执行
 import { execFileSync } from 'node:child_process'
+
+// 扩展 PageData，让 transformPageData 注入的作者字段有类型
+declare module 'vitepress' {
+  interface PageData {
+    lastUpdatedAuthor?: string
+  }
+}
 
 // 页脚要在「最后更新于」前显示作者：一次性用 git log 取每个 md 文件最后一次提交的作者
 let authorMap: Map<string, string> | null = null

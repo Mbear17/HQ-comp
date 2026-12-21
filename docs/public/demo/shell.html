@@ -296,15 +296,49 @@
       var Comp = window.__DEMO_COMPONENT__;
       if (!Comp) throw new Error('组件脚本里找不到 ' + demoCase.component);
 
-      var props = demoCase.props || {};
-      var inner = demoCase.template ||
-        '<div class="area_content mt10"><demo-case v-bind="props"></demo-case></div>';
+      var props = Object.assign({}, demoCase.props || {});
 
-      new Vue({
+      // 查看模式（detail）：组件声明了 detail prop 才支持切换，向父页面上报能力并初始化 detail
+      var supportsDetail = false;
+      if (Comp.props) {
+        supportsDetail = Array.isArray(Comp.props)
+          ? Comp.props.indexOf('detail') >= 0
+          : Object.prototype.hasOwnProperty.call(Comp.props, 'detail');
+      }
+      if (supportsDetail) {
+        props.detail = q.get('detail') === '1' || q.get('detail') === 'true';
+      }
+
+      // detail 切换时用 key 重建组件实例，让 created() 按新模式重新请求数据
+      var demoTag = supportsDetail
+        ? '<demo-case :key="modeKey" v-bind="props"></demo-case>'
+        : '<demo-case v-bind="props"></demo-case>';
+      var inner = demoCase.template ||
+        '<div class="area_content mt10">' + demoTag + '</div>';
+
+      var vm = new Vue({
         el: '#app',
         components: { 'demo-case': Comp },
-        data: function () { return { props: props }; },
+        data: function () { return { props: props, modeKey: 0 }; },
         template: '<div class="main demo-main">' + inner + '</div>'
+      });
+
+      // 上报组件能力 / 处理父页面（ComponentDemo）的模式切换指令
+      function reportCapabilities() {
+        window.parent.postMessage({ type: 'hq-demo-capabilities', detail: supportsDetail }, '*');
+      }
+      reportCapabilities();
+      // 父页面 Vue 可能晚于 iframe 加载完成才挂载监听，load 后再补报一次
+      window.addEventListener('load', reportCapabilities);
+      window.addEventListener('message', function (e) {
+        var d = e.data;
+        if (!d || !vm) return;
+        if (d.type === 'hq-demo-detail' && supportsDetail) {
+          vm.props.detail = !!d.detail;
+          vm.modeKey += 1;
+        } else if (d.type === 'hq-demo-request-capabilities') {
+          reportCapabilities();
+        }
       });
 
       if (window.ResizeObserver && document.body) {

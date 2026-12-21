@@ -66,13 +66,47 @@
         in_amt_total: 600,
         alloc_amt: 0
       }
+    },
+    {
+      bank_arrivno: '20261201006',
+      dtlno: '1',
+      request_id: 'BK-20261201006-1',
+      in_amt: 0,
+      _prop: {
+        from_name: '中国科学院自动化研究所',
+        sdate: '2026-12-02',
+        remark: '设备横向合作款',
+        in_amt_total: 66000.5,
+        alloc_amt: 0
+      }
+    },
+    {
+      bank_arrivno: '20261201006',
+      dtlno: '2',
+      request_id: 'BK-20261201006-2',
+      in_amt: 0,
+      _prop: {
+        from_name: '中国科学院自动化研究所',
+        sdate: '2026-12-02',
+        remark: '测试服务费',
+        in_amt_total: 8800.8,
+        alloc_amt: 0
+      }
+    },
+    {
+      bank_arrivno: '20261201007',
+      dtlno: '1',
+      request_id: 'BK-20261201007-1',
+      in_amt: 0,
+      _prop: {
+        from_name: '天津恒远仪器有限公司',
+        sdate: '2026-12-10',
+        remark: '仪器采购尾款（已全额认领）',
+        in_amt_total: 45000,
+        alloc_amt: 45000
+      }
     }
   ];
-
-  var state = {
-    selected: [],   // 已认领到款（bankarr_init 返回 banks）
-    lastLoad: null  // 最近一次 bankarr_load 的筛选条件
-  };
 
   function clone(x) {
     return JSON.parse(JSON.stringify(x));
@@ -83,6 +117,24 @@
       return r.bank_arrivno === bank_arrivno && String(r.dtlno) === String(dtlno);
     })[0];
   }
+
+  // 初始已认领 2 笔：编辑态置顶展示 + detail 只读模式（query_load_BankArrV2Bank）共用
+  function seedSelected() {
+    var a = clone(findRow('20261201001', '1'));
+    a.in_amt = 50000;
+    a._prop.alloc_amt = 50000; // 已认领（含本次）= 到款金额，未认领 0.00
+
+    var b = clone(findRow('20261201002', '1'));
+    b.in_amt = 20000;          // 本次认领剩余 20000（此前已认领 12000）
+    b._prop.alloc_amt = 32000;
+
+    return [a, b];
+  }
+
+  var state = {
+    selected: seedSelected(),  // 已认领到款（bankarr_init / query_load 返回 banks）
+    lastLoad: null             // 最近一次 bankarr_load 的筛选条件
+  };
 
   function inSelected(bank_arrivno, dtlno) {
     return state.selected.some(function (r) {
@@ -128,6 +180,11 @@
     },
     deps: ['saap/component/datacheck-alert.js'],
     mock: {
+      // CUP：展示「当前可认领金额」区间搜索（下方 matchFilter 的 amtFrom/amtTo 分支随之生效）
+      loadCommon: {
+        success: true,
+        objectMap: { comJo: { unit_code: 'CUP', unit_name: '中国石油大学' } }
+      },
       bankarr_init: function () {
         return {
           success: true,
@@ -174,7 +231,7 @@
       bankarr_datacheck: { success: true, isOvertime: false },
       // 到款拆分：演示里先只返回成功（确认后关闭弹窗并重新加载）
       bankarr_div: { success: true, isOvertime: false },
-      // detail 模式
+      // detail 模式：返回已认领的 2 笔代表性到款，避免只读表格为空
       query_load_BankArrV2Bank: function () {
         return { success: true, objectMap: { banks: clone(state.selected) } };
       }

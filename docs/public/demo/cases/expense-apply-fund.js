@@ -3,6 +3,7 @@
   var state = {
     vApplyId: 'APPLY20260001',
     // 每个项目同时带顶层字段（fundDataDiff 用的 subitem_mode/balance_val/_prop）与 prjGrant0 结构
+    // 8 个项目覆盖：状态 正常/已封存/已结题、余额为零、无查看权限(grantAuth=F)、无分项预算(subitem_mode≠N)、选择前提示(grant06)
     all: [
       {
         prj_code: 'PRJ2026001',
@@ -35,9 +36,42 @@
         subitem_mode: 'N',
         balance_val: '3200.00',
         _prop: { fzr: '赵敏', close_date: '2028-03-31', grantAuth: false }
+      },
+      {
+        prj_code: 'PRJ2026005',
+        prj_name: '人才引进专项经费',
+        statusCN: '已封存',
+        subitem_mode: 'F',
+        balance_val: '15000.00',
+        _prop: { fzr: '陈晨', close_date: '2026-09-30', grantAuth: true }
+      },
+      {
+        prj_code: 'PRJ2026006',
+        prj_name: '校企合作联合实验室',
+        statusCN: '已结题',
+        subitem_mode: 'N',
+        balance_val: '8600.00',
+        _prop: { fzr: '刘洋', close_date: '2026-05-31', grantAuth: true }
+      },
+      {
+        prj_code: 'PRJ2026007',
+        prj_name: '大型仪器共享基金',
+        statusCN: '正常',
+        subitem_mode: 'F',
+        balance_val: '45000.00',
+        _prop: { fzr: '孙浩', close_date: '2027-06-30', grantAuth: true }
+      },
+      {
+        prj_code: 'PRJ2026008',
+        prj_name: '重点教改项目培育',
+        statusCN: '正常',
+        subitem_mode: 'N',
+        balance_val: '23456.78',
+        grant06: '该项目为重点培育专项，选择前请确认已列入年度教改计划！',
+        _prop: { fzr: '周琳', close_date: '2027-09-30', grantAuth: true }
       }
     ],
-    checkedCodes: ['PRJ2026001']
+    checkedCodes: ['PRJ2026001', 'PRJ2026002']
   };
 
   function ok() {
@@ -105,18 +139,25 @@
       },
       fund_next: { success: true, objectMap: { czfiList: [] } },
       fund_budget: function () {
+        // 明细 5 行 + 合计：bgt_amt=a1+a2+a3，余额=bgt_amt-执行数-预扣数，各行与合计自洽
         return {
           success: true,
           objectMap: {
             bgtamts: [
-              { dm: '01', dmm: '设备费', a1: '100000', a2: '0', a3: '0', bm0a: '20000', zzzc0a: '0', balance_val: '80000' },
-              { dm: '02', dmm: '材料费', a1: '28000', a2: '0', a3: '0', bm0a: '12000', zzzc0a: '0', balance_val: '16000' }
+              { dm: '01', dmm: '设备费', a1: '100000', a2: '5000', a3: '0', bm0a: '45000', zzzc0a: '2000', balance_val: '58000' },
+              { dm: '02', dmm: '材料费', a1: '28000', a2: '0', a3: '2000', bm0a: '12000', zzzc0a: '500', balance_val: '17500' },
+              { dm: '03', dmm: '差旅费', a1: '15000', a2: '0', a3: '0', bm0a: '6800', zzzc0a: '300', balance_val: '7900' },
+              { dm: '04', dmm: '会议费', a1: '8000', a2: '0', a3: '0', bm0a: '3200', zzzc0a: '0', balance_val: '4800' },
+              { dm: '05', dmm: '劳务费', a1: '35000', a2: '0', a3: '0', bm0a: '18000', zzzc0a: '1000', balance_val: '16000' }
             ],
-            bgtTotal: { dm: '合计', dmm: '', a1: '128000', a2: '0', a3: '0', bm0a: '32000', zzzc0a: '0', balance_val: '96000' },
+            bgtTotal: { dm: '合计', dmm: '', a1: '186000', a2: '5000', a3: '2000', bm0a: '85000', zzzc0a: '3800', balance_val: '104200' },
             flder: {
               flds: [
                 { field_name: '项目类别', value: '纵向' },
-                { field_name: '项目负责人', value: '张伟' }
+                { field_name: '项目负责人', value: '张伟' },
+                { field_name: '依托单位', value: 'XX大学' },
+                { field_name: '资金来源', value: '国家自然科学基金委员会' },
+                { field_name: '执行期限', value: '2026-01-01 至 2027-12-31' }
               ]
             }
           }
@@ -131,7 +172,10 @@
           vs_dpt: [
             { dpt_code: 'D001', dpt_name: '科研处' },
             { dpt_code: 'D002', dpt_name: '财务处' },
-            { dpt_code: 'D003', dpt_name: '教务处' }
+            { dpt_code: 'D003', dpt_name: '教务处' },
+            { dpt_code: 'D004', dpt_name: '研究生院' },
+            { dpt_code: 'D005', dpt_name: '实验室与设备管理处' },
+            { dpt_code: 'D006', dpt_name: '国际交流与合作处' }
           ]
         }
       },
@@ -140,7 +184,10 @@
         objectMap: {
           staffs: [
             { uni_no: 'U001', name: '张三', dpt_name: '科研处' },
-            { uni_no: 'U002', name: '李四', dpt_name: '财务处' }
+            { uni_no: 'U002', name: '李四', dpt_name: '财务处' },
+            { uni_no: 'U003', name: '王五', dpt_name: '教务处' },
+            { uni_no: 'U004', name: '赵六', dpt_name: '研究生院' },
+            { uni_no: 'U005', name: '钱七', dpt_name: '实验室与设备管理处' }
           ]
         }
       }

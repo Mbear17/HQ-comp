@@ -2,6 +2,58 @@
 const InsDef1001 = {
     template: `
     <div class="expense_apply_inv">
+      <!-- detail 模式：只读展示（确认页等），表格 + 纸质发票合计 append 插槽 -->
+      <template v-if="detail">
+        <app-area-title>票据信息</app-area-title>
+        <el-table
+                v-loading="tableLoading"
+                :data="invreceive"
+                stripe
+                border
+                class="common"
+        >
+          <template slot="empty">
+            <p>无电子发票</p>
+          </template>
+          <el-table-column type="index" width="60" align="center" label="序号" :resizable="false"></el-table-column>
+          <el-table-column label="发票号码" width="250" prop="invoice_no" align="left" show-overflow-tooltip="true" resizable="false">
+            <template slot-scope="scope">
+              {{ scope.row.invoice_no }}
+            </template>
+          </el-table-column>
+          <el-table-column label="开票内容" prop="contents" align="left" show-overflow-tooltip="true" resizable="false">
+            <template slot-scope="scope">
+              {{ scope.row.contents }}
+            </template>
+          </el-table-column>
+          <el-table-column label="销售方" prop="seller_name" align="left" show-overflow-tooltip="true" resizable="false">
+            <template slot-scope="scope">
+              {{ scope.row.seller_name }}
+            </template>
+          </el-table-column>
+          <el-table-column label="金额" width="160" prop="total_taxamount" align="right" show-overflow-tooltip="true" resizable="false">
+            <template slot-scope="scope">
+              {{ formatCurrency(scope.row.total_taxamount) }}
+            </template>
+          </el-table-column>
+          <template slot="append">
+            <div class="paper-inv-append">
+              <div class="row" v-if="paperInvInfo().paperAmt > 0">
+                <span class="label">纸质发票金额合计:</span>
+                <span class="amt">{{ formatCurrency(paperInvInfo().paperAmt) }}</span>
+              </div>
+              <div class="row" v-if="paperInvInfo().show">
+                <span class="label">合计（大写）:</span>
+                <span class="big">{{ paperInvInfo().big }}</span>
+                <span class="label">合计（小写）:</span>
+                <span class="amt">{{ formatCurrency(paperInvInfo().total) }}</span>
+              </div>
+            </div>
+          </template>
+        </el-table>
+        <el-divider v-if="divider"></el-divider>
+      </template>
+      <template v-else>
       <el-row>
         <el-col>
           <app-area-title>{{title}}</app-area-title>
@@ -193,12 +245,17 @@ const InsDef1001 = {
             <span slot="footer" class="dialog-footer">
                 <el-button type="primary" size="medium" plain round @click="verifyInv()">确认</el-button>
             </span>
-        </el-dialog>                
+        </el-dialog>
+      </template>
     </div>
   `,
     props: {
         title: String,
         apply_id: String,
+        detail: {
+            type: Boolean,
+            default: false
+        },
         divider: {
             type: Boolean,
             default: true
@@ -275,14 +332,21 @@ const InsDef1001 = {
             date:'',
             amt:''
           },
-          pagData:[12,1,0]
+          pagData:[12,1,0],
+          invreceive:[],        // detail 模式：已添加票据列表
+          paperinv_amt:'',      // detail 模式：纸质发票金额（query_load_UIV2Inv 返回）
+          tableLoading:false    // detail 模式：表格加载态
         }
     },
     created() {
+      if (this.detail) {
+        this.queryLoadInv();
+      }
     },
     mounted() {
-      this.inv_appLoad(() => this.inv_appPagging(1));
-      // 
+      if (!this.detail) {
+        this.inv_appLoad(() => this.inv_appPagging(1));
+      }
     },
     beforeDestroy() {
     },
@@ -292,12 +356,54 @@ const InsDef1001 = {
         // 加载组件信息函数名固定为load
         load() {
             console.log('load');
+            if (this.detail) {
+                this.queryLoadInv();
+                return;
+            }
             this.inv_appLoad(() => this.inv_appPagging(1))
         },
         // 告诉父组件需要刷新，写法固定
         callParentFunc() {
             this.$emit("re-load", "");
-        },        
+        },
+        // detail 模式：加载已添加票据（原确认页 query_load_UIV2Inv 同接口）
+        queryLoadInv() {
+            this.tableLoading = true;
+            axios({
+                method: 'post', url: '/ExpenseApplyUQuery',
+                data: {
+                    ajax: true, act: 'query_load_UIV2Inv', applyId: this.apply_id,
+                },
+            }).then(response => {
+                this.tableLoading = false;
+                let resp = response.data;
+                if (resp.success) {
+                    let objectMap = resp.objectMap || {};
+                    this.invreceive = objectMap.invreceive || [];
+                    this.paperinv_amt = objectMap.paperinv_amt || '';
+                } else {
+                    Valert({msg: resp.message});
+                }
+            }).catch((error) => {
+                this.tableLoading = false;
+                Valert({msg: error});
+            });
+        },
+        // 纸质发票金额合计 / 大写小写合计（append 插槽显示，不进数据行）
+        paperInvInfo() {
+            const pv = Number(this.paperinv_amt) || 0;
+            let invSum = 0;
+            (this.invreceive || []).forEach(r => {
+                invSum += Number(String(r.total_taxamount == null ? '' : r.total_taxamount).replace(/,/g, '')) || 0;
+            });
+            const total = invSum + pv;
+            return {
+                show: pv > 0 || total > 0,
+                paperAmt: pv,
+                total: total,
+                big: numToChinese(total)
+            };
+        },
       formatInvoice(invoice_no){
         const result = Array.from(
             new Set(  // Set 自动去重

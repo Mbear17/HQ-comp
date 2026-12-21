@@ -7,7 +7,8 @@
     contract_name: '实验室设备采购合同',
     due_flag: 'F',
     from_name: '',
-    selected: ['DUE2026001'],
+    selected: ['DUE2026001', 'DUE2026004'],
+    // 7 张发票覆盖：全部未回款 / 部分回款 / 已回款完（dtldue_amt=0）、不同项目与应收单位
     all: [
       {
         duerec_id: 'DUE2026001',
@@ -40,7 +41,7 @@
       {
         duerec_id: 'DUE2026003',
         request_id: 'REQ003',
-        dtldue_amt: 0,
+        dtldue_amt: 1200,
         _prop: {
           inacc_prjcode: 'B2026-07',
           rp_name: '教学改革专项经费',
@@ -54,7 +55,7 @@
       {
         duerec_id: 'DUE2026004',
         request_id: 'REQ004',
-        dtldue_amt: 150,
+        dtldue_amt: 650,
         _prop: {
           inacc_prjcode: 'B2026-09',
           rp_name: '实验室建设与设备维护',
@@ -63,6 +64,48 @@
           abst: '仪器维保费',
           digital_invno: '26110000123456792',
           due_amt: 650
+        }
+      },
+      {
+        duerec_id: 'DUE2026005',
+        request_id: 'REQ005',
+        dtldue_amt: 0,
+        _prop: {
+          inacc_prjcode: 'C2026-15',
+          rp_name: '大型仪器共享服务',
+          inv_date: '2026-11-18',
+          due_payname: '中国科学院自动化研究所',
+          abst: '测试加工费',
+          digital_invno: '26110000123456794',
+          due_amt: 1800
+        }
+      },
+      {
+        duerec_id: 'DUE2026006',
+        request_id: 'REQ006',
+        dtldue_amt: 4500,
+        _prop: {
+          inacc_prjcode: 'C2026-21',
+          rp_name: '国际学术会议资助',
+          inv_date: '2026-10-30',
+          due_payname: '美国加州大学洛杉矶分校',
+          abst: '会议资助款',
+          digital_invno: '26110000123456793',
+          due_amt: 4500
+        }
+      },
+      {
+        duerec_id: 'DUE2026007',
+        request_id: 'REQ007',
+        dtldue_amt: 1250.5,
+        _prop: {
+          inacc_prjcode: 'D2026-03',
+          rp_name: '校企联合培养专项',
+          inv_date: '2026-12-05',
+          due_payname: '广州启航信息技术有限公司',
+          abst: '人才培训费',
+          digital_invno: '26110000123456795',
+          due_amt: 5000.5
         }
       }
     ]
@@ -138,6 +181,7 @@
         return ok();
       },
       due_datacheck: ok(),
+      // detail 只读模式：返回已核销的 2 张发票 + 合同信息，避免表格为空
       query_load_BankArrV2Due: function () {
         recomputeTotal();
         return {

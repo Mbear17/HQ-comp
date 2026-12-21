@@ -41,6 +41,7 @@ export function listComponentFiles() {
 
 // 组件跨文件依赖的公共组件库
 export const DEP_FILES = [
+  'saap/js/components.js', // numToChinese / toNum 等全局工具函数（1001 detail 合计行用）
   'saap/js/expense_apply_car21.js', // InputMoney / ExpenseApplyTravelStaffNew
   'saap/js/expense_apply_car25.js', // ExpenseApplyTravelStaffOld / ExpenseApplyTravelCar25
 ]

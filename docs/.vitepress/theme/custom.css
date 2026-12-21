@@ -500,6 +500,24 @@
     white-space: nowrap;
 }
 
+/* 工具栏右侧一组：查看模式按钮 + 新窗口打开，整体靠右 */
+.hq-demo-toolbar-end {
+    margin-left: auto;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.hq-demo-toolbar-end .hq-demo-open {
+    margin-left: 0;
+}
+
+.hq-demo-detail-icon {
+    width: 1em;
+    height: 1em;
+    margin-right: 2px;
+}
+
 .hq-demo-open:hover {
     color: var(--hq-red-ink);
     text-decoration: underline;

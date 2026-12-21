@@ -2,6 +2,10 @@
 
 ::: tip 组件说明
 此组件用于报销流程中的发票管理，支持移动端扫码提取、上传图片从发票池提取、按票号从发票池提取三种方式添加发票，并支持非税票据认证。常用于费用报销单关联发票信息。
+
+组件有两种模式：
+- **编辑模式**（默认）：填报页面使用，提供三种添加发票方式与票据卡片列表，可增删、预览、登记纸质发票金额。
+- **只读模式**（`detail`）：确认页 / 提交结果页 / 查询页使用，渲染只读的票据表格（含纸质发票金额合计 append 插槽），数据由组件自行请求。
 :::
 
 ## 演示
@@ -39,6 +43,12 @@
 - 支持票号批量添加（弹窗内多行输入，确定后按行转为逗号分隔；真正提交前由 `formatInvoice` 统一中英文逗号/空格切分并去重）
 - 支持纸质发票报销金额登记：勾选「我有纸质发票需要报销，金额：」并填写金额，金额失焦/回车或取消勾选时立即保存；金额必须是大于 0、最多两位小数的数字，清空金额即取消勾选
 - 支持底部显示/隐藏分割线（`divider` 属性）
+- 支持 detail 只读模式（`detail` 属性）：
+  - 渲染只读表格：序号 / 发票号码 / 开票内容 / 销售方 / 金额（列表为空时显示「无电子发票」）
+  - 表格 `append` 插槽显示合计行（全部右对齐）：纸质发票金额合计一行；合计（大写 + 小写）一行，大写由全局 `numToChinese` 转换，标题为主题色加粗，样式在 `inv_apply_new.css` 的 `.paper-inv-append`
+  - 合计规则：小写合计 = 电子发票金额合计 + 纸质发票金额；两者均为 0 时不显示合计行，仅纸质金额 > 0 时显示纸质行
+  - 数据由组件 `created()` 自行请求 `query_load_UIV2Inv`，无需父页面下传列表或金额
+  - detail 下 `divider` 默认仍为 true，渲染在组件内部（父页面不要再写页面级分隔线）
 
 ## 使用示例
 
@@ -61,7 +71,25 @@ components: {
 }
 ```
 
-> 真实页面还会绑 `:datacheck_msg="datacheckMsgMap[item.panel_id] || ''"`，但组件 `props` 只声明 `title`、`apply_id`、`divider` 三项，该属性不会被组件读取。
+**detail 只读模式**（确认页 `expense_apply_confirm.html` / 结果页 `expense_apply_success.html` / 查询页 `expense_apply_query.html`）：
+
+```html
+<script type="text/javascript" charset="UTF-8">
+    document.write('<script src="/saap/component/ins-def-1001.js?v=' + Date.now() +'" type="text/javascript" charset="UTF-8"><\/script>');
+</script>
+
+<!-- 确认页：section 按 expend_ins 面板显隐 -->
+<section class="mb20" v-if="expend_ins.some(item => item.panel_id === '1001')">
+    <ins-def-1001 detail :apply_id="apply.apply_id"></ins-def-1001>
+</section>
+
+<!-- 结果页 / 查询页：v-if 保持 InvData 判断以兼容无 expend_ins 的旧单据 -->
+<section class="mb20" v-if="InvData.length || Number(apply.paperinv_amt) > 0">
+    <ins-def-1001 detail :apply_id="apply.apply_id"></ins-def-1001>
+</section>
+```
+
+> 真实页面还会绑 `:datacheck_msg="datacheckMsgMap[item.panel_id] || ''"`，但组件 `props` 只声明 `title`、`apply_id`、`detail`、`divider` 四项，该属性不会被组件读取。
 
 ## API
 
@@ -71,16 +99,17 @@ components: {
 | :-------- | :--------------- | :------- | :----- |
 | title     | 区域标题         | `String` | 无     |
 | apply_id  | 业务单号         | `String` | 无     |
+| detail    | 只读模式：渲染 detail 表格并自行请求数据 | `Boolean` | false  |
 | divider   | 是否显示底部分割线 | `Boolean` | true   |
 
 ### 方法
 
 | 方法名         | 说明                                       | 类型                       |
 | :------------- | :----------------------------------------- | :------------------------- |
-| load           | 重新加载票据列表并回到第 1 页               | `() => void`               |
+| load           | 编辑模式：重新加载票据列表并回到第 1 页；detail 模式：重新请求 `query_load_UIV2Inv` | `() => void`               |
 | callParentFunc | 固定写法：`$emit('re-load')` 通知框架刷新   | `() => void`               |
 
-组件在 `mounted()` 中会自动执行一次 `inv_appLoad` + `inv_appPagging(1)`，父页面一般无需手动调用 `load()`。
+编辑模式在 `mounted()` 中会自动执行一次 `inv_appLoad` + `inv_appPagging(1)`；detail 模式在 `created()` 中自动执行 `queryLoadInv()`，两者均无需父页面手动调用 `load()`。
 
 ### 事件
 
@@ -90,7 +119,7 @@ components: {
 
 ## 接口说明
 
-以下接口均请求 `POST /ExpenseApplyUInsV2`。
+编辑模式接口均请求 `POST /ExpenseApplyUInsV2`；detail 模式请求 `POST /ExpenseApplyUQuery`（见文末「detail 模式加载票据」）。
 
 ### 加载已选票据列表
 
@@ -252,3 +281,39 @@ components: {
 | act    | `String`  | 是       | inv_imgLoad | 接口方法 |
 | ord    | `Number`  | 是       | 1    | 图像序号     |
 | doc_id | `String`  | 是       |      | 票据文档ID   |
+
+### detail 模式加载票据
+
+detail 模式唯一接口，组件在 `created()` / `load()` 中调用。
+
+- 请求地址：`POST /ExpenseApplyUQuery`
+
+**请求参数**
+
+| 字段     | 类型      | 是否必传 | 示例 | 说明       |
+| -------- | --------- | -------- | ---- | ---------- |
+| ajax     | `Boolean` | 是       | true | 默认       |
+| act      | `String`  | 是       | query_load_UIV2Inv | 接口方法 |
+| applyId  | `String`  | 是       |      | 业务单号（组件 `apply_id` prop） |
+
+**响应示例**
+
+```json
+{
+    "success": true,
+    "objectMap": {
+        "invreceive": [
+            {
+                "invoice_no": "12345678901234567890",
+                "contents": "技术服务费",
+                "seller_name": "某某有限公司",
+                "total_taxamount": "236.50"
+            }
+        ],
+        "paperinv_amt": "100.00"
+    }
+}
+```
+
+- `invreceive`：票据列表，渲染进 detail 表格
+- `paperinv_amt`：纸质发票金额（组件存入 data 的 `paperinv_amt`，不经过 prop）；append 插槽据此计算合计行

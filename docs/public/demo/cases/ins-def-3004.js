@@ -12,11 +12,17 @@
   }
 
   var state = {
-    nextOrd: 4,
+    nextOrd: 8,
+    // 卡片列表：覆盖 expdefs 命中显示、以及 expend_code 不在 expdefs 中回退 item._prop.expend_name 的分支
     othercosts: [
       { ord: '1', expend_code: 'JC01', expend_name: '市内交通费', cost_other: 86.5, _prop: { expend_name: '市内交通费' } },
       { ord: '2', expend_code: 'JC02', expend_name: '行李托运费', cost_other: 120, _prop: { expend_name: '行李托运费' } },
-      { ord: '3', expend_code: 'JC04', expend_name: '订票手续费', cost_other: 35, _prop: { expend_name: '订票手续费' } }
+      { ord: '3', expend_code: 'JC03', expend_name: '退票改签费', cost_other: 45.8, _prop: { expend_name: '退票改签费' } },
+      { ord: '4', expend_code: 'JC04', expend_name: '订票手续费', cost_other: 35, _prop: { expend_name: '订票手续费' } },
+      { ord: '5', expend_code: 'JC05', expend_name: '市内停车费', cost_other: 60, _prop: { expend_name: '市内停车费' } },
+      { ord: '6', expend_code: 'JC06', expend_name: '通讯费', cost_other: 28.5, _prop: { expend_name: '通讯费' } },
+      // 历史费用项目：已不在 expdefs 中，费用名称走 _prop.expend_name 兜底
+      { ord: '7', expend_code: 'JC99', expend_name: '旧版差旅杂费', cost_other: 15.2, _prop: { expend_name: '旧版差旅杂费' } }
     ]
   };
 
@@ -24,7 +30,9 @@
     { expend_code: 'JC01', expend_name: '市内交通费', _prop: { expend_name: '市内交通费' } },
     { expend_code: 'JC02', expend_name: '行李托运费', _prop: { expend_name: '行李托运费' } },
     { expend_code: 'JC03', expend_name: '退票改签费', _prop: { expend_name: '退票改签费' } },
-    { expend_code: 'JC04', expend_name: '订票手续费', _prop: { expend_name: '订票手续费' } }
+    { expend_code: 'JC04', expend_name: '订票手续费', _prop: { expend_name: '订票手续费' } },
+    { expend_code: 'JC05', expend_name: '市内停车费', _prop: { expend_name: '市内停车费' } },
+    { expend_code: 'JC06', expend_name: '通讯费', _prop: { expend_name: '通讯费' } }
   ];
 
   function ok() {

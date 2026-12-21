@@ -1362,3 +1362,34 @@ div.danger_info {
 .match .el-checkbox__label {
     background-color: var(--hq-primary-selected) !important;
 }
+
+/* 票据信息 append 插槽：纸质发票金额合计 / 合计（大写、小写） */
+.paper-inv-append {
+    padding: 10px 16px;
+    font-size: 16px;
+    line-height: 26px;
+    color: var(--hq-text-primary);
+    border-top: 1px solid var(--hq-border-light);
+}
+.paper-inv-append .row {
+    display: flex;
+    justify-content: flex-end;
+    align-items: baseline;
+    width: 100%;
+}
+.paper-inv-append .row > span {
+    margin-left: 10px;
+}
+.paper-inv-append .label {
+    color: var(--hq-primary);
+    font-weight: bold;
+}
+.paper-inv-append .amt {
+    min-width: 100px;
+    text-align: right;
+    font-weight: bold;
+}
+.paper-inv-append .big {
+    min-width: 220px;
+    font-weight: bold;
+}

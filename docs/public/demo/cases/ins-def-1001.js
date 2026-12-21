@@ -20,7 +20,8 @@
   }
 
   var state = {
-    paperinv_amt: '',
+    // 纸质发票报销金额：编辑模式回填勾选框，detail 模式渲染「纸质发票金额合计」与大写合计
+    paperinv_amt: '100.00',
     invoices: [
       inv('D1001', '01', '26317000004222060654', '2026-11-20', '393.00'),
       inv('D1002', '01', '26317000004222060669', '2026-11-20', '393.00'),
@@ -78,7 +79,7 @@
       apply_id: 'BT20261201001',
       divider: true
     },
-    deps: [],
+    deps: ['saap/js/components.js'],
     // 假上传：inv_upload 直传（XHR）成功 → 生成一张待确认票据；组件随后 inv_search → inv_select 走 mock 落库
     onFakeUpload: function (info) {
       state.nextId += 1;
@@ -90,6 +91,13 @@
     },
     mock: {
       inv_upload: { success: true },
+      // detail 只读模式：确认页表格数据（纸质金额与编辑模式同一份内存态）
+      query_load_UIV2Inv: function () {
+        return {
+          success: true,
+          objectMap: { invreceive: state.invoices, paperinv_amt: state.paperinv_amt }
+        };
+      },
       inv_appLoad: function () {
         return {
           success: true,

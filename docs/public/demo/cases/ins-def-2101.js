@@ -2,7 +2,7 @@
 (function () {
   var state = {
     chargeUid: 'zhangsan',
-    selectedIds: [],
+    selectedIds: ['1001'],
     contracts: [
       {
         request_id: '1001',
@@ -13,7 +13,7 @@
         contract_amt: 120000,
         pay_amt: 88000,
         apply_id: '',
-        _prop: {}
+        _prop: { sign_date: '2026-03-12', sup_name: '北京中科仪器有限公司' }
       },
       {
         request_id: '1002',
@@ -24,7 +24,7 @@
         contract_amt: 356000,
         pay_amt: 210000,
         apply_id: '',
-        _prop: {}
+        _prop: { sign_date: '2026-04-08', sup_name: '河北建工集团有限公司' }
       },
       {
         request_id: '1003',
@@ -35,7 +35,7 @@
         contract_amt: 46000,
         pay_amt: 46000,
         apply_id: '',
-        _prop: {}
+        _prop: { sign_date: '2026-05-20', sup_name: '北京新华书店图书发行有限责任公司' }
       },
       {
         request_id: '1004',
@@ -46,7 +46,40 @@
         contract_amt: 80000,
         pay_amt: 50000,
         apply_id: 'BT20261120008',
-        _prop: {}
+        _prop: { sign_date: '2026-06-15', sup_name: '天津分析测试中心' }
+      },
+      {
+        request_id: '1005',
+        contract_no: 'HT2026-0005',
+        contract_name: '学生公寓家具采购合同',
+        prj_code: 'CG2026007',
+        prj_name: '后勤保障经费',
+        contract_amt: 152000,
+        pay_amt: 38000,
+        apply_id: '',
+        _prop: { sign_date: '2026-07-02', sup_name: '廊坊恒美家具制造有限公司' }
+      },
+      {
+        request_id: '1006',
+        contract_no: 'HT2026-0006',
+        contract_name: '国际会议承办服务合同',
+        prj_code: 'HY2026002',
+        prj_name: '国际交流经费',
+        contract_amt: 96000,
+        pay_amt: 96000,
+        apply_id: '',
+        _prop: { sign_date: '2026-08-19', sup_name: '国旅国际会议展览有限公司' }
+      },
+      {
+        request_id: '1007',
+        contract_no: 'HT2026-0007',
+        contract_name: '校园绿化养护服务合同',
+        prj_code: 'HQ2026005',
+        prj_name: '校园建设经费',
+        contract_amt: 64000,
+        pay_amt: 16000,
+        apply_id: '',
+        _prop: { sign_date: '2026-09-05', sup_name: '北京绿茵园林绿化工程有限公司' }
       }
     ]
   };
