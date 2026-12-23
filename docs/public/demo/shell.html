@@ -5,6 +5,22 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>组件演示</title>
 <script>
+  // 访问验证：demo 静态页与文档站共用同一 cookie，未登录跳登录页
+  // token 与 docs/.vitepress/auth-config.ts 的 AUTH_TOKEN 保持一致
+  (function () {
+    var flag = 'hq_doc_auth=fd32a3cc75751b264bca9755e91552e2521b074ade69d5b06d5eaadaf6959044';
+    var ok = false;
+    var parts = document.cookie ? document.cookie.split('; ') : [];
+    for (var i = 0; i < parts.length; i++) {
+      if (parts[i] === flag) { ok = true; break; }
+    }
+    if (!ok) {
+      document.documentElement.style.visibility = 'hidden';
+      location.replace('/HQ-comp/login.html?redirect=' + encodeURIComponent(location.pathname + location.search + location.hash));
+    }
+  })();
+</script>
+<script>
   // 主题：?theme=CUP|USTB|HEUET|CQJTU，默认 CUP（tokens.css 的 :root 默认主题）
   (function () {
     var q = new URLSearchParams(location.search);

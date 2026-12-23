@@ -1,6 +1,7 @@
 import { defineConfig } from 'vitepress'
 // @ts-ignore 本项目未装 @types/node，构建运行时由 VitePress 在 Node 环境执行
 import { execFileSync } from 'node:child_process'
+import { AUTH_BASE, AUTH_COOKIE, AUTH_TOKEN } from './auth-config'
 
 // 扩展 PageData，让 transformPageData 注入的作者字段有类型
 declare module 'vitepress' {
@@ -46,6 +47,18 @@ export default defineConfig({
   transformPageData(pageData, { siteConfig }) {
     const author = getAuthorMap(siteConfig.srcDir).get(pageData.filePath.replace(/\\/g, '/'))
     if (author) pageData.lastUpdatedAuthor = author
+  },
+  // 访问验证：每个页面在 <head> 注入内联守卫，未登录立即隐藏并跳转登录页（避免先闪出正文）
+  transformHtml(code) {
+    const flag = AUTH_COOKIE + '=' + AUTH_TOKEN
+    const guard =
+      '<script>(function(){var ok=false,parts=document.cookie?document.cookie.split("; "):[];' +
+      'for(var i=0;i<parts.length;i++){if(parts[i]==="' + flag + '"){ok=true;break;}}' +
+      'if(location.pathname.indexOf("' + AUTH_BASE + 'login.html")===0)return;' +
+      'if(!ok){document.documentElement.style.visibility="hidden";' +
+      'location.replace("' + AUTH_BASE + 'login.html?redirect="+encodeURIComponent(location.pathname+location.search+location.hash));' +
+      '}})();</script>'
+    return code.replace('<head>', '<head>' + guard)
   },
   // element-plus 只用到 ElTooltip。默认 SSR 会把它 external 掉，
   // 由 Node 直接 require，遇到包里的 .css 导入就报 ERR_UNKNOWN_FILE_EXTENSION；
