@@ -142,7 +142,7 @@
   ];
 
   var state = {
-    selected: [],   // 已选订单（对应 orders_init 返回的 orders）
+    selected: [],   // 已选订单（对应 orders_init 返回的 orders）：初始无选中，由用户自行添加
     lastQuery: null // 最近一次 settle_load 的查询条件
   };
 
@@ -159,11 +159,7 @@
     props: { divider: true, datacheck_msg: '' },
     deps: ['saap/component/datacheck-alert.js'],
     mock: {
-      // CUP 才展示差旅行程选项卡（真实页面按单位切换）
-      loadCommon: {
-        success: true,
-        objectMap: { comJo: { unit_code: 'CUP', unit_name: '中国石油大学（北京）' } }
-      },
+      // unit_code 走 mock.js 动态 loadCommon（版本选择：标准版 / CUP 差旅行程选项卡）
       orders_loadFilter: function () {
         return { success: true, isOvertime: false, objectMap: { applys: TRIPS } };
       },
@@ -210,6 +206,8 @@
         var list = pool.filter(function (row) {
           if (isSelected(row.order_no)) return false;
           var t = row.trip_id || '';
+          // 标准版（trip_id 为空）：不按行程过滤，返回全部未选订单供用户自行添加
+          if (!tid) return true;
           if (tid === 'S') return t === '';
           if (t === tid) return true;
           return includeS && t === '';

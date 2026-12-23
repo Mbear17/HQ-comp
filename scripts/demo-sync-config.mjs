@@ -65,4 +65,21 @@ export const EXTRA_ASSETS = [
   'images1/icon/Pdf.svg',
   'images1/icon/Txt.svg',
   'images1/icon/unknown.svg',
+  // CUP 版本按钮图标：黑色版校徽（logo.svg / logoi.png 都是白色版，白底不可见）
+  'images1/CUP/logo.png',
 ]
+
+// 学校小图标（版本按钮用），按优先级同步两套：
+//   1. images1/<UNIT>/logo.svg —— 矢量，覆盖最全（18 校，含 HEUET），按钮首选
+//   2. images/<UNIT>/logoi.png —— header 同款位图（header_ubpi.jsp 引用），svg 缺失时降级
+export function listSchoolIcons() {
+  const out = []
+  for (const [root, file] of [['images1', 'logo.svg'], ['images1', 'logoi.png'], ['images', 'logoi.png']]) {
+    const dir = path.join(SRC, root)
+    if (!fs.existsSync(dir)) continue
+    for (const d of fs.readdirSync(dir)) {
+      if (fs.existsSync(path.join(dir, d, file))) out.push(`${root}/${d}/${file}`)
+    }
+  }
+  return [...new Set(out)].sort()
+}

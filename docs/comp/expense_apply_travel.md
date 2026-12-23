@@ -32,25 +32,21 @@ CUP版为首次开发版，即原版
 USTB版有以下不同:
 
 - 选择订单 [ins-def-3005.js](block/ins-def-3005.md) `代码修改`
-- 出差人员列表 [ins-def-3001.js](block/ins-def-3001.md) `版本切换`
+- 出差人员列表 [ins-def-3001.js](block/ins-def-3001.md) `组件内按 unitCode 定制`
 
-组件的版本切换方式：
-```js
-components: {
-    'app-header-bar': AppHeaderBar,
-    'app-area-main': AppMainArea,
-    'app-func-name': AppAreaTitleH2,
-    'app-area-title': AppAreaTitle,
-    'app-area-content': AppAreaContent,
-    'app-footer-bar': AppFooterBar,
-    'ins-def-3001': InsDef3001, // [!code --]
-    'ins-def-3001': InsDef3001_ustb, // ustb版出差人员列表 // [!code ++]
-    'ins-def-3002': InsDef3002,
-    'ins-def-3003': InsDef3003,
-    'ins-def-3004': InsDef3004,
-    'ins-def-1001': InsDef1001, //智能报账电子发票列表组件
-    'datacheck-alert': DatacheckAlert,
-    'cpt-upload': CptUpload,
-    "expense-apply-carform": ExpenseApplyCarform,    // 基本信息
-},
+`ins-def-3001` 原 `InsDef3001_ustb` 定制版已合并进 `InsDef3001`，页面统一注册 `InsDef3001`，不再做版本切换；组件内部通过 `loadSysInfo` 取学校代码 `unitCode`，`unitCode === 'USTB'` 时启用差标等级、职级/职称可输入、隐藏行程状态与审批单号等定制（详见 [ins-def-3001 · 学校定制（USTB）](block/ins-def-3001.md)）。
+
+`expense_apply_travel.html` 将 `runtime_params` 中的 `abroad` 传给组件（USTB 下 `'T'` 时目的地城市为手工输入）：
+
+```html
+<ins-def-3001
+    v-if="item.panel_id === '3001'"
+    v-show="item.require_flag !== '2'"
+    :divider="item.panel_id !== lastPanelId"
+    :ref="'cpt' + item.panel_id"
+    @re-load="reload"
+    :datacheck_msg="datacheckMsgMap[item.panel_id] || ''"
+    :abroad="item.runtime_params ? JSON.parse(item.runtime_params).abroad : 'F'"
+>
+</ins-def-3001>
 ```

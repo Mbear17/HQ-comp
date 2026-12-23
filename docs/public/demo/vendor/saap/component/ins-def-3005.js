@@ -48,7 +48,7 @@ const InsDef3005 = {
                 <span class="trip-tab-close" @click.stop="handleEmergencyClose">&times;</span>
             </div>
         </div>
-        <template v-if="selectedApplys || emergencySelected || detail">
+        <template v-if="selectedApplys || emergencySelected || detail || showStdTable">
         <el-table
                 v-loading="tableLoading"
                 :data="tableData"
@@ -264,6 +264,10 @@ const InsDef3005 = {
         selectedApplyAbst() {
             const item = this.applysList.find(a => a.apply_id === this.selectedApplys)
             return item ? item.apply_abst : ''
+        },
+        // 标准版（非 CUP）：没有行程卡片，表格直接展示全部可添加订单
+        showStdTable() {
+            return this.unitCode !== '' && this.unitCode !== 'CUP'
         }
     },
     methods: {
@@ -531,14 +535,13 @@ const InsDef3005 = {
                         this.orders_load(() => {
                             this.orders_pagging()
                         })
+                    } else if (!initPage || this.unitCode !== 'CUP') {
+                        // 标准版（非 CUP）无行程卡片：首次进入也直接加载表格，用户自行选择添加订单
+                        this.orders_load(() => {
+                            this.orders_pagging()
+                        })
                     } else {
-                        if (!initPage) {
-                            this.orders_load(() => {
-                                this.orders_pagging()
-                            })
-                        } else {
-                            this.tableLoading = false
-                        }
+                        this.tableLoading = false
                     }
                     callback && callback()
                 } else {
@@ -558,7 +561,8 @@ const InsDef3005 = {
                 data: {
                     ajax: true, act: 'settle_load',
                     plat_id: 'ctrip',
-                    trip_id: this.selectedApplys,
+                    // 标准版（非 CUP）无行程过滤，加载全部可添加订单；CUP 按选中行程加载
+                    trip_id: this.unitCode === 'CUP' ? this.selectedApplys : '',
                     includeSFlag: this.emergencySelected ? 'T' : 'F'
                 },
             }).then(response => {
@@ -653,6 +657,8 @@ const InsDef3005 = {
         },
         // 选择列图标：火车票订单改线下开票后可添加，已添加的始终可取消；其余维持原逻辑
         canToggleRow(row) {
+            // 标准版（非 CUP）直接展示全部订单，每行都可选择添加/取消
+            if (this.unitCode !== 'CUP') return true
             if (String(row.order_type) === '32') {
                 if (row.row_icon === 'el-icon-minus pointer' && (String(row.ticket_status) === '2')) return true
                 if (String(row.ticket_status) === '2') return true

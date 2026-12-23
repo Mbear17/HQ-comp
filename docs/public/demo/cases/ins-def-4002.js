@@ -135,11 +135,7 @@
     },
     deps: ['saap/component/datacheck-alert.js'],
     mock: {
-      // 默认用非 USTB 学校，才能看到「对方单位无需开票」与「如需开具发票…」提示
-      loadCommon: {
-        success: true,
-        objectMap: { comJo: { unit_code: 'CUP', unit_name: '中国石油大学' } }
-      },
+      // unit_code 走 mock.js 动态 loadCommon（版本选择：标准版显示「对方单位无需开票」等）
       due_init: function () {
         recomputeTotal();
         return {

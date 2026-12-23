@@ -1,7 +1,7 @@
 # 出差人员列表
 
 ::: tip 组件说明
-此组件用于维护差旅报销单中的出差人员名单，支持人员添加、删除、行程起止日期与目的地城市编辑、行程状态（正常出行/未出行）切换、拖拽排序等操作。常用于差旅报销流程的出差人员信息登记。
+此组件用于维护差旅报销单中的出差人员名单，支持人员添加、删除、行程起止日期与目的地城市编辑、行程状态（正常出行/未出行）切换、拖拽排序等操作。常用于差旅报销流程的出差人员信息登记。组件内部按学校代码 `unitCode` 区分 USTB 定制（差标等级、职级/职称可输入等），详见文末「学校定制（USTB）」。
 :::
 
 ## 演示
@@ -20,6 +20,7 @@
 - 支持编辑/保存切换，保存后触发数据校验
 - 外单位人员职称支持下拉选择（二级教授及以上/三、四级教授/其他）
 - 支持查看模式（detail），只读展示（行程状态下拉在 detail 模式下禁用）
+- **USTB 定制**（`unitCode === 'USTB'`）：不展示「行程状态」与「审批单号」列；编辑态「职级/类别」「职称」可手工输入；新增「差标等级」列（数据来自 `hotel_loadFilter`）；`abroad === 'T'` 时目的地城市改为手工输入。详见 [学校定制（USTB）](#学校定制-ustb)
 
 ## 使用示例
 
@@ -50,6 +51,15 @@
     @re-load="reload"
 >
 </ins-def-3001>
+
+<!-- 境外行程：传 abroad='T'（与 expense_apply_travel.html 一致；USTB 下目的地城市改为手工输入） -->
+<ins-def-3001
+    v-if="item.panel_id === '3001'"
+    :ref="'cpt' + item.panel_id"
+    :abroad="item.runtime_params ? JSON.parse(item.runtime_params).abroad : 'F'"
+    @re-load="reload"
+>
+</ins-def-3001>
 ```
 
 ## API
@@ -62,8 +72,9 @@
 | apply_id            | 业务单号（查看模式必传）                               | `String`  | ''     |
 | datacheck_msg       | 数据校验提示信息（展示用）                             | `String`  | ''     |
 | data_check          | 保存后是否调用 `staff_datacheck`，`false` 时直接 `re-load` | `Boolean` | true   |
-| enable_travel_status | 是否启用车程状态（正常出行/未出行）切换；`false` 时隐藏该项并恢复 3 列布局 | `Boolean` | true   |
-| divider             | 是否显示底部分割线（`InsDef3001` 与 `InsDef3001_ustb` 均支持） | `Boolean` | true   |
+| enable_travel_status | 是否启用车程状态（正常出行/未出行）切换；`false` 时隐藏该项并恢复 3 列布局；USTB 定制下恒不展示 | `Boolean` | true   |
+| abroad              | 是否境外行程：`'T'` 时 USTB 定制下目的地城市改为手工输入，其他情况维持省-市级联选择 | `String`  | 'F'    |
+| divider             | 是否显示底部分割线                                     | `Boolean` | true   |
 
 ### 方法或事件
 
@@ -75,9 +86,10 @@
 
 ## 接口说明
 
-### 加载差标等级（定制版）
+### 加载差标等级（仅 USTB）
 
 - 请求地址：`POST /ExpenseApplyUTravelV2`
+- 触发时机：仅当 `unitCode === 'USTB'` 时在 `loadSysInfo` 回调（`created`）与 `load()` 中调用，其他学校不请求
 
 **请求参数**
 
@@ -155,7 +167,7 @@
 }
 ```
 
-> `request_appid` 同时是「审批单号」列的数据源和「行程状态」下拉的回填依据：取第一行，值等于 `未出行` 时下拉选中「未出行」（`0`），否则选中「正常出行」（`1`）；列表为空时默认「正常出行」。
+> `request_appid` 同时是「审批单号」列（非 USTB 展示）和「行程状态」下拉（USTB 不展示）的回填依据：取第一行，值等于 `未出行` 时下拉选中「未出行」（`0`），否则选中「正常出行」（`1`）；列表为空时默认「正常出行」。
 
 ### 加载出差人员列表（detail 模式）
 
@@ -259,7 +271,7 @@
 ### 设置出行状态（正常出行 / 未出行）
 
 - 请求地址：`POST /ExpenseApplyUTravelV2`
-- 触发方式：行程状态下拉 `@change` → `travelStatusChange(status)`
+- 触发方式：行程状态下拉 `@change` → `travelStatusChange(status)`（USTB 定制不展示该下拉，不会触发）
 
 **请求参数**
 
@@ -290,22 +302,17 @@
 }
 ```
 
-## 版本说明
+## 学校定制（USTB）
 
-源码中包含 `InsDef3001`（默认）与 `InsDef3001_ustb`（USTB 定制版）两套实现，差异如下：
+组件为单一实现 `InsDef3001`（原 `InsDef3001_ustb` 已合并移除），学校定制在组件内部区分：`created` 中调用 `loadSysInfo((comJo) => { this.unitCode = comJo.unit_code; })` 获取学校代码，模板与逻辑以 `unitCode === 'USTB'` 控制。页面统一注册 `InsDef3001`，无需再切换组件版本。
 
-1. **定制版新增 props**
+| 差异点 | 默认（非 USTB） | USTB 定制 |
+| :----- | :-------------- | :-------- |
+| 行程状态 | 按 `enable_travel_status` 展示（默认展示） | 不展示，描述区固定为 3 列 |
+| 审批单号列 `request_appid` | 展示 | 不展示 |
+| 目的地城市 | 省-市级联选择 | 由 `abroad` 决定：`'T'` 文本输入，否则级联选择 |
+| 差标等级列 | 不展示，也不请求 `hotel_loadFilter` | 展示，编辑态下拉选择（`stdlevels`） |
+| 编辑态「职级/类别」 | 只读 | 文本输入 |
+| 编辑态「职称」 | 仅“外单位人员”可下拉选择 | 文本输入 |
 
-| 属性名    | 说明                               | 类型      | 默认值 |
-| :-------- | :--------------------------------- | :-------- | :----- |
-| abroad    | 是否境外行程：T-境外（文本输入城市）、F-境内（级联选择） | `String` | 'F' |
-| data_check | 保存后是否调用数据校验接口        | `Boolean` | true  |
-
-2. **定制版差异**
-
-- 境外行程（`abroad === 'T'`）目的地城市改为文本输入，境内为省-市级联选择
-- 增加"差标等级"列（数据来自 `hotel_loadFilter` 接口），编辑态可选
-- "职级/类别"与"职称"列在编辑态均为文本输入（默认版职称仅外单位人员可下拉选择）
-- "审批单号"列仅默认版展示
-- "行程状态"下拉（正常出行/未出行）目前仅默认版包含，定制版未包含；默认版内由 `enable_travel_status`（默认 `true`）控制是否渲染
-- `data_check` 为 false 时保存后直接触发 `re-load`，跳过 `staff_datacheck` 调用
+`abroad`、`data_check` 为两版合并后统一的 props（`data_check` 为 `false` 时保存后直接触发 `re-load`，跳过 `staff_datacheck` 调用），对全部学校生效。

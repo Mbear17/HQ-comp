@@ -11,7 +11,7 @@ const InsDef4002 = {
         <div class="title_line" v-if="!detail && unitCode !== 'USTB'">
             <span class="tips">
                 <i class="el-icon-warning-outline"></i>
-                如需开具发票或收据，请先进行票据申请
+                请务必与对方单位沟通确认，来款是否需要开具发票或收据；如需开具，应先进行票据申请。
             </span>
         </div>
         <datacheck-alert :msg="datacheck_msg"></datacheck-alert>

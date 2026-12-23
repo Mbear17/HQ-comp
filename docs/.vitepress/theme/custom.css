@@ -460,14 +460,17 @@
 .hq-demo-theme-btn {
     display: inline-flex;
     align-items: center;
+    justify-content: center;
     gap: 6px;
-    padding: 3px 10px;
+    padding: 4px 10px;
     border: 1px solid var(--hq-line);
     border-radius: 14px;
     background: var(--vp-c-bg);
     color: var(--vp-c-text-2);
     font-size: 12.5px;
-    line-height: 1.6;
+    /* 1.6 会让中文行盒(20px)远高于字形，字形在行盒内视觉偏下；
+       收紧到 1.2 后行盒贴近字形，flex 垂直居中的视觉效果才准 */
+    line-height: 1.2;
     cursor: pointer;
     transition: border-color 0.15s ease, color 0.15s ease, background-color 0.15s ease;
 }
@@ -516,6 +519,18 @@
     width: 1em;
     height: 1em;
     margin-right: 2px;
+}
+
+/* 版本选择按钮的学校小图标 */
+.hq-demo-version-icon {
+    width: 14px;
+    height: 14px;
+    object-fit: contain;
+    margin-right: 0;
+    flex: none;
+    display: block;
+    align-self: center;
+    vertical-align: middle;
 }
 
 .hq-demo-open:hover {

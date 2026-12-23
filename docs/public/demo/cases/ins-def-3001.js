@@ -103,6 +103,11 @@
     return { success: true };
   }
 
+  // USTB 定制的「差标等级」列按 room_stdlevel 匹配 hotel_loadFilter 返回的 stdlevels，初始数据补上
+  state.teamdtls.forEach(function (r, i) {
+    r.room_stdlevel = String((i % 3) + 1);
+  });
+
   function pageList(list, page, size) {
     var p = Number(page) > 0 ? Number(page) : 1;
     var s = Number(size) > 0 ? Number(size) : 10;
@@ -134,6 +139,18 @@
       'saap/js/expense_apply_car21.js' // ExpenseApplyTravelStaffNew：添加人员弹窗
     ],
     mock: {
+      // USTB 定制：差标等级下拉选项（hotel_filter 无条件请求）
+      hotel_loadFilter: {
+        success: true,
+        objectMap: {
+          stdlevels: [
+            { level_no: '1', level_name: '部级' },
+            { level_no: '2', level_name: '司局级' },
+            { level_no: '3', level_name: '其他人员' }
+          ]
+        }
+      },
+      // unit_code 走 mock.js 动态 loadCommon（版本选择：标准版 / USTB 定制）
       staff_load: function () {
         return { success: true, objectMap: { teamdtls: state.teamdtls } };
       },

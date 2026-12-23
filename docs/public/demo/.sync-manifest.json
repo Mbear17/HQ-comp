@@ -176,6 +176,30 @@
       "destHash": "db394e20ba3d4588429820d8d07542607aaaadcd982144945223a90b11cf0aaf"
     },
     {
+      "src": "images/CQJTU/logoi.png",
+      "dest": "images/CQJTU/logoi.png",
+      "srcHash": "f90467bd59db16423af514b77e141abe0a2980790f7ef43165fe4db24a832b95",
+      "destHash": "f90467bd59db16423af514b77e141abe0a2980790f7ef43165fe4db24a832b95"
+    },
+    {
+      "src": "images/CQJTUXKS/logoi.png",
+      "dest": "images/CQJTUXKS/logoi.png",
+      "srcHash": "f90467bd59db16423af514b77e141abe0a2980790f7ef43165fe4db24a832b95",
+      "destHash": "f90467bd59db16423af514b77e141abe0a2980790f7ef43165fe4db24a832b95"
+    },
+    {
+      "src": "images/CUP/logoi.png",
+      "dest": "images/CUP/logoi.png",
+      "srcHash": "8d05a8ffd6e7ae1576a8e50a5c9f78685975485d29e3b580936f210990f493e9",
+      "destHash": "8d05a8ffd6e7ae1576a8e50a5c9f78685975485d29e3b580936f210990f493e9"
+    },
+    {
+      "src": "images/CUPK/logoi.png",
+      "dest": "images/CUPK/logoi.png",
+      "srcHash": "8d05a8ffd6e7ae1576a8e50a5c9f78685975485d29e3b580936f210990f493e9",
+      "destHash": "8d05a8ffd6e7ae1576a8e50a5c9f78685975485d29e3b580936f210990f493e9"
+    },
+    {
       "src": "images/icon/confirm.png",
       "dest": "images/icon/confirm.png",
       "srcHash": "c414cfd430268c571eb75ba7c7db6d8c46bb0285bb395f4a243ccc453b7db5cd",
@@ -1430,6 +1454,90 @@
       "destHash": "7fb93e09d3ee7f676e56a67b19b54d9dc2daa9f31b01c57e3309da6da0792f26"
     },
     {
+      "src": "images/JLASTU/logoi.png",
+      "dest": "images/JLASTU/logoi.png",
+      "srcHash": "5cc92dfb5be3f93c4cd245bede9d1451e83b18d4f2ab072ddda899e997c5958a",
+      "destHash": "5cc92dfb5be3f93c4cd245bede9d1451e83b18d4f2ab072ddda899e997c5958a"
+    },
+    {
+      "src": "images/JLUFE/logoi.png",
+      "dest": "images/JLUFE/logoi.png",
+      "srcHash": "1ca26a71c2931fddd663237133de69c2bf0c9d1c1165a4d923145ee333769a93",
+      "destHash": "1ca26a71c2931fddd663237133de69c2bf0c9d1c1165a4d923145ee333769a93"
+    },
+    {
+      "src": "images/USTB/logoi.png",
+      "dest": "images/USTB/logoi.png",
+      "srcHash": "916b35139ee81bfb679fc8638ca63d6358a95bfb3119b7e20e5746a0ba05fb97",
+      "destHash": "916b35139ee81bfb679fc8638ca63d6358a95bfb3119b7e20e5746a0ba05fb97"
+    },
+    {
+      "src": "images/USTBSD/logoi.png",
+      "dest": "images/USTBSD/logoi.png",
+      "srcHash": "916b35139ee81bfb679fc8638ca63d6358a95bfb3119b7e20e5746a0ba05fb97",
+      "destHash": "916b35139ee81bfb679fc8638ca63d6358a95bfb3119b7e20e5746a0ba05fb97"
+    },
+    {
+      "src": "images1/AHINFO/logo.svg",
+      "dest": "images1/AHINFO/logo.svg",
+      "srcHash": "73727832dcbc3a980c8efa83fcf825206a342019d52d48b622be5f663b139eac",
+      "destHash": "73727832dcbc3a980c8efa83fcf825206a342019d52d48b622be5f663b139eac"
+    },
+    {
+      "src": "images1/AHU/logo.svg",
+      "dest": "images1/AHU/logo.svg",
+      "srcHash": "01268e2c8482b90273133d6a2ba93b28ff70b54ee9afd288420539032c10969f",
+      "destHash": "01268e2c8482b90273133d6a2ba93b28ff70b54ee9afd288420539032c10969f"
+    },
+    {
+      "src": "images1/CAU/logo.svg",
+      "dest": "images1/CAU/logo.svg",
+      "srcHash": "0f3576dc9b945a66ac94b27fbadf83492879d13a69ce96b181b77f81c573b952",
+      "destHash": "0f3576dc9b945a66ac94b27fbadf83492879d13a69ce96b181b77f81c573b952"
+    },
+    {
+      "src": "images1/CQJTU/logo.svg",
+      "dest": "images1/CQJTU/logo.svg",
+      "srcHash": "1be413ae8a6a4366aeff85336d191d07d6ff08146cdac6216b32edd7819da1fb",
+      "destHash": "1be413ae8a6a4366aeff85336d191d07d6ff08146cdac6216b32edd7819da1fb"
+    },
+    {
+      "src": "images1/CQJTUXKS/logo.svg",
+      "dest": "images1/CQJTUXKS/logo.svg",
+      "srcHash": "1be413ae8a6a4366aeff85336d191d07d6ff08146cdac6216b32edd7819da1fb",
+      "destHash": "1be413ae8a6a4366aeff85336d191d07d6ff08146cdac6216b32edd7819da1fb"
+    },
+    {
+      "src": "images1/CUP/logo.png",
+      "dest": "images1/CUP/logo.png",
+      "srcHash": "47764437638f409ea87297e2b4e0f07820c3df4379320114d03f97a65037085a",
+      "destHash": "47764437638f409ea87297e2b4e0f07820c3df4379320114d03f97a65037085a"
+    },
+    {
+      "src": "images1/CUP/logo.svg",
+      "dest": "images1/CUP/logo.svg",
+      "srcHash": "8b86e331110b8c75a0b779c58b87e56d7ee888a351f0dc7e310d831c798abd08",
+      "destHash": "8b86e331110b8c75a0b779c58b87e56d7ee888a351f0dc7e310d831c798abd08"
+    },
+    {
+      "src": "images1/CUPK/logo.svg",
+      "dest": "images1/CUPK/logo.svg",
+      "srcHash": "8a4a9d3eff6c287adb5bc1c5523e45f357de08d7b487558627163a7790fe5079",
+      "destHash": "8a4a9d3eff6c287adb5bc1c5523e45f357de08d7b487558627163a7790fe5079"
+    },
+    {
+      "src": "images1/HEUET/logo.svg",
+      "dest": "images1/HEUET/logo.svg",
+      "srcHash": "3351d19256efcc3983da2ee5334e45dbb85d1eb4b2023c02ce71e99f62067b14",
+      "destHash": "3351d19256efcc3983da2ee5334e45dbb85d1eb4b2023c02ce71e99f62067b14"
+    },
+    {
+      "src": "images1/HGU/logo.svg",
+      "dest": "images1/HGU/logo.svg",
+      "srcHash": "22714ddf0567b8f88d7ce786b5f2e720f16367b2f754bced9348a58c5206b24e",
+      "destHash": "22714ddf0567b8f88d7ce786b5f2e720f16367b2f754bced9348a58c5206b24e"
+    },
+    {
       "src": "images1/icon/arrow_blue.svg",
       "dest": "images1/icon/arrow_blue.svg",
       "srcHash": "634df2ef5257aa3b8c88603e7faa5906b4b86bb578fd101bf032b5bbb118e02c",
@@ -2486,10 +2594,64 @@
       "destHash": "3f1a2bcebac039afa433589bd8a4bf5e889e56dd5b8fb43fb0279d885eccf4c7"
     },
     {
+      "src": "images1/JLASTU/logo.svg",
+      "dest": "images1/JLASTU/logo.svg",
+      "srcHash": "e9cedb9fca5d0469194980f719b1dc6d87de1cb705bece213248f9ec3e7483e7",
+      "destHash": "e9cedb9fca5d0469194980f719b1dc6d87de1cb705bece213248f9ec3e7483e7"
+    },
+    {
+      "src": "images1/JLUFE/logo.svg",
+      "dest": "images1/JLUFE/logo.svg",
+      "srcHash": "107602df764381d382335376c88fe514a168661e0f408608e052ea170d2e3325",
+      "destHash": "107602df764381d382335376c88fe514a168661e0f408608e052ea170d2e3325"
+    },
+    {
+      "src": "images1/JTUSTNC/logo.svg",
+      "dest": "images1/JTUSTNC/logo.svg",
+      "srcHash": "0bf6ab990e8f6342ca79f9a604bf810823442fc84c2bc38ab7edb5944321e169",
+      "destHash": "0bf6ab990e8f6342ca79f9a604bf810823442fc84c2bc38ab7edb5944321e169"
+    },
+    {
+      "src": "images1/SHU/logo.svg",
+      "dest": "images1/SHU/logo.svg",
+      "srcHash": "929c3d64c3fbe49afa09755f52875bb6745403db585142f4fa99883452ad8cec",
+      "destHash": "929c3d64c3fbe49afa09755f52875bb6745403db585142f4fa99883452ad8cec"
+    },
+    {
       "src": "images1/success.png",
       "dest": "images1/success.png",
       "srcHash": "1267e5c472d30f20ac5cef37d0289d2e45d6581b8494b66ac79a4a197b74c676",
       "destHash": "1267e5c472d30f20ac5cef37d0289d2e45d6581b8494b66ac79a4a197b74c676"
+    },
+    {
+      "src": "images1/UESTC/logo.svg",
+      "dest": "images1/UESTC/logo.svg",
+      "srcHash": "d352fbd5d4165a0f9bd7758721df0091e8cb88600315e69031ff2fecf97116ae",
+      "destHash": "d352fbd5d4165a0f9bd7758721df0091e8cb88600315e69031ff2fecf97116ae"
+    },
+    {
+      "src": "images1/USTB/logo.svg",
+      "dest": "images1/USTB/logo.svg",
+      "srcHash": "c687bd1c33453273fc2cfe74a0f713597d5dc973a76d0fc993fbdc9922d2761e",
+      "destHash": "c687bd1c33453273fc2cfe74a0f713597d5dc973a76d0fc993fbdc9922d2761e"
+    },
+    {
+      "src": "images1/USTBCM/logo.svg",
+      "dest": "images1/USTBCM/logo.svg",
+      "srcHash": "c687bd1c33453273fc2cfe74a0f713597d5dc973a76d0fc993fbdc9922d2761e",
+      "destHash": "c687bd1c33453273fc2cfe74a0f713597d5dc973a76d0fc993fbdc9922d2761e"
+    },
+    {
+      "src": "images1/USTBSD/logo.svg",
+      "dest": "images1/USTBSD/logo.svg",
+      "srcHash": "c687bd1c33453273fc2cfe74a0f713597d5dc973a76d0fc993fbdc9922d2761e",
+      "destHash": "c687bd1c33453273fc2cfe74a0f713597d5dc973a76d0fc993fbdc9922d2761e"
+    },
+    {
+      "src": "images1/USTC/logo.svg",
+      "dest": "images1/USTC/logo.svg",
+      "srcHash": "d0c901da0cdabe0dd7578bc2c8825571aaacf854fe070ad02c7caf2d5abb46f7",
+      "destHash": "d0c901da0cdabe0dd7578bc2c8825571aaacf854fe070ad02c7caf2d5abb46f7"
     },
     {
       "src": "img/saap/i_exchange_rate.svg",
@@ -2596,8 +2758,8 @@
     {
       "src": "saap/component/ins-def-3001.js",
       "dest": "saap/component/ins-def-3001.js",
-      "srcHash": "08c9e868a51d02cca802c6b33e1995350349b216d6412ecbf54654a031b841fb",
-      "destHash": "08c9e868a51d02cca802c6b33e1995350349b216d6412ecbf54654a031b841fb"
+      "srcHash": "4bcf235599aec2c6c42a2e7130c056d1464c40ebd4a7b34db037e6da5f8f7d11",
+      "destHash": "4bcf235599aec2c6c42a2e7130c056d1464c40ebd4a7b34db037e6da5f8f7d11"
     },
     {
       "src": "saap/component/ins-def-3002.js",
@@ -2620,8 +2782,8 @@
     {
       "src": "saap/component/ins-def-3005.js",
       "dest": "saap/component/ins-def-3005.js",
-      "srcHash": "95509b6bddd74627a759d570cb923d6f061e7aa065cd6f6be892fe6e3464cd5e",
-      "destHash": "95509b6bddd74627a759d570cb923d6f061e7aa065cd6f6be892fe6e3464cd5e"
+      "srcHash": "a47cf84ca0e07fcf8a361d08f284c56452fc7adeebaed1c1d7c8440160579d44",
+      "destHash": "a47cf84ca0e07fcf8a361d08f284c56452fc7adeebaed1c1d7c8440160579d44"
     },
     {
       "src": "saap/component/ins-def-3006.js",
@@ -2644,8 +2806,8 @@
     {
       "src": "saap/component/ins-def-4002.js",
       "dest": "saap/component/ins-def-4002.js",
-      "srcHash": "bdf284d340447a6e9fba93ef8c11ae6819ba9a5c16d17faefaccf40e92d037b2",
-      "destHash": "bdf284d340447a6e9fba93ef8c11ae6819ba9a5c16d17faefaccf40e92d037b2"
+      "srcHash": "0472ba3ae659206d6d38bbc626fe34e2dc3494986c3d80b4bee985d721e59f6c",
+      "destHash": "0472ba3ae659206d6d38bbc626fe34e2dc3494986c3d80b4bee985d721e59f6c"
     },
     {
       "src": "saap/component/ins-def-4003.js",
@@ -2692,8 +2854,8 @@
     {
       "src": "saap/css/inv_apply_new.css",
       "dest": "saap/css/inv_apply_new.css",
-      "srcHash": "5d9444c452455cd91e87825d9d8c83c8f261ce2d0fce4a319720b18a23c4913e",
-      "destHash": "b1d8786cf165108972ecb91a92517a05fd210594097d24625508b9ec7911d2a3"
+      "srcHash": "6973fa78cc642e4afc19861b7735f086bfc4681398d5f1ff2693d792f30bd050",
+      "destHash": "6a4d9870b132c7a4fc3d88a0d3b4783ecc73ef8e41c1fbaa4f62874a3c9b929b"
     },
     {
       "src": "saap/js/components.js",

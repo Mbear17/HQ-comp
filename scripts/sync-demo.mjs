@@ -8,7 +8,7 @@ import path from 'node:path'
 import { createHash } from 'node:crypto'
 import {
   ROOT, SRC, DEST, MANIFEST,
-  JS_FILES, CSS_FILES, DEP_FILES, EXTRA_ASSETS, listComponentFiles,
+  JS_FILES, CSS_FILES, DEP_FILES, EXTRA_ASSETS, listComponentFiles, listSchoolIcons,
 } from './demo-sync-config.mjs'
 
 // 记录本次同步的源文件/产物 hash，check-demo-sync.mjs 用它判断源码是否有更新
@@ -116,6 +116,7 @@ CSS_FILES.forEach(syncCss)
 listComponentFiles().forEach(copyFromRoot)
 DEP_FILES.forEach(copyFromRoot)
 EXTRA_ASSETS.forEach(copyFromRoot)
+listSchoolIcons().forEach(copyFromRoot)
 
 const manifest = {
   version: 1,

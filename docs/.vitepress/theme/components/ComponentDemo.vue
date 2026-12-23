@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { computed, onBeforeUnmount, onMounted, ref } from 'vue'
 import { useData, withBase } from 'vitepress'
-import { View } from '@element-plus/icons-vue'
+import { HelpFilled, View } from '@element-plus/icons-vue'
 
 // 在组件文档里嵌一个 iframe 演示：src 指向 docs/public/demo/shell.html，
 // shell 里跑的是原版 Vue2 + Element UI + 组件源码（见 scripts/sync-demo.mjs）。
@@ -33,8 +33,52 @@ const theme = ref('CUP')
 const detailMode = ref(false)
 const supportsDetail = ref(false)
 
+// 版本选择：标准版始终显示；unitVersions 来自 shell 对组件源码里 unitCode 比较的提取
+const unitVersion = ref('STD')
+const unitVersions = ref<string[]>([])
+const UNIT_NAMES: Record<string, string> = {
+    USTB: 'USTB 北科大',
+    CUP: 'CUP 石油',
+    HEUET: 'HEUET 经贸',
+    CQJTU: 'CQJTU 重庆交通',
+}
+
+function versionName(code: string) {
+    return UNIT_NAMES[code] || code
+}
+
+// 部分学校的 logo.svg 是白色/透明版（如 CUP），白底按钮上不可见，改用黑色版校徽位图
+const UNIT_ICON_OVERRIDES: Record<string, string> = {
+    CUP: '/demo/vendor/images1/CUP/logo.png',
+}
+
+function versionIcon(code: string) {
+    if (UNIT_ICON_OVERRIDES[code]) return withBase(UNIT_ICON_OVERRIDES[code])
+    // 学校首选源码仓库的矢量 logo（images1/<U>/logo.svg），加载失败时 onVersionIconError 降级 logoi.png
+    return withBase('/demo/vendor/images1/' + code + '/logo.svg')
+}
+
+function onVersionIconError(e: Event) {
+    const img = e.target as HTMLImageElement
+    const unit = img.dataset.unit || ''
+    if (unit && !img.dataset.triedPng) {
+        img.dataset.triedPng = '1'
+        img.src = withBase('/demo/vendor/images/' + unit + '/logoi.png')
+        return
+    }
+    img.style.display = 'none'
+}
+
 const src = computed(() => withBase('/demo/shell.html?c=' + compName.value))
-const openHref = computed(() => src.value + '&theme=' + theme.value + (detailMode.value ? '&detail=1' : ''))
+const openHref = computed(
+    () =>
+        src.value +
+        '&theme=' +
+        theme.value +
+        '&unit=' +
+        unitVersion.value +
+        (detailMode.value ? '&detail=1' : '')
+)
 
 const frameHeight = ref(props.height || 360)
 const frameRef = ref<HTMLIFrameElement | null>(null)
@@ -56,6 +100,14 @@ function postDetail() {
 function toggleDetail() {
     detailMode.value = !detailMode.value
     postDetail()
+}
+
+// 切换学校版本：shell 改 window.__demoUnitCode 后用 key 重建，组件 loadSysInfo 拿到新 unit_code
+function switchVersion(code: string) {
+    if (unitVersion.value === code) return
+    unitVersion.value = code
+    const win = frameRef.value && frameRef.value.contentWindow
+    if (win) win.postMessage({ type: 'hq-demo-version', unitCode: code }, '*')
 }
 
 // iframe 重新加载后组件能力可能变化（如换页），主动问一次
@@ -84,6 +136,7 @@ function onMessage(e: MessageEvent) {
     } else if (data && data.type === 'hq-demo-capabilities') {
         capsReceived.value = true
         supportsDetail.value = !!data.detail
+        unitVersions.value = Array.isArray(data.unitVersions) ? data.unitVersions : []
     }
 }
 
@@ -121,6 +174,29 @@ onBeforeUnmount(() => window.removeEventListener('message', onMessage))
                 <a class="hq-demo-open" :href="openHref" target="_blank" rel="noopener">新窗口打开 ↗</a>
             </div>
         </div>
+        <div class="hq-demo-toolbar">
+            <span class="hq-demo-toolbar-label">版本</span>
+            <button
+                type="button"
+                class="hq-demo-theme-btn"
+                :class="{ active: unitVersion === 'STD' }"
+                title="通用版（标准版）"
+                @click="switchVersion('STD')"
+            >
+                <HelpFilled class="hq-demo-version-icon" />标准版
+            </button>
+            <button
+                v-for="u in unitVersions"
+                :key="u"
+                type="button"
+                class="hq-demo-theme-btn"
+                :class="{ active: unitVersion === u }"
+                :title="versionName(u) + ' 定制版'"
+                @click="switchVersion(u)"
+            >
+                <img class="hq-demo-version-icon" :src="versionIcon(u)" :data-unit="u" alt="" @error="onVersionIconError" />{{ versionName(u) }}
+            </button>
+        </div>
         <iframe
             ref="frameRef"
             class="hq-demo-frame"
@@ -131,7 +207,7 @@ onBeforeUnmount(() => window.removeEventListener('message', onMessage))
             @load="onFrameLoad"
         ></iframe>
         <div class="hq-demo-bar">
-            <span>演示使用假数据，可直接操作</span>
+            <span>演示使用模拟数据，数据可能非真实需求，非上线效果，仅在此处演示生效</span>
         </div>
     </div>
 </template>

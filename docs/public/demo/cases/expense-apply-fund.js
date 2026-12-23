@@ -113,11 +113,7 @@
     props: {},
     deps: [],
     mock: {
-      // CUP：展示「包含已结题项目」与「结题日期」列
-      loadCommon: {
-        success: true,
-        objectMap: { comJo: { unit_code: 'CUP', unit_name: '中国石油大学' } }
-      },
+      // unit_code 走 mock.js 的动态 loadCommon（版本选择按钮控制），此处不覆盖
       fund_init: function () {
         var checked = state.all.filter(function (p) {
           return state.checkedCodes.indexOf(p.prj_code) >= 0;

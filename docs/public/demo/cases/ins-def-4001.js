@@ -180,11 +180,7 @@
     },
     deps: ['saap/component/datacheck-alert.js'],
     mock: {
-      // CUP：展示「当前可认领金额」区间搜索（下方 matchFilter 的 amtFrom/amtTo 分支随之生效）
-      loadCommon: {
-        success: true,
-        objectMap: { comJo: { unit_code: 'CUP', unit_name: '中国石油大学' } }
-      },
+      // unit_code 走 mock.js 动态 loadCommon（版本选择：标准版显示「当前可认领金额」搜索）
       bankarr_init: function () {
         return {
           success: true,
