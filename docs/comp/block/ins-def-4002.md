@@ -12,7 +12,8 @@
 
 - 显示此次核销金额（`￥` + 千分位格式化）
 - 待核销发票列表展示：序号、项目代码及名称、开票日期、应收单位名称、发票备注、发票号码、开票金额、此前已回款（`due_amt - dtldue_amt`）、此前未回款（`dtldue_amt`）
-- 支持按发票抬头搜索（点击「搜索」按钮触发）
+- 支持按发票抬头搜索（点击「搜索」按钮触发，搜索后回到第 1 页）
+- 支持表格分页（`el-pagination`，每页 10 条；搜索重置到第 1 页；翻页走 `due_pagging`，选中/取消发票或保存合同后重新加载并回到第 1 页）
 - 支持发票选择/取消选择，已选发票置顶显示并高亮行样式（`choose_row_1`），置顶行不占序号
 - 支持"对方单位无需开票"勾选（勾选后隐藏发票搜索与列表，仅 USTB 之外的租户显示）
 - 支持合同编号、合同名称录入（失焦即 `contract_save` 并重新初始化）
@@ -24,10 +25,6 @@
 
 ::: tip 租户开关来源
 `unitCode` 由组件 `created` 里的 `loadSysInfo((comJo) => { this.unitCode = comJo.unit_code; })` 取回（注意赋值目标是驼峰的 `this.unitCode`，模板里也用 `unitCode`；`comJo.unit_code` 才是下划线），仅用于控制 USTB 是否隐藏「对方单位无需开票」与票据申请提示。
-:::
-
-::: warning 已知死代码
-`pageChange` / `handleSizeChange` 调用的 `this.prj_init()` 在本组件内**未定义**，且模板没有 `el-pagination`——这两个分页回调实际不可达，模板中的 `page_now` / `page_size` / `total` 也未被使用。
 :::
 
 ## 使用示例
@@ -108,6 +105,7 @@
 ### 按发票抬头查询发票
 
 - 请求地址：`POST /ExpenseApplyUBankArrV2`
+- 说明：仅写入查询条件（由后端落会话）并重置页码为 1，成功后前端继续调用分页接口取数。
 
 **请求参数**
 
@@ -121,10 +119,30 @@
 ```json
 {
     "success": true,
+    "isOvertime": false
+}
+```
+
+### 待核销发票分页
+
+- 请求地址：`POST /ExpenseApplyUBankArrV2`
+- 说明：列表放顶层 `list`、分页信息放顶层 `pagging`（**不在 `objectMap` 内**），`pagging` 为 `[每页条数, 当前页码, 总条数]`；数据来自上次 `due_load` 的缓存结果；已选中的发票会被 `unshift` 到返回列表最前。
+
+**请求参数**
+
+| 字段 | 类型      | 是否必传 | 示例 | 说明     |
+| ---- | --------- | -------- | ---- | -------- |
+| ajax | `Boolean` | 是       | true | 默认     |
+| act  | `String`  | 是       | due_pagging | 接口方法 |
+| page | `Number`  | 否       | 1    | 当前页码 |
+
+**响应示例**
+```json
+{
+    "success": true,
     "isOvertime": false,
-    "objectMap": {
-        "duearrivals": []    // 待核销发票列表
-    }
+    "pagging": [10, 1, 7],
+    "list": []    // 当前页待核销发票列表
 }
 ```
 
@@ -251,3 +269,7 @@
     </span>
 </div>
 ```
+
+2. **待核销发票列表分页（2026-12-23）**
+
+默认每页 10 条：`confirm_init` 后先 `due_load` 重新查询并重置页码，再调 `due_pagging` 取当前页；点「搜索」时页码重置为 1，翻页只调 `due_pagging`（后端用会话缓存列表切片）。

@@ -73,6 +73,7 @@ HQWeb 全站颜色由 **四套主题** 统一驱动：结构样式只写一份�
 | 色块 | CSS 变量 | 语义 | 色值 |
 |---|---|---|---|
 | <i class="swatch sw-success"></i> | `--hq-success` | 成功 | `#7cba59` |
+| <i class="swatch sw-success-tint"></i> | `--hq-success-tint` | 成功浅底（如 success 卡片激活底色） | `#FBFFEE` |
 | <i class="swatch sw-warning"></i> | `--hq-warning` | 警告 | `#e6af58` |
 | <i class="swatch sw-warning-tint"></i> | `--hq-warning-tint` | 警告浅底（如 warning 提示条底色） | `#FEF2D9` |
 | <i class="swatch sw-danger"></i> | `--hq-danger` | 危险（恒红） | `#EF3531` |

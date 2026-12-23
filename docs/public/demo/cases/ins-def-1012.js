@@ -4,13 +4,10 @@
   var state = {
     nextId: 900,
     filesByOrd: {
-      // 1=必传(T)：pdf/jpg/png/xlsx/docx 混合，覆盖 getFileIcon 各图标分支
+      // 1=必传(T)：pdf + jpg 两个文件（覆盖两种文件图标）
       '1': [
         { doc_id: 'F101', ord: '1', doc_name: '合同扫描件.pdf', doc_create_date: '2026-11-20 10:00:00' },
-        { doc_id: 'F102', ord: '2', doc_name: '合同补充协议.jpg', doc_create_date: '2026-11-20 10:05:00' },
-        { doc_id: 'F103', ord: '3', doc_name: '营业执照副本.png', doc_create_date: '2026-11-21 09:12:00' },
-        { doc_id: 'F104', ord: '4', doc_name: '采购明细清单.xlsx', doc_create_date: '2026-11-25 14:30:00' },
-        { doc_id: 'F105', ord: '5', doc_name: '授权委托书.docx', doc_create_date: '2026-12-02 16:45:00' }
+        { doc_id: 'F102', ord: '2', doc_name: '合同补充协议.jpg', doc_create_date: '2026-11-20 10:05:00' }
       ],
       // 2=选传(F)：带「下载范例」入口
       '2': [
@@ -19,8 +16,7 @@
       ],
       // 3=条件传(C，默认选「需要」→ 显示必传标签与上传按钮)
       '3': [
-        { doc_id: 'F301', ord: '1', doc_name: '情况说明.pdf', doc_create_date: '2026-11-21 09:30:00' },
-        { doc_id: 'F302', ord: '2', doc_name: '部门审批单.jpg', doc_create_date: '2026-11-28 15:10:00' }
+        { doc_id: 'F301', ord: '1', doc_name: '情况说明.pdf', doc_create_date: '2026-11-21 09:30:00' }
       ],
       // 4=无需上传(N)：仅展示系统已挂接的文件
       '4': [

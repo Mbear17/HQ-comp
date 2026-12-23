@@ -64,8 +64,8 @@
     {
       "src": "css/theme/tokens.css",
       "dest": "css/theme/tokens.css",
-      "srcHash": "658dda3ffeee49ef1f189a526f424e28cb25b4183b7edf10a402d5279f2fc629",
-      "destHash": "658dda3ffeee49ef1f189a526f424e28cb25b4183b7edf10a402d5279f2fc629"
+      "srcHash": "47fb8943dc9e9675d7ee0faa0234b1f8eea1a5b6f431669c3e05b217ade72a13",
+      "destHash": "47fb8943dc9e9675d7ee0faa0234b1f8eea1a5b6f431669c3e05b217ade72a13"
     },
     {
       "src": "images/bank/ABC.svg",
@@ -2806,8 +2806,8 @@
     {
       "src": "saap/component/ins-def-4002.js",
       "dest": "saap/component/ins-def-4002.js",
-      "srcHash": "0472ba3ae659206d6d38bbc626fe34e2dc3494986c3d80b4bee985d721e59f6c",
-      "destHash": "0472ba3ae659206d6d38bbc626fe34e2dc3494986c3d80b4bee985d721e59f6c"
+      "srcHash": "569b9fdfa55506c545ff3513bf6d93695d330285595cfac6cc41bce7c635c1a3",
+      "destHash": "569b9fdfa55506c545ff3513bf6d93695d330285595cfac6cc41bce7c635c1a3"
     },
     {
       "src": "saap/component/ins-def-4003.js",

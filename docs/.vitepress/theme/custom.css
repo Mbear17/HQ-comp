@@ -385,6 +385,7 @@
   box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.15);
 }
 .sw-success { background: #7cba59; }
+.sw-success-tint { background: #FBFFEE; }
 .sw-warning { background: #e6af58; }
 .sw-warning-tint { background: #FEF2D9; }
 .sw-danger { background: #EF3531; }

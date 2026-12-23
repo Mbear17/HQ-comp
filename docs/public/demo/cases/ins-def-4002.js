@@ -152,12 +152,19 @@
       },
       due_load: function (cfg) {
         var kw = String((cfg.data && cfg.data.from_name) || '').trim();
-        var arr = state.all.filter(function (r) {
+        state.dueList = state.all.filter(function (r) {
           if (state.selected.indexOf(r.duerec_id) >= 0) return false;
           if (kw && (r._prop.due_payname || '').indexOf(kw) < 0) return false;
           return true;
         });
-        return { success: true, objectMap: { duearrivals: arr } };
+        return ok();
+      },
+      due_pagging: function (cfg) {
+        var arr = state.dueList || [];
+        var pageSize = 10;
+        var pageNow = Number((cfg.data && cfg.data.page) || 1) || 1;
+        var start = pageSize * (pageNow - 1);
+        return { success: true, pagging: [pageSize, pageNow, arr.length], list: arr.slice(start, start + pageSize) };
       },
       due_save: function (cfg) {
         var id = cfg.data && cfg.data.duerec_id;

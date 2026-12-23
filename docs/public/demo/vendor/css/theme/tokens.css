@@ -7,6 +7,7 @@
 /* ---------- 全局状态色（不随主题变化） ---------- */
 :root {
   --hq-success: #7cba59;
+  --hq-success-tint: #FBFFEE;
   --hq-warning: #e6af58;
   --hq-warning-tint: #FEF2D9;
   --hq-danger: #EF3531;

@@ -76,7 +76,19 @@ const InsDef4002 = {
                 </template>
             </el-table-column>
         </el-table>
-        <el-alert 
+        <!--分页-->
+        <el-pagination
+                v-if="!detail && form.due_flag === 'F'"
+                @current-change="pageChange"
+                @size-change="handleSizeChange"
+                :current-page="page_now"
+                :page-size="page_size"
+                :page-sizes="[10]"
+                layout="prev, pager, next"
+                :total="total"
+                style="text-align: right; margin-top: 5px;">
+        </el-pagination>
+        <el-alert
                 v-if="!detail"
                 class="alert_primary"
                 title="如已签订合同，必须填写合同信息。"
@@ -188,7 +200,10 @@ const InsDef4002 = {
                     } else {
                         this.targetPrj1 = []
                     }
-                    this.confirm_load()
+                    this.page_now = 1
+                    this.confirm_load(() => {
+                        this.confirm_pagging()
+                    })
                     callback && callback()
                 } else {
                     Valert({
@@ -211,7 +226,32 @@ const InsDef4002 = {
             }).then(response => {
                 let res = response.data;
                 if (res.success) {
-                    const processedData = res.objectMap.duearrivals.map(item => ({
+                    callback && callback()
+                } else {
+                    this.tableLoading = false
+                    Valert({
+                        showClose: true,
+                        type: 'error',
+                        msg: res.message
+                    });
+                }
+            }).catch(error => {
+                this.tableLoading = false
+                Valert({msg: error});
+            });
+        },
+        confirm_pagging(callback) {
+            this.tableLoading = true
+            axios({
+                method: 'post', url: '/ExpenseApplyUBankArrV2',
+                data: {
+                    ajax: true, act: 'due_pagging',
+                    page: this.page_now,
+                },
+            }).then(response => {
+                let res = response.data;
+                if (res.success) {
+                    const processedData = res.list.map(item => ({
                         ...item,
                         row_icon: 'el-icon-plus pointer'
                     }))
@@ -220,16 +260,21 @@ const InsDef4002 = {
                         processedData.unshift(...this.targetPrj1);
                     }
                     this.tableData = processedData
+                    this.page_now = res.pagging[1]
+                    this.page_size = res.pagging[0]
+                    this.total = res.pagging[2]
                     this.tableLoading = false
                     callback && callback()
                 } else {
+                    this.tableLoading = false
                     Valert({
                         showClose: true,
                         type: 'error',
                         msg: res.message
                     });
                 }
-            }).catch(function (error) {
+            }).catch(error => {
+                this.tableLoading = false
                 Valert({msg: error});
             });
         },
@@ -246,16 +291,19 @@ const InsDef4002 = {
             }
         },
         searchFormChange() {
-            this.confirm_load()
+            this.page_now = 1
+            this.confirm_load(() => {
+                this.confirm_pagging()
+            })
         },
         pageChange(page) {
             this.page_now = page
-            this.prj_init()
+            this.confirm_pagging()
         },
         handleSizeChange(val) {
             this.page_now = 1
             this.page_size = val
-            this.prj_init()
+            this.confirm_pagging()
         },
         choose_prj(row) {
             // 判断是选中还是取消
