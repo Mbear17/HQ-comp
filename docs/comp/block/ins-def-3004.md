@@ -16,7 +16,7 @@
 - 支持通过弹窗添加杂费项目（选择费用项目、输入金额，未选项目时校验提示）
 - 支持删除杂费项目（带确认弹窗，删除成功后联动保存业务金额）
 - 支持数据校验消息提示（`datacheck_msg`）
-- 支持查看模式（`detail`）
+- 支持查看模式（`detail`）：隐藏右上角按钮区与金额输入框，金额以只读文本 `formatCurrency(item.amt)` 展示
 - 组件暴露固定方法 `load` / `save`，配合框架刷新与保存
 
 ::: warning 当前不可达的交互
@@ -30,11 +30,16 @@
 </div>
 ```
 
-因此运行时**只有金额输入框可交互**；`addOthers` / `addOthersSubmit` / `del_others` 方法仍然保留，但没有任何 UI 触发它们。同理 `del_others` 成功后调用的 `busi_save` → `car_save` 联动链路当前不可达，`expend_load` 在 `created` / `load` 中的调用也被注释。
+因此非查看模式下**只有金额输入框可交互**；`addOthers` / `addOthersSubmit` / `del_others` 方法仍然保留，但没有任何 UI 触发它们。同理 `del_others` 成功后调用的 `busi_save` → `car_save` 联动链路当前不可达，`expend_load` 在 `created` / `load` 中的调用也被注释。
 :::
 
-::: tip detail 模式的真实行为
-`detail` 只控制右上角按钮区（`v-if="!detail"`），**金额输入框没有 `v-show`/`readonly` 控制**——查看模式下仍可编辑金额，失焦时照常调用 `othercost_save` 保存。若要在查询/确认页做到真正只读，需要另行处理。
+::: tip detail 模式
+`detail` 同时控制两处：
+
+- 右上角按钮区（`v-if="!detail"`，内部按钮已注释，当前恒为空容器）
+- 金额输入框（`v-if="!detail"`）：查看模式下不渲染 `el-input`，改为只读文本 `formatCurrency(item.amt)`，不会触发 `othercost_save`
+
+> 注意：只读文本取的是 `item.amt`，而 `othercost_load` 返回的 `othercosts` 记录字段是 `cost_other`（POJO `SAAP_travel_othercost` 无 `amt` 字段）。若后端未额外返回 `amt`，查看模式金额会显示为空。
 :::
 
 ## 使用示例
@@ -63,7 +68,7 @@
 
 | 属性名         | 说明               | 类型      | 默认值 |
 | :------------- | :----------------- | :-------- | :----- |
-| detail         | 是否为查看模式（当前无页面传入，预留） | `Boolean` | false  |
+| detail         | 是否为查看模式（true 时金额为只读文本；当前无业务页面传入，仅 demo/预留） | `Boolean` | false  |
 | apply_id       | 业务单号（组件内未使用，预留）       | `String`  | ''     |
 | datacheck_msg  | 数据校验提示消息   | `String`  | ''     |
 | divider        | 是否显示底部分割线 | `Boolean` | true   |

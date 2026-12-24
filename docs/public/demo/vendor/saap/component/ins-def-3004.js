@@ -30,6 +30,7 @@ const InsDef3004 = {
 <!--                            </el-button>-->
                         </template>
                         <el-input
+                            v-if="!detail"
                             @blur="numFormat(item,'cost_other')"
                             @input="inputCheck(item,'cost_other')"
                             @focus="befNumFormat(item,'cost_other')"
@@ -37,7 +38,7 @@ const InsDef3004 = {
                             v-model="item.cost_other"
                             size="medium">
                         </el-input>
-<!--                        <span v-show="!edit">{{ formatCurrency(item.amt) }}</span>-->
+                        <span v-else>{{ formatCurrency(item.amt) }}</span>
                     </el-descriptions-item>
                 </el-descriptions>
             </el-col>            
