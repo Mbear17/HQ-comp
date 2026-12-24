@@ -38,7 +38,7 @@ const InsDef3004 = {
                             v-model="item.cost_other"
                             size="medium">
                         </el-input>
-                        <span v-else>{{ formatCurrency(item.amt) }}</span>
+                        <span v-else>{{ formatCurrency(item.cost_other) }}</span>
                     </el-descriptions-item>
                 </el-descriptions>
             </el-col>            
