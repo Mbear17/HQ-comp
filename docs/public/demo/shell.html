@@ -331,12 +331,10 @@
         props.detail = q.get('detail') === '1' || q.get('detail') === 'true';
       }
 
-      // detail 切换时用 key 重建组件实例，让 created() 按新模式重新请求数据
-      var demoTag = supportsDetail
-        ? '<demo-case :key="modeKey" v-bind="props"></demo-case>'
-        : '<demo-case v-bind="props"></demo-case>';
+      // 查看模式（detail）/ 版本（unitCode）切换时用 key 重建组件实例，让 created() 按新模式重新请求数据
+      // （所有组件都绑 key：没有 detail 的组件也可能有学校版本定制，如 expense-apply-fund）
       var inner = demoCase.template ||
-        '<div class="area_content mt10">' + demoTag + '</div>';
+        '<div class="area_content mt10"><demo-case :key="modeKey" v-bind="props"></demo-case></div>';
 
       var vm = new Vue({
         el: '#app',
